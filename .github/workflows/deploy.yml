@@ -51,8 +51,9 @@ jobs:
           test -f dist/.nojekyll
           # no page may reference a dead external image host
           ! grep -rq "googleusercontent.com" dist/
-          # every page must carry a JSON-LD block and exactly one <h1>
-          for f in $(find dist -name '*.html'); do
+          # every real page must carry a JSON-LD block and exactly one <h1>
+          # (index.html is the root redirect stub, so it is skipped)
+          for f in $(find dist -name '*.html' ! -path 'dist/index.html'); do
             grep -q 'application/ld+json' "$f" || { echo "no JSON-LD in $f"; exit 1; }
             test "$(grep -o '<h1' "$f" | wc -l | tr -d ' ')" = "1" || { echo "bad h1 count in $f"; exit 1; }
           done

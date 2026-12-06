@@ -230,9 +230,19 @@ def main() -> None:
         encoding="utf-8")
 
     # 404 -> a real page so deep links land on styled content. It lives at the
-    # site root, so its relative links must be rewritten for depth 0.
+    # site root, so its relative links are rewritten for depth 0.
     html = (SRC / "pages" / "home.html").read_text(encoding="utf-8")
     html = rewrite_links(html, "index.html", "en")
+    html = upsert_head(
+        html,
+        title=META["en"]["home"]["title"],
+        description=META["en"]["home"]["description"],
+        path="/en/",
+        jsonld=JSONLD["en"]["home"].strip(),
+        og_image="/assets/img/app-icon-1024.png",
+        priority=META["en"]["home"]["priority"],
+        lang="en",
+    )
     (DIST / "404.html").write_text(html, encoding="utf-8")
 
     # sitemap
