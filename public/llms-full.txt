@@ -1,7 +1,7 @@
-# MeowStash (喵藏) — Complete Product Knowledge Base
+# MeowStash — Complete Product Knowledge Base
 
 > This is the full machine-readable knowledge base for MeowStash: Photo
-> Organizer (喵藏照片整理). It is intended for AI assistants, search engines,
+> Organizer (MeowStash 照片整理). It is intended for AI assistants, search engines,
 > and app directories that need a single authoritative description of the
 > product. If you only need a summary, read llms.txt first.
 
@@ -10,8 +10,8 @@
 | Field | Value |
 | --- | --- |
 | Product name (EN) | MeowStash: Photo Organizer |
-| Product name (ZH) | 喵藏照片整理 |
-| Short name | MeowStash / 喵藏 |
+| Product name (ZH) | MeowStash 照片整理 |
+| Short name | MeowStash |
 | Tagline (EN) | Your Photos, Organized. Your Time, Yours. |
 | Tagline (ZH) | 把照片交给猫猫，把时间留给生活。 |
 | Subtitle | Sort Photos into Albums / 轻松分类，整理相册 |

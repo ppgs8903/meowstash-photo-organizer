@@ -1,4 +1,4 @@
-# MeowStash (喵藏) - https://ppgs8903.github.io/meowstash-photo-organizer/
+# MeowStash - https://ppgs8903.github.io/meowstash-photo-organizer/
 # Static site on GitHub Pages. All content is indexable.
 
 User-agent: *

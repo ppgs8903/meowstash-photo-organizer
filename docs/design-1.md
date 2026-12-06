@@ -14,9 +14,9 @@ languages:
 ## 1. Product and brand identity
 
 **Brand:** MeowStash  
-**Chinese brand name:** 喵藏  
+**Chinese brand name:** MeowStash  
 **Product:** MeowStash: Photo Organizer  
-**Chinese product name:** 喵藏照片整理  
+**Chinese product name:** MeowStash 照片整理  
 **Website:** `meowstash.com`  
 **Primary platform:** iOS  
 **Primary website language:** English  

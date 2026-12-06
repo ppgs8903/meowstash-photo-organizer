@@ -1,6 +1,6 @@
 ---
 name: "MeowStash Design System"
-description: "Visual, product, and monetization design system for the MeowStash (喵藏) international iOS photo organizer website."
+description: "Visual, product, and monetization design system for the MeowStash international iOS photo organizer website."
 version: "1.0"
 brand: "MeowStash"
 platform: "Marketing, support, and account website for iOS App"
@@ -13,8 +13,8 @@ languages:
 
 ## 1. Brand Identity
 
-- **Brand (EN / ZH):** MeowStash / 喵藏
-- **App Name (EN / ZH):** MeowStash: Photo Organizer / 喵藏照片整理
+- **Brand (EN / ZH):** MeowStash
+- **App Name (EN / ZH):** MeowStash: Photo Organizer / MeowStash 照片整理
 - **Tagline (EN):** Your Photos, Organized. Your Time, Yours.
 - **Tagline (ZH):** 把照片交给猫猫，把时间留给生活。
 - **Subtitle (EN / ZH):** Sort Photos into Albums / 轻松分类，整理相册

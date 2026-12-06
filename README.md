@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🐈‍⬛ MeowStash · 喵藏
+# 🐈‍⬛ MeowStash
 
 **Your Photos, Organized. Your Time, Yours.**
 把照片交给猫猫，把时间留给生活。
@@ -15,7 +15,7 @@ organizer. Swipe photos straight into albums, batch-review your decisions, star
 favorites, and undo any swipe instantly — no account, no cloud, no duplicate
 storage. Free to download, with a free daily quota.
 
-**喵藏照片整理** 是一款完全在设备本地运行的 iPhone 与 iPad 照片整理 App。
+**MeowStash 照片整理** 是一款完全在设备本地运行的 iPhone 与 iPad 照片整理 App。
 滑动即归档、批量复核、一键收藏、随时撤销 —— 不需要注册、不上传云端、不占额外空间。
 免费下载，含每日免费额度。
 
