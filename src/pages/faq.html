@@ -1,0 +1,742 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ, Comparison &amp; Privacy Help Center — MeowStash (100% On-Device)</title>
+  <meta name="description" content="Answers on MeowStash 100% on-device photo organization, zero storage duplication, 30-day Recently Deleted safety, 50,000+ photo library performance, and Apple IAP.">
+  <link rel="canonical" href="https://meowstash.com/en/faq/">
+  <link rel="alternate" hreflang="en" href="https://meowstash.com/en/faq/">
+  <link rel="alternate" hreflang="zh-CN" href="https://meowstash.com/zh-cn/faq/">
+  <link rel="alternate" hreflang="x-default" href="https://meowstash.com/en/faq/">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mascot-ink': '#0B0F17',
+        'mascot-beret': '#1668C4',
+        'sky-glow': '#4CB5FF',
+        'sun-gold': '#F5B82E',
+        'success': '#12805C',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'info': '#00509D',
+        'on-info': '#FFFFFF',
+        'light-primary': '#00509D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1668C4',
+        'light-on-primary-container': '#E1E9FF',
+        'light-secondary': '#4C6075',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE2FA',
+        'light-on-secondary-container': '#1D3245',
+        'light-tertiary': '#694B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#886200',
+        'light-on-tertiary-container': '#FFE6BC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAFE',
+        'light-on-background': '#171C1F',
+        'light-surface': '#F6FAFE',
+        'light-surface-dim': '#D6DADE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F4F8',
+        'light-surface-container': '#EAEEF2',
+        'light-surface-container-high': '#E4E9ED',
+        'light-surface-container-highest': '#DFE3E7',
+        'light-on-surface': '#171C1F',
+        'light-surface-variant': '#DEE2F0',
+        'light-on-surface-variant': '#414752',
+        'light-outline': '#727783',
+        'light-outline-variant': '#C1C6D4',
+        'light-inverse-surface': '#2C3134',
+        'light-inverse-on-surface': '#EDF1F5',
+        'light-inverse-primary': '#A9C7FF',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1668C4',
+        'dark-on-primary-container': '#E1E9FF',
+        'dark-secondary': '#B3C9E0',
+        'dark-on-secondary': '#1D3245',
+        'dark-secondary-container': '#374B5F',
+        'dark-on-secondary-container': '#E8F2FF',
+        'dark-tertiary': '#FABC33',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#886200',
+        'dark-on-tertiary-container': '#FFE6BC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1417',
+        'dark-on-background': '#DFE3E7',
+        'dark-surface': '#0F1417',
+        'dark-surface-dim': '#0A0F12',
+        'dark-surface-bright': '#353A3D',
+        'dark-surface-container-lowest': '#0A0F12',
+        'dark-surface-container-low': '#171C1F',
+        'dark-surface-container': '#1B2023',
+        'dark-surface-container-high': '#262B2E',
+        'dark-surface-container-highest': '#313539',
+        'dark-on-surface': '#DFE3E7',
+        'dark-surface-variant': '#414752',
+        'dark-on-surface-variant': '#C1C6D4',
+        'dark-outline': '#8C919E',
+        'dark-outline-variant': '#414752',
+        'dark-inverse-surface': '#DFE3E7',
+        'dark-inverse-on-surface': '#2C3134',
+        'dark-inverse-primary': '#005DB6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+        'photo-sort': '420ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'photo-sort': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'photo-sort': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: "Instrument Sans", "PingFang SC", "Noto Sans SC", sans-serif; }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://meowstash.com/en/" },
+            { "@type": "ListItem", "position": 2, "name": "FAQ & Help Center", "item": "https://meowstash.com/en/faq/" }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "MeowStash",
+          "operatingSystem": "iOS",
+          "applicationCategory": "UtilitiesApplication",
+          "description": "MeowStash is a 100% on-device iPhone photo and album organizer that helps users sort photos into albums, clean up clutter, and undo actions safely without uploading data.",
+          "featureList": [
+            "Fast one-handed photo sorting into iOS albums",
+            "Instant Undo and pre-deletion review queue",
+            "100% on-device local processing with no account required",
+            "Zero storage duplication",
+            "30-day iOS Recently Deleted safety"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does MeowStash upload my photos to any server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All photo scanning, album sorting, and cleanup happen 100% on-device on your iPhone. No account is required, and your photos never leave your device."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens if I accidentally swipe to delete an important photo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can tap Undo at any time, and marked photos stay in a review queue before final confirmation. Even after confirmation, deleted items go to your iOS Recently Deleted album for 30 days so you can recover them anytime."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does sorting photos into albums duplicate files or take extra storage?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. MeowStash organizes photos directly within your native iOS Photo Library without copying files, so it uses zero duplicate storage space."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can MeowStash handle large photo libraries with 50,000+ photos?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. MeowStash indexes and loads photos in lightweight batches by timeline and category, letting you start organizing smoothly without crashing on 50,000+ photo libraries."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header Shell (matches Home & Pricing verbatim) -->
+    <header class="sticky top-0 z-40 bg-light-surface/90 backdrop-blur-md border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../home-en/MeowStashHome.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <img src="assets/img/app-icon-1024.png" alt="MeowStash blue-black cat app icon" class="w-9 h-9 rounded-sm object-cover shadow-sm">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../home-en/MeowStashHome.html#features" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Features</a>
+          <a href="../pricing-en/MeowStashPricing.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Pricing</a>
+          <a href="#faq-main" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">FAQ</a>
+          <a href="../home-en/MeowStashHome.html#download" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Download</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#zh-cn" lang="zh-CN" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change min-h-[40px]">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">EN / 中文</span>
+          </a>
+          <a href="../home-en/MeowStashHome.html#download" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs min-h-[40px] px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">phone_iphone</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Get iOS App</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="faq-main" class="flex-1">
+      <!-- Hero / Search Banner with Trust Strip -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-gutter-xl md:py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+              <a href="../home-en/MeowStashHome.html" data-design-text-token="label-md" class="font-label text-label-md hover:text-light-primary">Home</a>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">FAQ &amp; Help Center</span>
+            </nav>
+
+            <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+              Answers built for privacy, safety &amp; speed.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              Everything you need to know about MeowStash&#39;s 100% on-device sorting, zero storage duplication, 30-day Recently Deleted safety, and transparent Apple In-App Purchase rules.
+            </p>
+
+            <!-- 4 Trust Pills -->
+            <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shield_lock</span>
+                <span data-design-text-token="label-md">100% On-Device</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
+                <span data-design-text-token="label-md">Instant Undo &amp; Queue</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers_clear</span>
+                <span data-design-text-token="label-md">Zero Duplication</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restore_from_trash</span>
+                <span data-design-text-token="label-md">30-Day Recovery</span>
+              </span>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative max-w-xl pt-gutter-xs">
+              <label for="faq-search" class="sr-only">Search FAQ and help topics</label>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pt-gutter-xs pointer-events-none" aria-hidden="true">search</span>
+              <input id="faq-search" type="search" oninput="filterFaq()" placeholder="Search privacy, 50,000+ photos, undo, quota, restore..." class="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex justify-start lg:justify-end">
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md max-w-sm w-full">
+              <div class="flex items-center gap-gutter-md">
+                <img src="assets/img/mascot-scarf.png" alt="MeowStash blue-black cat peeking" class="w-14 h-14 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant object-contain p-1.5 shrink-0">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No Account Required</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Start sorting locally without sign-up walls or cloud uploads.</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+                <a href="#comparison" class="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center font-label text-label-md text-light-primary hover:border-light-primary transition-colors duration-state-change">Comparison</a>
+                <a href="#faq-list-section" class="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center font-label text-label-md text-light-primary hover:border-light-primary transition-colors duration-state-change">All 16 FAQs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Structured Pain-Point & Solution Comparison Table -->
+      <section id="comparison" class="bg-light-surface-container-low border-b border-light-outline-variant py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">SIDE-BY-SIDE COMPARISON</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Why MeowStash instead of basic swipe cleaners?
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Built directly around the six issues iPhone users run into most: forced subscriptions, server uploads, accidental deletions, missing album workflows, lag on huge libraries, and duplicate file storage.
+            </p>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-light-outline-variant bg-light-surface-container-lowest shadow-sm">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th scope="col" class="p-gutter-md font-label text-label-md text-light-on-surface-variant w-1/5">Dimension</th>
+                  <th scope="col" class="p-gutter-md font-label text-label-md text-light-on-surface-variant w-1/4">Typical Photo Cleaners</th>
+                  <th scope="col" class="p-gutter-md font-label text-label-md text-light-on-surface-variant w-1/4">Apple Photos (Built-in)</th>
+                  <th scope="col" class="p-gutter-md font-title text-title-md text-light-primary bg-light-secondary-container/40 w-[30%]">MeowStash</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <th scope="row" class="p-gutter-md font-title text-title-md text-light-on-surface align-top">Core Capability</th>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Only supports keep or delete; lacks structured album sorting</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Great library browser, but multi-step batch album filing is slow</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface bg-light-secondary-container/20 align-top">Dual-engine: fast one-handed album sorting + safe clutter cleanup</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="p-gutter-md font-title text-title-md text-light-on-surface align-top">Privacy &amp; Network</th>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Often requires account sign-up or cloud-based analysis</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">On-device native handling, but no guided sorting queue</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface bg-light-secondary-container/20 align-top">100% on-device offline processing; no account required</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="p-gutter-md font-title text-title-md text-light-on-surface align-top">Deletion Safety</th>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Fast swipes risk accidental deletion without a review queue</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Easy to lose multi-selection state while scrolling</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface bg-light-secondary-container/20 align-top">Review queue + instant Undo + 30-day iOS Recently Deleted safety</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="p-gutter-md font-title text-title-md text-light-on-surface align-top">Storage Footprint</th>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Some third-party organizers copy files into an app sandbox</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Native library references with zero duplication</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface bg-light-secondary-container/20 align-top">Direct native iOS Photo Library mapping; zero duplicate storage</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="p-gutter-md font-title text-title-md text-light-on-surface align-top">Ads &amp; Pricing</th>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Frequent full-screen ads or expensive weekly subscriptions</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Ad-free, but lacks paced sorting sessions</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface bg-light-secondary-container/20 align-top">No intrusive ads; transparent Free &amp; Plus rules via Apple IAP</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-Column Sticky-Sidebar + GEO FAQ Accordion -->
+      <section id="faq-list-section" class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left Sticky Category Rail -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">KNOWLEDGE BASE</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Frequently Asked Questions</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Filter by topic to jump straight to privacy, sorting, quotas, or Apple billing.</p>
+            </div>
+
+            <div class="flex flex-wrap lg:flex-col gap-gutter-xs" role="tablist" aria-label="FAQ Categories">
+              <button type="button" onclick="selectCategory(&#39;all&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md min-h-[44px]" data-cat="all">All Topics (16)</button>
+              <button type="button" onclick="selectCategory(&#39;privacy&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="privacy">Privacy, Safety &amp; Storage</button>
+              <button type="button" onclick="selectCategory(&#39;organizing&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="organizing">Sorting &amp; 50,000+ Libraries</button>
+              <button type="button" onclick="selectCategory(&#39;quotas&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="quotas">Quotas &amp; Free vs. Plus</button>
+              <button type="button" onclick="selectCategory(&#39;billing&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="billing">Apple IAP &amp; Account</button>
+            </div>
+          </aside>
+
+          <!-- Right Accordion List -->
+          <div class="lg:col-span-8">
+            <div id="faq-list" data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-sm">
+              <!-- GEO Golden Q1 -->
+              <details open data-cat="privacy" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Does MeowStash upload my photos to any server?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">No. All photo scanning, album sorting, and cleanup happen 100% on-device on your iPhone. No account is required, and your photos never leave your device.</p>
+                </div>
+              </details>
+
+              <!-- GEO Golden Q2 -->
+              <details open data-cat="privacy" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. What happens if I accidentally swipe to delete an important photo?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">You can tap Undo at any time, and marked photos stay in a review queue before final confirmation. Even after confirmation, deleted items go to your iOS &#34;Recently Deleted&#34; album for 30 days so you can recover them anytime.</p>
+                </div>
+              </details>
+
+              <!-- GEO Golden Q3 -->
+              <details data-cat="privacy" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Does sorting photos into albums duplicate files or take extra storage?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">No. MeowStash organizes photos directly within your native iOS Photo Library without copying files, so it uses zero duplicate storage space.</p>
+                </div>
+              </details>
+
+              <!-- GEO Golden Q4 -->
+              <details data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4. How is MeowStash different from basic swipe-to-delete photo cleaners?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Most swipe cleaners only let you keep or delete. MeowStash combines fast one-handed album sorting with safe clutter cleanup so you can both organize meaningful memories and free up storage.</p>
+                </div>
+              </details>
+
+              <!-- GEO Golden Q6 -->
+              <details data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">5. Can MeowStash handle large photo libraries with 50,000+ photos?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Yes. MeowStash indexes and loads photos in lightweight batches by timeline and category, letting you start organizing smoothly without waiting minutes or crashing on 50,000+ photo libraries.</p>
+                </div>
+              </details>
+
+              <!-- 6 -->
+              <details data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">6. How do I sort photos into multiple albums?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Use the Albums tab or album selector drawer to create new albums or switch your active destination album—such as Travel, Family, Friends, or Daily Favorites—at any time.</p>
+                </div>
+              </details>
+
+              <!-- 7 -->
+              <details data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">7. Does MeowStash support batch organizing and full-aspect preview?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Yes. You can queue multiple photo decisions into your pending batch list and review them together before confirming changes, without forcing awkward edge-cropping on landscape shots.</p>
+                </div>
+              </details>
+
+              <!-- 8 -->
+              <details data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">8. What is the difference between the Free tier and MeowStash Plus?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">The Free tier includes core album sorting, cleanup, and Undo functionality within configured limits (FREE_QUOTA = <span data-config="FREE_QUOTA">TBD</span>). Upgrading to MeowStash Plus unlocks expanded organizing capacity (PREMIUM_QUOTA = <span data-config="PREMIUM_QUOTA">TBD</span>) via Apple In-App Purchase with one-tap Restore Purchases.</p>
+                </div>
+              </details>
+
+              <!-- 9 -->
+              <details data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">9. What are the daily and per-session limits?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Exact daily and session caps are centralized in product configuration: DAILY_LIMIT = <span data-config="DAILY_LIMIT">TBD</span>, SESSION_LIMIT = <span data-config="SESSION_LIMIT">TBD</span>. No surprise paywalls or hidden weekly fees.</p>
+                </div>
+              </details>
+
+              <!-- 10 -->
+              <details data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">10. How is quota calculated and when does it reset?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Consumption, undo restoration, and reset timing follow confirmed product configuration: QUOTA_CONSUMPTION_RULE = <span data-config="QUOTA_CONSUMPTION_RULE">TBD</span>, UNDO_QUOTA_RULE = <span data-config="UNDO_QUOTA_RULE">TBD</span>, QUOTA_RESET_RULE = <span data-config="QUOTA_RESET_RULE">TBD</span>.</p>
+                </div>
+              </details>
+
+              <!-- 11 -->
+              <details data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">11. How do I subscribe to MeowStash Plus?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Subscriptions are purchased directly inside the MeowStash iOS app using Apple In-App Purchase (StoreKit 2) and billed to your Apple Account.</p>
+                </div>
+              </details>
+
+              <!-- 12 -->
+              <details data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">12. How do I cancel or manage my subscription?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Open iOS Settings on your iPhone, tap your Apple Account name at the top, choose Subscriptions, and select MeowStash to manage or cancel at least 24 hours before renewal.</p>
+                </div>
+              </details>
+
+              <!-- 13 -->
+              <details data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">13. How do I restore purchases?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Sign in to the App Store with the same Apple Account used for your original purchase, open MeowStash, and tap Restore Purchases in the subscription view.</p>
+                </div>
+              </details>
+
+              <!-- 14 -->
+              <details data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">14. How do I delete my account?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Account deletion controls are available in the Account section when signed in, and you can also request assistance through our official Contact &amp; Support channel. Deleting an account does not automatically cancel an active Apple subscription.</p>
+                </div>
+              </details>
+
+              <!-- 15 -->
+              <details data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">15. How do I request a refund for an Apple IAP purchase?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">All App Store billing and refund requests are handled directly by Apple via reportaproblem.apple.com under your Apple Account purchase history.</p>
+                </div>
+              </details>
+
+              <!-- 16 -->
+              <details data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">16. How do I contact support?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Reach out via the Contact page on meowstash.com or email our support address (SUPPORT_EMAIL: <span data-config="SUPPORT_EMAIL">TBD</span>) with your iOS version and a brief description of your question.</p>
+                </div>
+              </details>
+            </div>
+
+            <p id="faq-empty" class="hidden pt-gutter-lg font-body text-body-md text-light-on-surface-variant">No matching questions found. Try another keyword or browse All Topics.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- High-Intent SEO & GEO Deep-Dive Guides -->
+      <section class="bg-light-surface-container-low border-t border-light-outline-variant py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs mb-gutter-lg">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">GUIDES &amp; DEEP DIVES</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Explore detailed guides &amp; technical documentation</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <a href="#compare-guide" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/en/compare/</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash vs. Swipewipe &amp; Slidebox</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Objective comparison on album sorting, undo safety, and pricing transparency.</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Read comparison →</span>
+            </a>
+
+            <a href="#guide-50k" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/en/guides/</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">How to Organize 50,000+ iPhone Photos</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Step-by-step batch workflow for sorting massive libraries without lag.</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Read guide →</span>
+            </a>
+
+            <a href="#privacy-whitepaper" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/en/privacy-on-device/</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">100% On-Device Privacy Architecture</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">How local iOS Photo Library indexing works with zero server uploads.</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Read whitepaper →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support Contact CTA -->
+      <section class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-section">
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <img src="assets/img/mascot-scarf.png" alt="MeowStash scarf cat greeting" class="w-16 h-16 object-contain shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Still need help?</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Check our Pricing &amp; Quota States or reach out to MeowStash Support.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <a href="../pricing-en/MeowStashPricing.html" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">View Pricing &amp; Quotas</span>
+            </a>
+            <a href="#contact-tbd" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Contact Support</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer Shell (matches Home & Pricing verbatim) -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="assets/img/app-icon-1024.png" alt="MeowStash icon" class="w-8 h-8 rounded-sm object-cover">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash (喵藏)</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Your Photos, Organized. Your Time, Yours.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1">Product</span>
+          <a href="../home-en/MeowStashHome.html#features" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Features</a>
+          <a href="../pricing-en/MeowStashPricing.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Pricing &amp; Plans</a>
+          <a href="#faq-main" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">FAQ &amp; Help Center</a>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1">Legal &amp; Trust</span>
+          <a href="#privacy" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Privacy Policy</a>
+          <a href="#terms" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Terms of Use &amp; EULA</a>
+          <a href="#subscription-terms" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Subscription &amp; Refund Policy</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const MEOWSTASH_CONFIG = {
+      FREE_QUOTA: "TBD",
+      PREMIUM_QUOTA: "TBD",
+      DAILY_LIMIT: "TBD",
+      SESSION_LIMIT: "TBD",
+      QUOTA_CONSUMPTION_RULE: "TBD",
+      UNDO_QUOTA_RULE: "TBD",
+      QUOTA_RESET_RULE: "TBD",
+      SUPPORT_EMAIL: "TBD"
+    };
+    document.querySelectorAll("[data-config]").forEach(function (el) {
+      var key = el.getAttribute("data-config");
+      if (MEOWSTASH_CONFIG[key]) { el.textContent = MEOWSTASH_CONFIG[key]; }
+    });
+
+    var currentCategory = "all";
+    function selectCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".faq-tab").forEach(function (btn) {
+        if (btn.getAttribute("data-cat") === cat) {
+          btn.className = "faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md min-h-[44px]";
+        } else {
+          btn.className = "faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]";
+        }
+      });
+      filterFaq();
+    }
+
+    function filterFaq() {
+      var q = (document.getElementById("faq-search").value || "").toLowerCase().trim();
+      var visibleCount = 0;
+      document.querySelectorAll(".faq-item").forEach(function (item) {
+        var catMatch = currentCategory === "all" || item.getAttribute("data-cat") === currentCategory;
+        var textMatch = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+        if (catMatch && textMatch) {
+          item.classList.remove("hidden");
+          visibleCount++;
+        } else {
+          item.classList.add("hidden");
+        }
+      });
+      var emptyEl = document.getElementById("faq-empty");
+      if (visibleCount === 0) {
+        emptyEl.classList.remove("hidden");
+      } else {
+        emptyEl.classList.add("hidden");
+      }
+    }
+  </script>
+
+
+</body></html>

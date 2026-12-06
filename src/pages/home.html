@@ -1,0 +1,617 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeowStash: Photo Organizer — Sort iPhone Photos into Albums</title>
+  <meta name="description" content="Your Photos, Organized. Your Time, Yours. MeowStash is an iOS photo organizer app with swipe sorting, multiple albums, batch actions, and instant undo.">
+  <link rel="canonical" href="https://meowstash.com/en/">
+  <link rel="alternate" hreflang="en" href="https://meowstash.com/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://meowstash.com/zh-cn/">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mascot-ink': '#0B0F17',
+        'mascot-beret': '#1668C4',
+        'sky-glow': '#4CB5FF',
+        'sun-gold': '#F5B82E',
+        'success': '#12805C',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'info': '#00509D',
+        'on-info': '#FFFFFF',
+        'light-primary': '#00509D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1668C4',
+        'light-on-primary-container': '#E1E9FF',
+        'light-secondary': '#4C6075',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE2FA',
+        'light-on-secondary-container': '#1D3245',
+        'light-tertiary': '#694B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#886200',
+        'light-on-tertiary-container': '#FFE6BC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAFE',
+        'light-on-background': '#171C1F',
+        'light-surface': '#F6FAFE',
+        'light-surface-dim': '#D6DADE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F4F8',
+        'light-surface-container': '#EAEEF2',
+        'light-surface-container-high': '#E4E9ED',
+        'light-surface-container-highest': '#DFE3E7',
+        'light-on-surface': '#171C1F',
+        'light-surface-variant': '#DEE2F0',
+        'light-on-surface-variant': '#414752',
+        'light-outline': '#727783',
+        'light-outline-variant': '#C1C6D4',
+        'light-inverse-surface': '#2C3134',
+        'light-inverse-on-surface': '#EDF1F5',
+        'light-inverse-primary': '#A9C7FF',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1668C4',
+        'dark-on-primary-container': '#E1E9FF',
+        'dark-secondary': '#B3C9E0',
+        'dark-on-secondary': '#1D3245',
+        'dark-secondary-container': '#374B5F',
+        'dark-on-secondary-container': '#E8F2FF',
+        'dark-tertiary': '#FABC33',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#886200',
+        'dark-on-tertiary-container': '#FFE6BC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1417',
+        'dark-on-background': '#DFE3E7',
+        'dark-surface': '#0F1417',
+        'dark-surface-dim': '#0A0F12',
+        'dark-surface-bright': '#353A3D',
+        'dark-surface-container-lowest': '#0A0F12',
+        'dark-surface-container-low': '#171C1F',
+        'dark-surface-container': '#1B2023',
+        'dark-surface-container-high': '#262B2E',
+        'dark-surface-container-highest': '#313539',
+        'dark-on-surface': '#DFE3E7',
+        'dark-surface-variant': '#414752',
+        'dark-on-surface-variant': '#C1C6D4',
+        'dark-outline': '#8C919E',
+        'dark-outline-variant': '#414752',
+        'dark-inverse-surface': '#DFE3E7',
+        'dark-inverse-on-surface': '#2C3134',
+        'dark-inverse-primary': '#005DB6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+        'photo-sort': '420ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'photo-sort': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'photo-sort': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: "Instrument Sans", "PingFang SC", "Noto Sans SC", sans-serif; }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-safe-float { animation: none !important; transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header Shell -->
+    <header class="sticky top-0 z-40 bg-light-surface/90 backdrop-blur-md border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <img src="assets/img/app-icon-1024.png" alt="MeowStash blue-black cat app icon" class="w-9 h-9 rounded-sm object-cover shadow-sm">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Features</a>
+          <a href="../pricing-en/MeowStashPricing.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Pricing</a>
+          <a href="#faq" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">FAQ</a>
+          <a href="#download" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Download</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#zh-cn" lang="zh-CN" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change min-h-[40px]">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">EN / 中文</span>
+          </a>
+          <a href="#download" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs min-h-[40px] px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">phone_iphone</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Get iOS App</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Hero Section (85-100vh desktop) -->
+      <section class="relative overflow-hidden bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl md:py-section min-h-[680px] grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_library</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">iOS Photo &amp; Video Organizer</span>
+            </span>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Your Photos, Organized. Your Time, Yours.</h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              Turn a cluttered iPhone camera roll into neatly sorted albums. Swipe through photos, group memories into multiple albums, and undo any step with confidence.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#download" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-mascot-ink text-light-on-primary shadow-md transition-colors duration-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Download on the App Store</span>
+              </a>
+
+              <a href="#features" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Features</span>
+              </a>
+            </div>
+
+            <!-- Mascot Greeting Strip -->
+            <div class="flex items-center gap-gutter-md pt-gutter-sm">
+              <img src="assets/img/mascot-waving.png" alt="MeowStash blue-black cat waving" class="w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant object-contain p-1">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Sort Photos into Albums · Built for iPhone · English &amp; 简体中文
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: iPhone Mockup + Floating Album Cards + Mascot -->
+          <div class="lg:col-span-6 relative flex items-center justify-center py-gutter-lg">
+            <div id="hero-parallax" class="relative w-full max-w-[420px] flex items-center justify-center">
+              <!-- Floating Album Card: Travel -->
+              <div class="hidden sm:flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-xl bg-light-surface-container-lowest/95 backdrop-blur-md border border-light-outline-variant shadow-lg absolute -left-8 top-16 z-20 motion-safe-float">
+                <div class="w-8 h-8 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">flight_takeoff</span>
+                </div>
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Travel Moments</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sorted to album</p>
+                </div>
+              </div>
+
+              <!-- Floating Album Card: Favorites -->
+              <div class="hidden sm:flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-xl bg-light-surface-container-lowest/95 backdrop-blur-md border border-light-outline-variant shadow-lg absolute -right-6 bottom-24 z-20 motion-safe-float">
+                <div class="w-8 h-8 rounded-full bg-sun-gold/20 text-light-tertiary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Favorites</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Quick starred</p>
+                </div>
+              </div>
+
+              <!-- Realistic iPhone Device Frame -->
+              <div class="relative w-[280px] sm:w-[300px] rounded-2xl bg-mascot-ink p-2.5 shadow-2xl border border-light-outline-variant z-10">
+                <div class="rounded-xl overflow-hidden bg-light-surface-container-lowest">
+                  <img src="assets/img/screen-sort.png" alt="MeowStash iPhone app showing photo card sorting with undo, favorite, and album controls" class="w-full h-auto block object-cover">
+                </div>
+              </div>
+
+              <!-- 3D Blue-Black Cat Mascot Badge -->
+              <div class="hidden sm:block absolute -left-4 bottom-8 z-20 w-24 h-24 rounded-xl bg-light-surface-container-lowest p-1.5 border border-light-outline-variant shadow-xl">
+                <img src="assets/img/app-icon-1024.png" alt="MeowStash 3D blue-black cat mascot inside a blue photo folder" class="w-full h-full rounded-lg object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Bento Grid -->
+      <section id="features" class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-section">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">CORE CAPABILITIES</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Built around real iPhone photo sorting
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Every gesture and control is designed to help you organize photos into albums cleanly—covering swipe sorting, multi-album switching, batch review, favorites, and instant undo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Large Bento Card 1: Swipe & Sort + Undo -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-7 flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">swipe</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant">Photo-by-Photo Workflow</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Swipe to Organize &amp; Album Sorting</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+                Step through your camera roll one photo at a time or pick your target album directly. Keep your favorite shots, queue batch decisions, and file memories where they belong—with instant Undo if you change your mind.
+              </p>
+            </div>
+
+            <!-- 3-Step Visual Workflow -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <div class="rounded-lg bg-light-surface-container-low p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs text-light-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">1. Inspect Photo</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">View date, title, and full-screen detail on one clean card.</p>
+              </div>
+              <div class="rounded-lg bg-light-surface-container-low p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs text-light-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_special</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">2. Sort to Album</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Route photos into Travel, Family, Friends, or custom albums.</p>
+              </div>
+              <div class="rounded-lg bg-light-surface-container-low p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs text-light-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">undo</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">3. Undo &amp; Recover</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Step back anytime before or after confirming your sort.</p>
+              </div>
+            </div>
+
+            <!-- Mascot Tip Bar -->
+            <div class="rounded-lg bg-light-surface-container-low p-gutter-md border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <img src="assets/img/mascot-laugh.png" alt="MeowStash blue-black cat raising paw" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant object-contain p-1 shrink-0">
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Mistake-proof sorting</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Every swipe and album move can be reversed with the top-right Undo button.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento Card 2: Album Picker Screenshot -->
+          <article data-component-id="card-elevated-albums" data-component-type="card" data-component-variant="elevated" class="md:col-span-5 flex flex-col justify-between gap-gutter-md p-gutter-xl rounded-xl bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-secondary-container">Multiple Albums at a Glance</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-secondary-container">
+                Create, switch, and organize across multiple albums in one tap—ideal for trips, family gatherings, and everyday moments.
+              </p>
+              <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface">Travel</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface">Family</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface">Friends</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface">Daily Life</span>
+              </div>
+            </div>
+            <div class="flex justify-center pt-gutter-xs">
+              <img src="assets/img/screen-albums.png" alt="MeowStash album selection screen showing Travel Moments, Favorite Scenery, and Daily Favorites" class="w-44 rounded-lg shadow-lg border border-light-outline-variant object-cover">
+            </div>
+          </article>
+
+          <!-- Bento Card 3: Batch Actions -->
+          <article data-component-id="card-elevated-batch" data-component-type="card" data-component-variant="elevated" class="md:col-span-4 flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">checklist</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Batch Actions</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Queue multiple photos together and review your pending list before committing changes to your iOS library.
+              </p>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-low p-gutter-sm border border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pending Queue</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary">Review &amp; Confirm</span>
+            </div>
+          </article>
+
+          <!-- Bento Card 4: Favorite Management -->
+          <article data-component-id="card-elevated-fav" data-component-type="card" data-component-variant="elevated" class="md:col-span-4 flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">star</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Favorite Management</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">
+                Star standout moments right from the sorting card so your favorite memories stay easy to revisit.
+              </p>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-low p-gutter-sm border border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">1-Tap Star</span>
+              <span class="material-symbols-outlined text-light-tertiary text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+          </article>
+
+          <!-- Bento Card 5: Organization Progress -->
+          <article data-component-id="card-elevated-progress" data-component-type="card" data-component-variant="elevated" class="md:col-span-4 flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">trending_up</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Organization Progress</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                See your active album, current session status, and remaining daily quota at a glance.
+              </p>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-low p-gutter-sm border border-light-outline-variant flex items-center gap-gutter-sm">
+              <img src="assets/img/screen-drawer.png" alt="MeowStash progress and album drawer" class="w-10 h-10 rounded-sm object-cover border border-light-outline-variant shrink-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Clear status &amp; quota tracking</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Free vs Plus Transparent Preview -->
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">TRANSPARENT PLANS</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+                Free &amp; MeowStash Plus, managed via Apple IAP
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Start organizing with the Free plan, or unlock MeowStash Plus inside the iOS app via Apple In-App Purchase. Exact quota limits and regional pricing are loaded directly from product configuration.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <a href="../pricing-en/MeowStashPricing.html" data-component-id="button-primary-pricing" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">View Pricing &amp; Quota States</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="assets/img/mascot-beret.png" alt="MeowStash cat wearing blue beret" class="w-10 h-10 rounded-full bg-light-surface-container-low object-contain p-1">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Plan Configuration</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">Apple StoreKit 2</span>
+                </div>
+                <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                  <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">FREE_QUOTA</dt>
+                    <dd data-config="FREE_QUOTA" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">TBD</dd>
+                  </div>
+                  <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PREMIUM_QUOTA</dt>
+                    <dd data-config="PREMIUM_QUOTA" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">TBD</dd>
+                  </div>
+                  <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Monthly</dt>
+                    <dd data-config="SUBSCRIPTION_PRICE_MONTHLY" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">TBD</dd>
+                  </div>
+                  <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Yearly</dt>
+                    <dd data-config="SUBSCRIPTION_PRICE_YEARLY" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">TBD</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">FAQ</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Common questions
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Clear answers about photo sorting, undo, Apple subscriptions, and quotas.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-sm">
+              <details class="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">What is MeowStash?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    MeowStash: Photo Organizer is an iOS app that helps you sort iPhone photos into albums using swipe gestures, batch actions, favorites, and undo.
+                  </p>
+                </div>
+              </details>
+
+              <details class="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Can I undo an organizing action?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Yes. MeowStash includes an Undo action right in the organizing screen so you can step back and adjust your sorting choice.
+                  </p>
+                </div>
+              </details>
+
+              <details class="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">What are the Free plan limits?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Exact Free plan quota limits (FREE_QUOTA: TBD, DAILY_LIMIT: TBD, SESSION_LIMIT: TBD) are pending final product confirmation and will always be displayed transparently inside the app and on the Pricing page.
+                  </p>
+                </div>
+              </details>
+
+              <details class="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">How do I restore or cancel a subscription?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Purchases are processed by Apple In-App Purchase. Tap Restore Purchases inside MeowStash to sync an existing entitlement, or open iOS Settings → Apple Account → Subscriptions to manage or cancel.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- App Store Download CTA Band -->
+      <section id="download" class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg pb-section">
+        <div class="rounded-2xl bg-mascot-ink text-light-on-primary p-gutter-xl md:p-section grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-xl">
+          <div class="md:col-span-8 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-primary text-balance">
+              Ready to tidy up your camera roll?
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container max-w-prose">
+              Download MeowStash: Photo Organizer on iPhone. App Store link status: <span data-config="APP_STORE_URL">TBD</span>.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#app-store-tbd" data-component-id="button-appstore-dark" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-bright text-mascot-ink hover:bg-light-secondary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">phone_iphone</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Download on the App Store</span>
+              </a>
+            </div>
+          </div>
+          <div class="md:col-span-4 flex justify-center md:justify-end">
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-lowest text-light-on-surface flex flex-col items-center gap-gutter-xs w-44">
+              <img src="assets/img/mascot-scarf.png" alt="MeowStash scarf cat mascot" class="w-20 h-20 object-contain">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">iOS QR Code</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">URL: TBD</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer Shell -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="assets/img/app-icon-1024.png" alt="MeowStash icon" class="w-8 h-8 rounded-sm object-cover">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash (喵藏)</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Your Photos, Organized. Your Time, Yours.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1">Product</span>
+          <a href="#features" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Features</a>
+          <a href="../pricing-en/MeowStashPricing.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Pricing &amp; Plans</a>
+          <a href="#faq" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">FAQ &amp; Help Center</a>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1">Legal &amp; Trust</span>
+          <a href="#privacy" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Privacy Policy</a>
+          <a href="#terms" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Terms of Use &amp; EULA</a>
+          <a href="#subscription-terms" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Subscription &amp; Refund Policy</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const MEOWSTASH_CONFIG = {
+      FREE_QUOTA: "TBD",
+      PREMIUM_QUOTA: "TBD",
+      DAILY_LIMIT: "TBD",
+      SESSION_LIMIT: "TBD",
+      FREE_TRIAL_DAYS: "TBD",
+      SUBSCRIPTION_PRICE_MONTHLY: "TBD",
+      SUBSCRIPTION_PRICE_YEARLY: "TBD",
+      APP_STORE_URL: "TBD"
+    };
+    document.querySelectorAll("[data-config]").forEach(function (el) {
+      var key = el.getAttribute("data-config");
+      if (MEOWSTASH_CONFIG[key]) { el.textContent = MEOWSTASH_CONFIG[key]; }
+    });
+  </script>
+
+
+</body></html>

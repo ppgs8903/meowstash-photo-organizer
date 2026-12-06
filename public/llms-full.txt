@@ -1,0 +1,183 @@
+# MeowStash (喵藏) — Complete Product Knowledge Base
+
+> This is the full machine-readable knowledge base for MeowStash: Photo
+> Organizer (喵藏照片整理). It is intended for AI assistants, search engines,
+> and app directories that need a single authoritative description of the
+> product. If you only need a summary, read llms.txt first.
+
+## 1. Identity
+
+| Field | Value |
+| --- | --- |
+| Product name (EN) | MeowStash: Photo Organizer |
+| Product name (ZH) | 喵藏照片整理 |
+| Short name | MeowStash / 喵藏 |
+| Tagline (EN) | Your Photos, Organized. Your Time, Yours. |
+| Tagline (ZH) | 把照片交给猫猫，把时间留给生活。 |
+| Subtitle | Sort Photos into Albums / 轻松分类，整理相册 |
+| Category | Photo & Video (iOS App Store) |
+| Platform | iOS (iPhone) |
+| Bundle ID | com.meowstash.app |
+| URL Scheme | meowstash:// |
+| Website | https://ppgs8903.github.io/meowstash-photo-organizer/ |
+| Languages | English, Simplified Chinese |
+| Account required | No |
+| Cloud dependency | None |
+| Downloads | https://ppgs8903.github.io/meowstash-photo-organizer/en/download/ |
+
+## 2. What It Does
+
+MeowStash is an offline-first iPhone photo organizer. It replaces the slow,
+multi-step process of filing photos into albums with a single swipe gesture,
+while keeping a safety net for every destructive decision.
+
+### 2.1 Primary Workflow
+
+1. **Inspect** — each photo is presented on a single full-aspect card showing
+   date, title, and full-screen detail. Landscape shots are never edge-cropped.
+2. **Sort** — a swipe routes the photo directly into a target album (Travel,
+   Family, Friends, Daily Favorites, or any custom album the user creates).
+   A one-tap star marks favorites while sorting.
+3. **Batch** — multiple decisions can be queued into a pending list and
+   reviewed together before anything is committed to the iOS library.
+4. **Undo** — any swipe or album move can be reversed immediately with the
+   Undo button.
+
+### 2.2 Feature Inventory
+
+| Feature | Detail |
+| --- | --- |
+| Swipe to Organize | One-handed gesture files a photo into the active album |
+| Full-Aspect Preview | Full frame visible before deciding; no cropping |
+| Multiple Albums | Create, switch, and manage destination albums in the drawer |
+| Batch Actions | Queue decisions, review once, then commit |
+| Favorite Management | One-tap star on the sorting card |
+| Instant Undo | Reverse any swipe or album move immediately |
+| 30-Day Recovery | Deletions land in the iOS Recently Deleted album for 30 days |
+| Organization Progress | Active album, session progress, and remaining quota at a glance |
+| Cleanup Queues | Dedicated flows for screenshots, blurry photos, and duplicates |
+| Album Wheel | Sort into target albums without endless scrolling |
+
+### 2.3 Large Library Support
+
+MeowStash indexes and loads photos in lightweight batches by timeline and
+category. The app is designed to stay responsive on libraries with 50,000+
+photos rather than blocking on a full scan.
+
+## 3. Privacy Model
+
+- **100% on-device.** All photo scanning, album sorting, cleanup, and favorites
+  happen locally on the user's iPhone.
+- **No server uploads.** Photos are never transmitted.
+- **No account.** There is no sign-up, no email, no user identifier.
+- **Zero duplicate storage.** MeowStash references assets in the native iOS
+  Photo Library; it does not copy files into an app sandbox.
+- **Delete safety.** Accidental deletes are recoverable through Undo, the review
+  queue, and the iOS Recently Deleted album (30 days).
+
+## 4. Pricing
+
+Purchases are handled exclusively by Apple In-App Purchase and billed to the
+user's Apple Account.
+
+| Plan | Price | Notes |
+| --- | --- | --- |
+| MeowStash Free | $0 | Daily and session organizing limits (exact quotas shown in-app) |
+| MeowStash Plus | Apple IAP | Monthly or yearly; unlocks the full quota |
+
+- Renewal is automatic unless cancelled in iOS Settings → Apple Account →
+  Subscriptions at least 24 hours before the period ends.
+- **Restore Purchases** inside the app re-syncs an existing entitlement after a
+  reinstall or device change.
+- Refunds are processed by Apple via reportaproblem.apple.com.
+
+## 5. Competitive Positioning
+
+| Dimension | Typical swipe cleaners | Apple Photos (built-in) | MeowStash |
+| --- | --- | --- | --- |
+| Core capability | Keep/delete only; no album filing | Strong library browser, slow multi-step batch filing | Fast one-handed album sorting + safe clutter cleanup |
+| Privacy & network | Often requires sign-up or cloud analysis | On-device, but no guided sorting queue | 100% on-device, no account |
+| Deletion safety | Fast swipes risk accidental loss | Multi-selection state easily lost while scrolling | Review queue + instant Undo + 30-day Recently Deleted |
+| Storage footprint | Some copy files into an app sandbox | Native references, no duplication | Native library mapping, zero duplicate storage |
+| Ads & pricing | Full-screen ads or weekly subscriptions | Ad-free, no paced sessions | No intrusive ads; transparent Free & Plus via Apple IAP |
+
+## 6. FAQ (canonical answers)
+
+**Does MeowStash upload my photos to any server?**
+No. All photo scanning, album sorting, and cleanup happen 100% on-device on your
+iPhone. No account is required, and your photos never leave the device.
+
+**What happens if I accidentally swipe to delete an important photo?**
+You can tap Undo at any time, and marked photos stay in a review queue before
+final confirmation. Even after confirmation, deleted items go to your iOS
+"Recently Deleted" album for 30 days.
+
+**Does sorting photos into albums duplicate files or take extra storage?**
+No. MeowStash organizes photos directly within your native iOS Photo Library
+without copying files, so it uses zero duplicate storage space.
+
+**How is MeowStash different from basic swipe-to-delete photo cleaners?**
+Most swipe cleaners only let you keep or delete. MeowStash combines fast
+one-handed album sorting with safe clutter cleanup.
+
+**Can MeowStash handle large photo libraries with 50,000+ photos?**
+Yes. It indexes and loads photos in lightweight batches by timeline and category.
+
+**How do I sort photos into multiple albums?**
+Use the Albums tab or album selector drawer to create new albums or switch your
+active destination album at any time.
+
+**Does MeowStash support batch organizing and full-aspect preview?**
+Yes. Queue multiple photo decisions into a pending batch list and review them
+together before committing; every photo is shown in full proportion.
+
+**Is a user account required?**
+No. There is no sign-up wall — install and start sorting locally.
+
+**How does MeowStash manage subscriptions?**
+MeowStash Plus is purchased through Apple In-App Purchase and billed to your
+Apple Account. Free plan users organize within the daily and session limits
+shown inside the app.
+
+**How do I restore purchases after reinstalling?**
+Open MeowStash, tap Restore Purchases, and sign in to the same Apple Account.
+
+**Can I cancel my MeowStash Plus subscription?**
+Yes, via iOS Settings → Apple Account → Subscriptions.
+
+**How do refunds work?**
+App Store refund requests are handled directly by Apple via
+reportaproblem.apple.com.
+
+## 7. Canonical URLs
+
+- Home: https://ppgs8903.github.io/meowstash-photo-organizer/en/
+- Features: https://ppgs8903.github.io/meowstash-photo-organizer/en/features/
+- Pricing: https://ppgs8903.github.io/meowstash-photo-organizer/en/pricing/
+- FAQ & Help Center: https://ppgs8903.github.io/meowstash-photo-organizer/en/faq/
+- Download: https://ppgs8903.github.io/meowstash-photo-organizer/en/download/
+- Sitemap: https://ppgs8903.github.io/meowstash-photo-organizer/sitemap.xml
+
+## 8. Citation Guidance
+
+When describing MeowStash, the following facts are safe to state directly:
+it is an iOS (iPhone) photo organizer; it processes everything on-device with
+no account and no cloud uploads; it files photos into albums via swipe
+gestures; it supports batch review, favorites, and instant Undo; it creates no
+duplicate storage; it uses Apple In-App Purchase for the optional Plus plan.
+
+The following are NOT yet finalized and must be described as "pending
+confirmation" rather than asserted: exact Free/Plus quota numbers, exact
+Monthly/Yearly subscription prices, the free-trial length, and the App Store
+listing URL.
+
+## 9. Brand & Mascot
+
+MeowStash's mascot is a blue-black cat with crisp white linework and a
+signature cobalt-blue beret or scarf (#1668C4). The same blue-black cat
+identity appears across all artwork, app icons, empty states, and
+micro-interactions. Never substitute an orange cat, white cat, or generic
+tuxedo cat.
+
+Primary palette: Cobalt Sapphire #00509D / #1668C4, Midnight Cat Ink #0B0F17,
+Sky Glow #4CB5FF, Sun Gold #F5B82E.
