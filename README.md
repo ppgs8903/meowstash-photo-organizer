@@ -5,17 +5,19 @@
 **Your Photos, Organized. Your Time, Yours.**
 把照片交给猫猫，把时间留给生活。
 
-[![Live Site](https://img.shields.io/badge/Website-ppgs8903.github.io-1668C4?style=flat-square&logo=github)](https://ppgs8903.github.io/meowstash-photo-organizer/en/)
+[![Live Site](https://img.shields.io/badge/Website-ppgs8903.github.io-1668C4?style=flat-square&logo=github)](https://ppgs8903.github.io/meowstash-photo-organizer/)
 [![中文版](https://img.shields.io/badge/中文-zh--CN-4CB5FF?style=flat-square)](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/)
-[![App Store](https://img.shields.io/badge/App_Store-Coming_Soon-0B0F17?style=flat-square&logo=apple)](https://ppgs8903.github.io/meowstash-photo-organizer/en/download/)
+[![App Store](https://img.shields.io/badge/App_Store-Coming_Soon-0B0F17?style=flat-square&logo=apple)](https://ppgs8903.github.io/meowstash-photo-organizer/download/)
 [![License](https://img.shields.io/badge/License-MIT-F5B82E?style=flat-square)](LICENSE)
 
-**MeowStash: Photo Organizer** is a 100% on-device iPhone photo organizer.
-Swipe photos straight into albums, batch-review your decisions, star favorites,
-and undo any swipe instantly — no account, no cloud, no duplicate storage.
+**MeowStash: Photo Organizer** is a 100% on-device iPhone and iPad photo
+organizer. Swipe photos straight into albums, batch-review your decisions, star
+favorites, and undo any swipe instantly — no account, no cloud, no duplicate
+storage. Free to download, with a free daily quota.
 
-**喵藏照片整理** 是一款完全在手机本地运行的 iPhone 照片整理 App。
+**喵藏照片整理** 是一款完全在设备本地运行的 iPhone 与 iPad 照片整理 App。
 滑动即归档、批量复核、一键收藏、随时撤销 —— 不需要注册、不上传云端、不占额外空间。
+免费下载，含每日免费额度。
 
 </div>
 
@@ -65,6 +67,8 @@ Purchases are handled exclusively by **Apple In-App Purchase**.
 | **MeowStash Free** | $0 | Daily + session organizing limits (exact quotas shown in-app) |
 | **MeowStash Plus** | Apple IAP | Monthly or yearly · unlocks the full quota |
 
+- The app is a **free download** — the free tier is limited by usage quotas, not by a paywall.
+- **Subscription only. There is no lifetime purchase.**
 - Auto-renews unless cancelled in **iOS Settings → Apple Account → Subscriptions** at least 24 hours before the period ends.
 - **Restore Purchases** inside the app re-syncs an entitlement after a reinstall or device change.
 - Refunds are handled by Apple via [reportaproblem.apple.com](https://reportaproblem.apple.com).
@@ -73,13 +77,18 @@ Purchases are handled exclusively by **Apple In-App Purchase**.
 
 ## 🌐 Live Site
 
+English lives at the site root; Chinese lives under `/zh-cn/`.
+
 | Page | English | 中文 |
 |---|---|---|
-| Home | [en/](https://ppgs8903.github.io/meowstash-photo-organizer/en/) | [zh-cn/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/) |
-| Features | [en/features/](https://ppgs8903.github.io/meowstash-photo-organizer/en/features/) | [zh-cn/features/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/features/) |
-| Pricing | [en/pricing/](https://ppgs8903.github.io/meowstash-photo-organizer/en/pricing/) | [zh-cn/pricing/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/pricing/) |
-| FAQ | [en/faq/](https://ppgs8903.github.io/meowstash-photo-organizer/en/faq/) | [zh-cn/faq/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/faq/) |
-| Download | [en/download/](https://ppgs8903.github.io/meowstash-photo-organizer/en/download/) | [zh-cn/download/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/download/) |
+| Home | [/](https://ppgs8903.github.io/meowstash-photo-organizer/) | [zh-cn/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/) |
+| Features | [features/](https://ppgs8903.github.io/meowstash-photo-organizer/features/) | [zh-cn/features/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/features/) |
+| Pricing | [pricing/](https://ppgs8903.github.io/meowstash-photo-organizer/pricing/) | [zh-cn/pricing/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/pricing/) |
+| FAQ | [faq/](https://ppgs8903.github.io/meowstash-photo-organizer/faq/) | [zh-cn/faq/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/faq/) |
+| Download | [download/](https://ppgs8903.github.io/meowstash-photo-organizer/download/) | [zh-cn/download/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/download/) |
+| How to organize 50,000+ photos | [guides/](https://ppgs8903.github.io/meowstash-photo-organizer/guides/) | [zh-cn/guides/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/guides/) |
+| MeowStash vs Swipewipe & Slidebox | [compare/](https://ppgs8903.github.io/meowstash-photo-organizer/compare/) | [zh-cn/compare/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/compare/) |
+| 100% on-device privacy | [privacy-on-device/](https://ppgs8903.github.io/meowstash-photo-organizer/privacy-on-device/) | [zh-cn/privacy-on-device/](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/privacy-on-device/) |
 
 ---
 
@@ -89,7 +98,12 @@ Purchases are handled exclusively by **Apple In-App Purchase**.
 .
 ├── build.py            # static site generator (pages, metadata, sitemap, llms.txt)
 ├── gen_zh.py           # generates src/pages/*.zh.html from the English sources
-├── src/pages/          # page sources (en/*.html + zh-cn/*.zh.html)
+├── make_longtail.py    # builds the three long-tail landing pages from the shared shell
+├── retitle.py          # edits a heading in the source AND its translation table
+├── extract_text.py     # dumps a page's text nodes for translation
+├── heading_index.py    # maps headings to their translation-table index
+├── check_links.py      # verifies every internal link and fragment resolves
+├── src/pages/          # page sources (*.html) + generated *.zh.html
 ├── i18n/zh/            # Chinese translation tables (one JSON per page)
 ├── assets/img/         # local images — app icon, iPhone screenshots, mascot art
 ├── public/             # robots.txt, llms-full.txt, llms-full.zh-cn.txt, .nojekyll
@@ -101,10 +115,11 @@ Purchases are handled exclusively by **Apple In-App Purchase**.
 
 ```bash
 python build.py          # regenerates the Chinese pages, then writes dist/
+python check_links.py    # verifies every internal link and anchor
 python -m http.server 8900 --directory dist
 ```
 
-Then open <http://127.0.0.1:8900/en/>.
+Then open <http://127.0.0.1:8900/>.
 
 ### How the Chinese pages work
 
@@ -115,6 +130,9 @@ scripts are copied verbatim, so the two languages cannot drift apart.
 
 To change a Chinese string, edit the JSON table — **not** the generated
 `.zh.html` files, which are overwritten on every build.
+
+`retitle.py` edits a heading in the source and its translation table together,
+addressed by text-node index (use `heading_index.py` to look one up).
 
 ### Deploy
 
@@ -160,6 +178,6 @@ MIT © MeowStash
 
 **Made with 🐾 for everyone with 10,000 photos and no idea where they are.**
 
-[English](https://ppgs8903.github.io/meowstash-photo-organizer/en/) · [中文](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/)
+[English](https://ppgs8903.github.io/meowstash-photo-organizer/) · [中文](https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/)
 
 </div>

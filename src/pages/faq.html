@@ -278,7 +278,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </nav>
 
             <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
-              Answers built for privacy, safety &amp; speed.
+              iPhone Photo Organizer FAQ: Privacy, Storage &amp; Safety Answers
             </h1>
             <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
               Everything you need to know about MeowStash&#39;s 100% on-device sorting, zero storage duplication, 30-day Recently Deleted safety, and transparent Apple In-App Purchase rules.
@@ -323,7 +323,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
                 <a href="#comparison" class="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center font-label text-label-md text-light-primary hover:border-light-primary transition-colors duration-state-change">Comparison</a>
-                <a href="#faq-list-section" class="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center font-label text-label-md text-light-primary hover:border-light-primary transition-colors duration-state-change">All 16 FAQs</a>
+                <a href="#faq-list-section" class="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center font-label text-label-md text-light-primary hover:border-light-primary transition-colors duration-state-change">All 17 FAQs</a>
               </div>
             </div>
           </div>
@@ -336,7 +336,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
             <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">SIDE-BY-SIDE COMPARISON</span>
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-              Why MeowStash instead of basic swipe cleaners?
+              Why MeowStash instead of a basic swipe cleaner?
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
               Built directly around the six issues iPhone users run into most: forced subscriptions, server uploads, accidental deletions, missing album workflows, lag on huge libraries, and duplicate file storage.
@@ -402,7 +402,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <div class="flex flex-wrap lg:flex-col gap-gutter-xs" role="tablist" aria-label="FAQ Categories">
-              <button type="button" onclick="selectCategory(&#39;all&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md min-h-[44px]" data-cat="all">All Topics (16)</button>
+              <button type="button" onclick="selectCategory(&#39;all&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md min-h-[44px]" data-cat="all">All Topics (17)</button>
               <button type="button" onclick="selectCategory(&#39;privacy&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="privacy">Privacy, Safety &amp; Storage</button>
               <button type="button" onclick="selectCategory(&#39;organizing&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="organizing">Sorting &amp; 50,000+ Libraries</button>
               <button type="button" onclick="selectCategory(&#39;quotas&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="quotas">Quotas &amp; Free vs. Plus</button>
@@ -588,6 +588,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Reach out via the Contact page on meowstash.com or email our support address (SUPPORT_EMAIL: <span data-config="SUPPORT_EMAIL">TBD</span>) with your iOS version and a brief description of your question.</p>
                 </div>
               </details>
+
+              <!-- 17 -->
+              <details data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">17. Does MeowStash work on iPad?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Yes. MeowStash runs on iPad in compatibility mode, so you can continue sorting on a larger screen when you want to review many shots at once. The same on-device privacy model applies: nothing is uploaded, and photos are referenced in the native Photo Library rather than copied.</p>
+                </div>
+              </details>
             </div>
 
             <p id="faq-empty" class="hidden pt-gutter-lg font-body text-body-md text-light-on-surface-variant">No matching questions found. Try another keyword or browse All Topics.</p>
@@ -604,27 +615,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            <a href="#compare-guide" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+            <a href="/compare/" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/en/compare/</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/compare/</span>
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash vs. Swipewipe &amp; Slidebox</h3>
                 <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Objective comparison on album sorting, undo safety, and pricing transparency.</p>
               </div>
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Read comparison →</span>
             </a>
 
-            <a href="#guide-50k" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+            <a href="/guides/" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/en/guides/</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/guides/</span>
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">How to Organize 50,000+ iPhone Photos</h3>
                 <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Step-by-step batch workflow for sorting massive libraries without lag.</p>
               </div>
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Read guide →</span>
             </a>
 
-            <a href="#privacy-whitepaper" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+            <a href="/privacy-on-device/" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/en/privacy-on-device/</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/privacy-on-device/</span>
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">100% On-Device Privacy Architecture</h3>
                 <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">How local iOS Photo Library indexing works with zero server uploads.</p>
               </div>

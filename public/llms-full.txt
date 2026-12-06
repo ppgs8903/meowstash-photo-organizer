@@ -16,14 +16,14 @@
 | Tagline (ZH) | 把照片交给猫猫，把时间留给生活。 |
 | Subtitle | Sort Photos into Albums / 轻松分类，整理相册 |
 | Category | Photo & Video (iOS App Store) |
-| Platform | iOS (iPhone) |
+| Platform | iOS (iPhone and iPad, compatibility mode) |
 | Bundle ID | com.meowstash.app |
 | URL Scheme | meowstash:// |
 | Website | https://ppgs8903.github.io/meowstash-photo-organizer/ |
 | Languages | English, Simplified Chinese |
 | Account required | No |
 | Cloud dependency | None |
-| Downloads | https://ppgs8903.github.io/meowstash-photo-organizer/en/download/ |
+| Downloads | https://ppgs8903.github.io/meowstash-photo-organizer/download/ |
 
 ## 2. What It Does
 
@@ -85,6 +85,10 @@ user's Apple Account.
 | MeowStash Free | $0 | Daily and session organizing limits (exact quotas shown in-app) |
 | MeowStash Plus | Apple IAP | Monthly or yearly; unlocks the full quota |
 
+- The app is a **free download**; the free tier is limited by usage quotas
+  rather than by a paywall.
+- **Subscription only — there is no lifetime purchase.** MeowStash Plus is
+  offered as a monthly or yearly auto-renewing subscription.
 - Renewal is automatic unless cancelled in iOS Settings → Apple Account →
   Subscriptions at least 24 hours before the period ends.
 - **Restore Purchases** inside the app re-syncs an existing entitlement after a
@@ -151,11 +155,14 @@ reportaproblem.apple.com.
 
 ## 7. Canonical URLs
 
-- Home: https://ppgs8903.github.io/meowstash-photo-organizer/en/
-- Features: https://ppgs8903.github.io/meowstash-photo-organizer/en/features/
-- Pricing: https://ppgs8903.github.io/meowstash-photo-organizer/en/pricing/
-- FAQ & Help Center: https://ppgs8903.github.io/meowstash-photo-organizer/en/faq/
-- Download: https://ppgs8903.github.io/meowstash-photo-organizer/en/download/
+- Home: https://ppgs8903.github.io/meowstash-photo-organizer/
+- Features: https://ppgs8903.github.io/meowstash-photo-organizer/features/
+- Pricing: https://ppgs8903.github.io/meowstash-photo-organizer/pricing/
+- FAQ & Help Center: https://ppgs8903.github.io/meowstash-photo-organizer/faq/
+- Download: https://ppgs8903.github.io/meowstash-photo-organizer/download/
+- How to Organize 50,000+ iPhone Photos: https://ppgs8903.github.io/meowstash-photo-organizer/guides/
+- MeowStash vs Swipewipe & Slidebox: https://ppgs8903.github.io/meowstash-photo-organizer/compare/
+- 100% On-Device Privacy: https://ppgs8903.github.io/meowstash-photo-organizer/privacy-on-device/
 - Sitemap: https://ppgs8903.github.io/meowstash-photo-organizer/sitemap.xml
 
 ## 8. Citation Guidance

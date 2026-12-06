@@ -39,32 +39,37 @@ SITE = "https://ppgs8903.github.io/meowstash-photo-organizer"
 BASE = "/meowstash-photo-organizer"
 
 # --- page registry -------------------------------------------------------
-# key -> (source file, output path, route path)
-EN_PAGES = {
-    "home": ("home.html", "en/index.html", "/en/"),
-    "features": ("features.html", "en/features/index.html", "/en/features/"),
-    "pricing": ("pricing.html", "en/pricing/index.html", "/en/pricing/"),
-    "faq": ("faq.html", "en/faq/index.html", "/en/faq/"),
-    "download": ("download.html", "en/download/index.html", "/en/download/"),
+# key -> (english source file, english route, chinese route)
+#
+# English is the default language and lives at the site root; Chinese lives
+# under /zh-cn/. Every route must end with a slash so GitHub Pages resolves
+# <route>index.html without a redirect.
+ROUTES = {
+    "home": ("home.html", "/", "/zh-cn/"),
+    "features": ("features.html", "/features/", "/zh-cn/features/"),
+    "pricing": ("pricing.html", "/pricing/", "/zh-cn/pricing/"),
+    "faq": ("faq.html", "/faq/", "/zh-cn/faq/"),
+    "download": ("download.html", "/download/", "/zh-cn/download/"),
+    # long-tail landing pages
+    "guides": ("guides.html", "/guides/", "/zh-cn/guides/"),
+    "compare": ("compare.html", "/compare/", "/zh-cn/compare/"),
+    "privacy": ("privacy-on-device.html", "/privacy-on-device/", "/zh-cn/privacy-on-device/"),
 }
 
-# The Chinese pages are generated from the English sources by substituting a
-# translation table, so the two languages can never drift structurally.
-ZH_PAGES = {
-    key: (src.replace(".html", ".zh.html"),
-          out.replace("en/", "zh-cn/", 1),
-          route.replace("/en/", "/zh-cn/", 1))
-    for key, (src, out, route) in EN_PAGES.items()
-}
+LANGS = ("en", "zh-cn")
 
-LANGS = {"en": EN_PAGES, "zh-cn": ZH_PAGES}
 
-NAV = [
-    ("Features", "/en/features/"),
-    ("Pricing", "/en/pricing/"),
-    ("FAQ", "/en/faq/"),
-    ("Download", "/en/download/"),
-]
+def route_to_out(route: str) -> str:
+    """Route path -> output file path inside dist/."""
+    rel = route.lstrip("/")
+    if rel == "":
+        return "index.html"
+    return rel + "index.html"
+
+
+def out_depth(out_name: str) -> int:
+    """How many directories deep the output file sits below dist/."""
+    return out_name.count("/")
 
 
 def rel_to_site(path: str) -> str:
@@ -72,52 +77,66 @@ def rel_to_site(path: str) -> str:
     return SITE + path
 
 
-def rewrite_links(html: str, out_name: str, lang: str) -> str:
-    """Rewrite old relative .html links and local asset paths.
+def rewrite_links(html: str, out_name: str, lang: str,
+                  other_route: str = "/") -> str:
+    """Rewrite internal links and local asset paths.
 
-    Internal links use paths RELATIVE to the page's own directory. That keeps
-    the site working unchanged whether it is served from
+    Sources use ROOT-RELATIVE paths ("/pricing/", "/zh-cn/faq/").  At build
+    time they are resolved to paths RELATIVE to the page's own directory, so
+    the site works unchanged whether it is served from
     ppgs8903.github.io/meowstash-photo-organizer/ (project Pages) or from the
     domain root once a CNAME is added -- an absolute /meowstash-photo-organizer
     prefix would 404 in the custom-domain case.
     """
-    # depth of the page below the site root: en/ -> 1, en/faq/ -> 2
-    depth = out_name.count("/")
-    up = "../" * depth
+    up = "../" * out_depth(out_name)
 
-    repl = {
-        r"\.\./pricing-en/MeowStashPricing\.html": up + "en/pricing/",
-        r"\.\./features-en/MeowStashFeatures\.html": up + "en/features/",
-        r"\.\./faq-en/MeowStashFAQ\.html": up + "en/faq/",
-        r"\.\./download-en/MeowStashDownload\.html": up + "en/download/",
-        r"\.\./home-en/MeowStashHome\.html": up + "en/",
+    # 1. legacy hand-written filenames -> the new route paths
+    legacy = {
+        r"\.\./pricing-en/MeowStashPricing\.html": "/pricing/",
+        r"\.\./features-en/MeowStashFeatures\.html": "/features/",
+        r"\.\./faq-en/MeowStashFAQ\.html": "/faq/",
+        r"\.\./download-en/MeowStashDownload\.html": "/download/",
+        r"\.\./home-en/MeowStashHome\.html": "/",
     }
-    for pat, rep in repl.items():
+    for pat, rep in legacy.items():
         html = re.sub(pat, rep, html)
 
-    # cross-page section anchors
-    html = html.replace('href="../home-en/MeowStashHome.html#features"',
-                        'href="' + up + 'en/#features"')
-    html = html.replace('href="../home-en/MeowStashHome.html#download"',
-                        'href="' + up + 'en/#download"')
+    # 2. the absolute meowstash.com URLs baked into the originals
+    for path in ("/", "/features/", "/pricing/", "/faq/", "/download/",
+                 "/guides/", "/compare/", "/privacy-on-device/"):
+        # English is the default language -> the site root
+        html = html.replace(f"https://meowstash.com/en{path}", path)
+        html = html.replace(f"https://meowstash.com{path}", path)
+        html = html.replace(f"https://meowstash.com/zh-cn{path}", "/zh-cn" + path)
 
-    # local assets -> relative
+    # 3. the guide paths printed as literal text on the FAQ page
+    html = html.replace("/en/compare/", "/compare/")
+    html = html.replace("/en/guides/", "/guides/")
+    html = html.replace("/en/privacy-on-device/", "/privacy-on-device/")
+
+    # 4. assets: sources use "/assets/..." , resolve to the page's depth
+    html = html.replace('src="/assets/', 'src="' + up + "assets/")
     html = html.replace('src="assets/', 'src="' + up + "assets/")
-    html = html.replace('src="../assets/', 'src="' + up + "assets/")
 
-    # absolute site-prefixed links left over from an earlier build
+    # 5. the language switcher points at the same page in the other language
+    html = html.replace('href="#zh-cn"', 'href="' + up + other_route.lstrip("/") + '"')
+    html = html.replace('href="#en"', 'href="' + up + other_route.lstrip("/") + '"')
+
+    # 6. resolve every remaining root-relative internal path to a relative one
+    html = re.sub(r'href="/(?!/|https?:)([^"]*)"',
+                  lambda m: 'href="' + up + m.group(1) + '"', html)
+
+    # 6b. a section anchor only makes sense on the page that owns the section.
+    # The header/footer shell is shared across every page, so on a page without
+    # that section the link must point at the page that has it.
+    present = set(re.findall(r'id="([^"]+)"', html))
+    for anchor, route in (("features", "/features/"), ("faq", "/faq/"),
+                          ("download", "/download/"), ("privacy", "/privacy-on-device/")):
+        if anchor not in present:
+            html = html.replace(f'href="#{anchor}"', f'href="{up}{route.lstrip("/")}"')
+
+    # 7. drop the old site-prefix prefix if it ever shows up
     html = html.replace('"' + BASE + "/", '"')
-    html = html.replace('href="/en/', 'href="' + up + 'en/')
-
-    # point the language switcher at the real translated page
-    other = "zh-cn" if lang == "en" else "en"
-    html = html.replace('href="#zh-cn"', f'href="{up}{other}/"')
-    html = html.replace('href="#en"', f'href="{up}{other}/"')
-
-    # the old absolute meowstash.com locale links
-    for old in (f"https://meowstash.com/{other}/", f"https://meowstash.com/en/",
-                f"https://meowstash.com/zh-cn/"):
-        html = html.replace(old, f"{up}{other}/")
 
     return html
 
@@ -130,12 +149,12 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
     canonical = rel_to_site(path)
     if lang == "en":
         alt_en = canonical
-        alt_zh = SITE + "/zh-cn/" + path[len("/en/"):]
+        alt_zh = SITE + "/zh-cn/" + path.lstrip("/")
         og_locale = "en_US"
         html_lang = "en"
     else:
         alt_zh = canonical
-        alt_en = SITE + "/en/" + path[len("/zh-cn/"):]
+        alt_en = SITE + "/" + path[len("/zh-cn/"):]
         og_locale = "zh_CN"
         html_lang = "zh-CN"
 
@@ -200,10 +219,19 @@ def main() -> None:
         if p.exists():
             shutil.copy(p, DIST / extra)
 
-    for lang, pages in LANGS.items():
-        for key, (src_name, out_name, route) in pages.items():
-            html = (SRC / "pages" / src_name).read_text(encoding="utf-8")
-            html = rewrite_links(html, out_name, lang)
+    for lang in LANGS:
+        for key, (src_name, en_route, zh_route) in ROUTES.items():
+            route = en_route if lang == "en" else zh_route
+            out_name = route_to_out(route)
+
+            if lang == "en":
+                source = SRC / "pages" / src_name
+            else:
+                source = SRC / "pages" / src_name.replace(".html", ".zh.html")
+
+            html = source.read_text(encoding="utf-8")
+            other_route = zh_route if lang == "en" else en_route
+            html = rewrite_links(html, out_name, lang, other_route)
             html = upsert_head(
                 html,
                 title=META[lang][key]["title"],
@@ -217,17 +245,7 @@ def main() -> None:
             out = DIST / out_name
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(html, encoding="utf-8")
-            print(f"  {route:24} <- src/pages/{src_name}")
-
-    # root redirect to /en/
-    (DIST / "index.html").write_text(
-        '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
-        '<meta http-equiv="refresh" content="0; url=' + BASE + '/en/">'
-        '<link rel="canonical" href="' + SITE + '/en/">'
-        '<title>MeowStash: Photo Organizer — Sort iPhone Photos into Albums</title>'
-        '</head><body><p>Redirecting to <a href="' + BASE + '/en/">MeowStash</a>…</p>'
-        '</body></html>',
-        encoding="utf-8")
+            print(f"  {route:26} <- {source.name}")
 
     # 404 -> a real page so deep links land on styled content. It lives at the
     # site root, so its relative links are rewritten for depth 0.
@@ -237,7 +255,7 @@ def main() -> None:
         html,
         title=META["en"]["home"]["title"],
         description=META["en"]["home"]["description"],
-        path="/en/",
+        path="/",
         jsonld=JSONLD["en"]["home"].strip(),
         og_image="/assets/img/app-icon-1024.png",
         priority=META["en"]["home"]["priority"],
@@ -247,10 +265,10 @@ def main() -> None:
 
     # sitemap
     urls = "\n".join(
-        f"  <url>\n    <loc>{rel_to_site(pages[k][2])}</loc>\n"
+        f"  <url>\n    <loc>{rel_to_site(en_route if lang == 'en' else zh_route)}</loc>\n"
         f"    <changefreq>monthly</changefreq>\n"
         f"    <priority>{META[lang][k]['priority']}</priority>\n  </url>"
-        for lang, pages in LANGS.items() for k in pages)
+        for lang in LANGS for k, (_src, en_route, zh_route) in ROUTES.items())
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -299,6 +317,28 @@ META_EN = {
                         "duplication, and no account required."),
         "priority": "0.9",
     },
+    "guides": {
+        "title": "How to Organize 50,000+ iPhone Photos Into Albums — MeowStash",
+        "description": ("Step-by-step workflow for sorting a large iPhone photo "
+                        "library into albums without lag. Batched on-device "
+                        "indexing, batch review queue, instant undo, zero duplicate "
+                        "storage."),
+        "priority": "0.8",
+    },
+    "compare": {
+        "title": "MeowStash vs Swipewipe & Slidebox — Photo Organizer Comparison",
+        "description": ("Objective comparison of MeowStash, Swipewipe and Slidebox "
+                        "on album sorting, undo safety, privacy, storage footprint "
+                        "and pricing transparency."),
+        "priority": "0.8",
+    },
+    "privacy": {
+        "title": "100% On-Device Photo Organization — No Cloud, No Uploads | MeowStash",
+        "description": ("How MeowStash sorts iPhone photos entirely on-device: no "
+                        "account, no server, no uploads, and zero duplicate storage. "
+                        "Works offline, with or without iCloud."),
+        "priority": "0.8",
+    },
 }
 
 META_ZH = {
@@ -332,6 +372,24 @@ META_ZH = {
                         "不占用额外存储，无需注册账号。"),
         "priority": "0.9",
     },
+    "guides": {
+        "title": "如何整理五万张 iPhone 照片并分类进相册 — 喵藏",
+        "description": ("批量整理超大 iPhone 照片库的分步教程。分批本地索引、批量复核队列、"
+                        "即时撤销、零额外存储占用。"),
+        "priority": "0.8",
+    },
+    "compare": {
+        "title": "喵藏 vs Swipewipe vs Slidebox — 照片整理 App 对比",
+        "description": ("客观对比喵藏、Swipewipe 与 Slidebox 在相册整理、撤销安全、隐私、"
+                        "存储占用和价格透明度上的差异。"),
+        "priority": "0.8",
+    },
+    "privacy": {
+        "title": "100% 本地照片整理 — 不上传云端 | 喵藏",
+        "description": ("喵藏如何完全在本地整理 iPhone 照片：无需注册账号、没有服务器、"
+                        "零上传，且不占用额外存储。离线可用，不依赖 iCloud。"),
+        "priority": "0.8",
+    },
 }
 
 META = {"en": META_EN, "zh-cn": META_ZH}
@@ -349,6 +407,8 @@ def _app_node(lang: str = "en") -> str:
             "One-tap favorite management while sorting",
             "Instant Undo plus 30-day iOS Recently Deleted safety",
             "Zero duplicate storage - files are referenced in the native library",
+            "Works on iPhone and iPad",
+            "Free download with a free daily quota - no lifetime purchase required",
         ]
         prefix = "en"
     else:
@@ -362,6 +422,8 @@ def _app_node(lang: str = "en") -> str:
             "整理过程中一键收藏",
             "即时撤销，外加 30 天 iOS 最近删除安全保障",
             "零额外存储占用，直接引用系统相册文件",
+            "支持 iPhone 与 iPad",
+            "免费下载并含每日免费额度，无需买断",
         ]
         prefix = "zh-cn"
     return """    {
@@ -370,9 +432,9 @@ def _app_node(lang: str = "en") -> str:
       "alternateName": "喵藏照片整理",
       "operatingSystem": "iOS",
       "applicationCategory": "PhotographyApplication",
-      "url": "%s/%s/",
-      "downloadUrl": "%s/%s/download/",
-      "installUrl": "%s/%s/download/",
+      "url": "%s/",
+      "downloadUrl": "%s/download/",
+      "installUrl": "%s/download/",
       "inLanguage": ["en", "zh-CN"],
       "image": "%s/assets/img/app-icon-1024.png",
       "screenshot": [
@@ -399,14 +461,14 @@ def _app_node(lang: str = "en") -> str:
         "@type": "Organization",
         "name": "MeowStash"
       }
-    }""" % (SITE, prefix, SITE, prefix, SITE, prefix, SITE, SITE, SITE, SITE,
+    }""" % (SITE, SITE, SITE, SITE, SITE, SITE, SITE,
            json_str(desc),
            ",\n".join('        %s' % json_str(f) for f in features))
 
 
 def _breadcrumbs(route: str, label: str) -> str:
-    items = [("Home", "/en/")]
-    if route != "/en/":
+    items = [("Home", "/")]
+    if route != "/":
         items.append((label, route))
     parts = []
     for i, (name, item) in enumerate(items, start=1):
@@ -530,6 +592,11 @@ FAQ_QA = [
      "App Store refund requests are handled directly by Apple via "
      "reportaproblem.apple.com. Review our Subscription Terms, Privacy Policy, and "
      "EULA for the full policy text."),
+    ("Does MeowStash work on iPad?",
+     "Yes. MeowStash runs on iPad in compatibility mode, so you can continue "
+     "sorting on a larger screen when you want to review many shots at once. The "
+     "same on-device privacy model applies: nothing is uploaded, and photos are "
+     "referenced in the native Photo Library rather than copied."),
 ]
 
 HOME_FAQ_ZH = [
@@ -581,30 +648,152 @@ FAQ_QA_ZH = [
     ("喵藏 Plus 如何申请退款？",
      "所有 App Store 扣费与退款请求都由 Apple 直接处理，"
      "请前往 reportaproblem.apple.com。完整政策请查阅订阅条款、隐私政策与 EULA。"),
+    ("喵藏支持 iPad 吗？",
+     "可以。喵藏支持 iPad 兼容模式，当你想一次审阅大量照片时，可以在更大的屏幕上继续整理。"
+     "同样的本地隐私模型同样适用：不会上传任何内容，照片是在原生照片图库中被引用而非复制。"),
+]
+
+# --- FAQ data for the long-tail pages -------------------------------------
+GUIDES_FAQ = [
+    ("How many photos can MeowStash handle?",
+     "MeowStash is designed for large libraries and is tested with 50,000+ photo "
+     "collections. Because it indexes in lightweight batches, performance stays "
+     "stable as your library grows."),
+    ("Will organizing 50,000 photos take up extra storage?",
+     "No. MeowStash never copies your photos into its own sandbox. It references "
+     "the files already in your native iOS Photo Library, so sorting a huge "
+     "library adds zero duplicate storage."),
+    ("Does sorting a large library work without internet?",
+     "Yes. All indexing and sorting happens on your device. You can sort a 50,000 "
+     "photo library in airplane mode — no upload, no server, no waiting."),
+    ("Can I use MeowStash on an iPad?",
+     "Yes. MeowStash runs on iPad in compatibility mode, so you can continue "
+     "sorting a large library on a bigger screen when you need to review many "
+     "shots at once."),
+    ("What if I sort a photo into the wrong album?",
+     "Undo it immediately. Every swipe and album move is reversible in one step, "
+     "so a mistake on a 50,000 photo library costs you nothing."),
+]
+
+COMPARE_FAQ = [
+    ("Is MeowStash free to download?",
+     "Yes. MeowStash is free to download from the App Store and includes a free "
+     "daily quota for sorting. MeowStash Plus is an optional subscription that "
+     "raises the quota. There is no lifetime purchase."),
+    ("Does MeowStash work offline?",
+     "Yes. Everything happens on your device, so privacy holds whether you are on "
+     "Wi-Fi or in airplane mode."),
+    ("Will MeowStash slow down my phone or fill up storage?",
+     "No. Photos are referenced in the native iOS Photo Library, never copied, so "
+     "MeowStash adds no duplicate storage and no background upload traffic."),
+    ("Can I try MeowStash on an iPad?",
+     "Yes. MeowStash runs on iPad in compatibility mode, which is useful when you "
+     "want to review many shots at once."),
+]
+
+PRIVACY_FAQ = [
+    ("Does MeowStash upload my photos to a server?",
+     "No. Sorting runs entirely on your device. MeowStash does not upload photos, "
+     "thumbnails, or metadata to any backend."),
+    ("Do I need an account to use MeowStash?",
+     "No. There is no sign-up and no account at all. Install the app and start "
+     "sorting."),
+    ("Does MeowStash need iCloud to work?",
+     "No. MeowStash reads and writes the local iOS Photo Library directly, so it "
+     "works with iCloud Photo Library switched on or off."),
+    ("Does sorting photos duplicate my files and use more storage?",
+     "No. MeowStash references photos already in your Photo Library instead of "
+     "copying them into an app sandbox, so organizing a library costs you zero "
+     "extra storage."),
+    ("Can I sort photos on an iPad?",
+     "Yes. MeowStash runs on iPad in compatibility mode, and the same on-device "
+     "privacy model applies there."),
+]
+
+GUIDES_FAQ_ZH = [
+    ("喵藏最多能处理多少张照片？",
+     "喵藏专为大型照片库设计，已在五万张以上的照片集合上验证。因为采用分批轻量索引，"
+     "照片库不断增长时性能依然稳定。"),
+    ("整理五万张照片会占用额外存储空间吗？",
+     "不会。喵藏绝不会把照片复制进自己的沙盒目录，而是直接引用原生 iOS 照片图库中"
+     "已有的文件，所以整理超大照片库的额外存储占用为零。"),
+    ("整理大型照片库需要联网吗？",
+     "不需要。所有索引与排序都在设备本地完成。你可以开着飞行模式整理五万张照片——"
+     "不上传、无服务器、无需等待。"),
+    ("我可以在 iPad 上使用喵藏吗？",
+     "可以。喵藏支持 iPad 兼容模式，当你想一次审阅大量照片时，可以在更大的屏幕上"
+     "继续整理。"),
+    ("如果把照片分到了错误的相册怎么办？",
+     "立即撤销。任何一次滑动或相册移动都能一步还原，因此在五万张照片的照片库里"
+     "犯一个错误不会有任何损失。"),
+]
+
+COMPARE_FAQ_ZH = [
+    ("喵藏可以免费下载吗？",
+     "可以。喵藏可从 App Store 免费下载，并包含每日免费整理额度。喵藏 Plus 是可选的"
+     "订阅，可提升额度。没有买断选项。"),
+    ("喵藏可以离线使用吗？",
+     "可以。所有处理都在设备本地完成，因此无论你用 Wi-Fi 还是飞行模式，"
+     "隐私承诺都不受影响。"),
+    ("喵藏会让手机变慢或占满存储吗？",
+     "不会。照片是在原生 iOS 照片图库中被引用而非复制，所以喵藏不会产生重复存储，"
+     "也没有后台上传流量。"),
+    ("我可以在 iPad 上试用喵藏吗？",
+     "可以。喵藏支持 iPad 兼容模式，当你想一次审阅大量照片时尤其方便。"),
+]
+
+PRIVACY_FAQ_ZH = [
+    ("喵藏会把我的照片上传到服务器吗？",
+     "不会。排序完全在你的设备上进行。喵藏不会向任何后端上传照片、缩略图或元数据。"),
+    ("使用喵藏需要注册账号吗？",
+     "不需要。完全没有注册流程，也没有账号。装好 App 就可以开始整理。"),
+    ("喵藏需要依赖 iCloud 才能工作吗？",
+     "不需要。喵藏直接读写本地 iOS 照片图库，因此无论 iCloud 照片图库开启还是关闭，"
+     "都能正常使用。"),
+    ("整理照片会复制文件、占用更多存储空间吗？",
+     "不会。喵藏引用照片图库中已有的照片，而不是把照片复制进 App 沙盒目录，"
+     "所以整理照片库的额外存储占用为零。"),
+    ("我可以在 iPad 上整理照片吗？",
+     "可以。喵藏支持 iPad 兼容模式，同样的本地隐私模型在 iPad 上同样适用。"),
 ]
 
 JSONLD_EN = {
     "home": _graph(
-        _breadcrumbs("/en/", "Home"),
+        _breadcrumbs("/", "Home"),
         _app_node("en"),
         _faq_page(HOME_FAQ),
     ),
     "features": _graph(
-        _breadcrumbs("/en/features/", "Features"),
+        _breadcrumbs("/features/", "Features"),
         _app_node("en"),
     ),
     "pricing": _graph(
-        _breadcrumbs("/en/pricing/", "Pricing"),
+        _breadcrumbs("/pricing/", "Pricing"),
         _app_node("en"),
     ),
     "faq": _graph(
-        _breadcrumbs("/en/faq/", "FAQ & Help Center"),
+        _breadcrumbs("/faq/", "FAQ & Help Center"),
         _app_node("en"),
         _faq_page(FAQ_QA),
     ),
     "download": _graph(
-        _breadcrumbs("/en/download/", "Download"),
+        _breadcrumbs("/download/", "Download"),
         _app_node("en"),
+    ),
+    "guides": _graph(
+        _breadcrumbs("/guides/", "How to Organize 50,000+ iPhone Photos"),
+        _app_node("en"),
+        _faq_page(GUIDES_FAQ),
+    ),
+    "compare": _graph(
+        _breadcrumbs("/compare/", "MeowStash vs Swipewipe & Slidebox"),
+        _app_node("en"),
+        _faq_page(COMPARE_FAQ),
+    ),
+    "privacy": _graph(
+        _breadcrumbs("/privacy-on-device/", "100% On-Device Privacy"),
+        _app_node("en"),
+        _faq_page(PRIVACY_FAQ),
     ),
 }
 
@@ -631,6 +820,21 @@ JSONLD_ZH = {
         _breadcrumbs_zh("/zh-cn/download/", "下载"),
         _app_node("zh-cn"),
     ),
+    "guides": _graph(
+        _breadcrumbs_zh("/zh-cn/guides/", "如何整理五万张 iPhone 照片"),
+        _app_node("zh-cn"),
+        _faq_page(GUIDES_FAQ_ZH),
+    ),
+    "compare": _graph(
+        _breadcrumbs_zh("/zh-cn/compare/", "喵藏 vs Swipewipe vs Slidebox"),
+        _app_node("zh-cn"),
+        _faq_page(COMPARE_FAQ_ZH),
+    ),
+    "privacy": _graph(
+        _breadcrumbs_zh("/zh-cn/privacy-on-device/", "100% 本地隐私架构"),
+        _app_node("zh-cn"),
+        _faq_page(PRIVACY_FAQ_ZH),
+    ),
 }
 
 JSONLD = {"en": JSONLD_EN, "zh-cn": JSONLD_ZH}
@@ -655,8 +859,11 @@ def build_llms_txt() -> str:
 - **Privacy:** 100% local processing; photos never leave the user's device
 - **Account:** Not required
 - **Languages:** English, Simplified Chinese
-- **Monetization:** Free plan plus optional MeowStash Plus via Apple In-App Purchase
-- **App Store link:** {u('/en/download/')}
+- **Device support:** iPhone and iPad (compatibility mode)
+- **Monetization:** Free download with a free daily quota, plus optional
+  MeowStash Plus via Apple In-App Purchase. Subscription only — there is no
+  lifetime purchase.
+- **App Store link:** {u('/download/')}
 
 ## Core Features
 
@@ -677,11 +884,17 @@ def build_llms_txt() -> str:
 
 ### English
 
-- [English Home]({u('/en/')}): product overview, core capabilities, download link
-- [Features]({u('/en/features/')}): full capability breakdown and use cases
-- [Pricing]({u('/en/pricing/')}): Free vs Plus plans and quota states
-- [FAQ & Help Center]({u('/en/faq/')}): 16 FAQs and a side-by-side comparison
-- [Download]({u('/en/download/')}): App Store download and app preview
+- [Home]({u('/')}): product overview, core capabilities, download link
+- [Features]({u('/features/')}): full capability breakdown and use cases
+- [Pricing]({u('/pricing/')}): Free vs Plus plans and quota states
+- [FAQ & Help Center]({u('/faq/')}): 17 FAQs and a side-by-side comparison
+- [Download]({u('/download/')}): App Store download and app preview
+- [How to Organize 50,000+ iPhone Photos]({u('/guides/')}): step-by-step
+  workflow for sorting a very large photo library without lag
+- [MeowStash vs Swipewipe & Slidebox]({u('/compare/')}): objective comparison
+  on album sorting, undo safety, privacy, storage and pricing
+- [100% On-Device Privacy]({u('/privacy-on-device/')}): how local photo
+  indexing works with zero server uploads
 
 ### 简体中文
 
@@ -690,6 +903,11 @@ def build_llms_txt() -> str:
 - [价格]({u('/zh-cn/pricing/')}): 免费版与 Plus 套餐、额度规则
 - [常见问题与帮助中心]({u('/zh-cn/faq/')}): 16 条常见问题与横向对比
 - [下载]({u('/zh-cn/download/')}): App Store 下载与应用预览
+- [如何整理五万张 iPhone 照片]({u('/zh-cn/guides/')}): 大型照片库分步整理教程
+- [喵藏 vs Swipewipe vs Slidebox]({u('/zh-cn/compare/')}): 相册整理、撤销安全、
+  隐私、存储与价格的客观对比
+- [100% 本地隐私架构]({u('/zh-cn/privacy-on-device/')}): 本地照片索引如何做到
+  零服务器上传
 
 ## Privacy & Legal
 

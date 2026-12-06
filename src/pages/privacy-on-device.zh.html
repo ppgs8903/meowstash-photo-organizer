@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeowStash: Photo Organizer — Sort iPhone Photos into Albums</title>
+  <meta name="description" content="Your Photos, Organized. Your Time, Yours. MeowStash is an iOS photo organizer app with swipe sorting, multiple albums, batch actions, and instant undo.">
+  <link rel="canonical" href="https://meowstash.com/en/">
+  <link rel="alternate" hreflang="en" href="https://meowstash.com/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://meowstash.com/zh-cn/">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mascot-ink': '#0B0F17',
+        'mascot-beret': '#1668C4',
+        'sky-glow': '#4CB5FF',
+        'sun-gold': '#F5B82E',
+        'success': '#12805C',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'info': '#00509D',
+        'on-info': '#FFFFFF',
+        'light-primary': '#00509D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1668C4',
+        'light-on-primary-container': '#E1E9FF',
+        'light-secondary': '#4C6075',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE2FA',
+        'light-on-secondary-container': '#1D3245',
+        'light-tertiary': '#694B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#886200',
+        'light-on-tertiary-container': '#FFE6BC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAFE',
+        'light-on-background': '#171C1F',
+        'light-surface': '#F6FAFE',
+        'light-surface-dim': '#D6DADE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F4F8',
+        'light-surface-container': '#EAEEF2',
+        'light-surface-container-high': '#E4E9ED',
+        'light-surface-container-highest': '#DFE3E7',
+        'light-on-surface': '#171C1F',
+        'light-surface-variant': '#DEE2F0',
+        'light-on-surface-variant': '#414752',
+        'light-outline': '#727783',
+        'light-outline-variant': '#C1C6D4',
+        'light-inverse-surface': '#2C3134',
+        'light-inverse-on-surface': '#EDF1F5',
+        'light-inverse-primary': '#A9C7FF',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1668C4',
+        'dark-on-primary-container': '#E1E9FF',
+        'dark-secondary': '#B3C9E0',
+        'dark-on-secondary': '#1D3245',
+        'dark-secondary-container': '#374B5F',
+        'dark-on-secondary-container': '#E8F2FF',
+        'dark-tertiary': '#FABC33',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#886200',
+        'dark-on-tertiary-container': '#FFE6BC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1417',
+        'dark-on-background': '#DFE3E7',
+        'dark-surface': '#0F1417',
+        'dark-surface-dim': '#0A0F12',
+        'dark-surface-bright': '#353A3D',
+        'dark-surface-container-lowest': '#0A0F12',
+        'dark-surface-container-low': '#171C1F',
+        'dark-surface-container': '#1B2023',
+        'dark-surface-container-high': '#262B2E',
+        'dark-surface-container-highest': '#313539',
+        'dark-on-surface': '#DFE3E7',
+        'dark-surface-variant': '#414752',
+        'dark-on-surface-variant': '#C1C6D4',
+        'dark-outline': '#8C919E',
+        'dark-outline-variant': '#414752',
+        'dark-inverse-surface': '#DFE3E7',
+        'dark-inverse-on-surface': '#2C3134',
+        'dark-inverse-primary': '#005DB6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+        'photo-sort': '420ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'photo-sort': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'photo-sort': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: "Instrument Sans", "PingFang SC", "Noto Sans SC", sans-serif; }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-safe-float { animation: none !important; transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header Shell -->
+    <header class="sticky top-0 z-40 bg-light-surface/90 backdrop-blur-md border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <img src="assets/img/app-icon-1024.png" alt="MeowStash blue-black cat app icon" class="w-9 h-9 rounded-sm object-cover shadow-sm">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">功能</a>
+          <a href="../pricing-en/MeowStashPricing.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">价格</a>
+          <a href="#faq" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">常见问题</a>
+          <a href="#download" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">下载</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#zh-cn" lang="zh-CN" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change min-h-[40px]">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">EN / 中文</span>
+          </a>
+          <a href="#download" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs min-h-[40px] px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">phone_iphone</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">获取 iOS 应用</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <section class="relative overflow-hidden bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_library</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">隐私白皮书</span>
+            </span>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">100% 端内整理照片：不依赖云端，不上传</h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              MeowStash 如何完全在你的 iPhone 上索引并整理照片库。无需账号，无需服务器，不上传缩略图，也不会产生重复文件，因此不会占用额外存储空间。
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#download" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-mascot-ink text-light-on-primary shadow-md transition-colors duration-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">在 App Store 下载</span>
+              </a>
+
+              <a href="/faq/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">阅读隐私政策</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 relative flex items-center justify-center py-gutter-lg">
+            <img src="assets/img/mascot-beret.png" alt="MeowStash cat wearing a blue beret" class="w-full max-w-[340px] rounded-xl object-contain">
+          </div>
+        </div>
+      </section>
+      <section class="bg-light-surface-container-low border-b border-light-outline-variant py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">架构解析</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">端内整理照片究竟是怎么实现的</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              一款 iOS 照片整理工具只需要访问本机的照片库。MeowStash 仅申请这一项权限，不多要任何别的。
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">person_off</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">永不需要账号</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">没有注册，没有邮箱，没有密码，也没有用户 ID。没有身份信息，自然也就无从泄露。</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">cloud_off</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">没有服务器，不上传</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">MeowStash 没有任何接收你照片的后端服务。索引与整理都在你的 iPhone 或 iPad 上、应用内完成。</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">folder</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">不产生重复存储</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">整理后的照片仍引用原生 iOS 照片库中的原始文件。你的照片库始终只有一份，释放空间就是实打实地省下空间。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">实际意味着什么</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">端内隐私对你的日常意味着什么</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">wifi_off</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">没有 Wi-Fi 也能整理</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">飞行模式下也没问题。一款会上传缩略图的整理工具无法离线工作，而 MeowStash 可以，因为所有处理都不离开设备。</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">cloud</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">没有 iCloud 也能用</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">MeowStash 不依赖 iCloud 照片库。无论它开启还是关闭，你的相簿都在本地完成整理。</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">verified_user</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">你的照片只属于你</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">不上传分析数据，不做基于内容的画像，也没有第三方 SDK 接收你的照片库。</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">shield</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">没有需要回传同步的内容</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">因为没有账号，也就不存在可能版本过期、或在数据泄露中暴露的服务器副本。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">常见问题</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">隐私疑问，一次解答</h2>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+              <details class="group p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+                <summary class="flex items-start justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface">
+                  <span>MeowStash 会把我的照片上传到服务器吗？</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm">不会。整理完全在你的设备上运行。MeowStash 不会向任何后端上传照片、缩略图或元数据。</p>
+              </details>
+
+              <details class="group p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+                <summary class="flex items-start justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface">
+                  <span>使用 MeowStash 需要注册账号吗？</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm">不需要。完全无需注册，也没有任何账号。装好应用即可开始整理。</p>
+              </details>
+
+              <details class="group p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+                <summary class="flex items-start justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface">
+                  <span>MeowStash 必须有 iCloud 才能使用吗？</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm">不需要。MeowStash 直接读写本地 iOS 照片库，因此无论 iCloud 照片库开启还是关闭都能正常使用。</p>
+              </details>
+
+              <details class="group p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+                <summary class="flex items-start justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface">
+                  <span>整理照片会复制文件、占用更多存储吗？</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm">不会。MeowStash 引用照片库中已有的照片，而不是把它们复制到应用沙盒里，因此整理整个照片库不会带来任何额外存储开销。</p>
+              </details>
+
+              <details class="group p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+                <summary class="flex items-start justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface">
+                  <span>我能在 iPad 上整理照片吗？</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm">可以。MeowStash 在 iPad 上以兼容模式运行，同样的端内隐私模型同样适用。</p>
+              </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-section">
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <img src="assets/img/mascot-scarf.png" alt="MeowStash scarf cat greeting" class="w-16 h-16 object-contain shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">不牺牲隐私，也能整理照片</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">免费下载，并享有每日免费额度。无需账号，不依赖云端，不产生重复存储。</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <a href="/features/" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">查看全部功能</span>
+            </a>
+            <a href="#download" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">获取 iOS 应用</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+<footer class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="assets/img/app-icon-1024.png" alt="MeowStash icon" class="w-8 h-8 rounded-sm object-cover">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash (喵藏)</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            照片井井有条，时间完完全全属于你。
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1">产品</span>
+          <a href="#features" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">功能</a>
+          <a href="../pricing-en/MeowStashPricing.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">价格与方案</a>
+          <a href="#faq" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">常见问题与帮助中心</a>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1">法律与信任</span>
+          <a href="#privacy" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">隐私政策</a>
+          <a href="#terms" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">使用条款与 EULA</a>
+          <a href="#subscription-terms" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">订阅与退款政策</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const MEOWSTASH_CONFIG = {
+      FREE_QUOTA: "TBD",
+      PREMIUM_QUOTA: "TBD",
+      DAILY_LIMIT: "TBD",
+      SESSION_LIMIT: "TBD",
+      FREE_TRIAL_DAYS: "TBD",
+      SUBSCRIPTION_PRICE_MONTHLY: "TBD",
+      SUBSCRIPTION_PRICE_YEARLY: "TBD",
+      APP_STORE_URL: "TBD"
+    };
+    document.querySelectorAll("[data-config]").forEach(function (el) {
+      var key = el.getAttribute("data-config");
+      if (MEOWSTASH_CONFIG[key]) { el.textContent = MEOWSTASH_CONFIG[key]; }
+    });
+  </script>
+
+
+<script>
+    const MEOWSTASH_CONFIG = {
+      FREE_QUOTA: "TBD",
+      PREMIUM_QUOTA: "TBD",
+      DAILY_LIMIT: "TBD",
+      SESSION_LIMIT: "TBD",
+      FREE_TRIAL_DAYS: "TBD",
+      SUBSCRIPTION_PRICE_MONTHLY: "TBD",
+      SUBSCRIPTION_PRICE_YEARLY: "TBD",
+      APP_STORE_URL: "TBD"
+    };
+    document.querySelectorAll("[data-config]").forEach(function (el) {
+      var key = el.getAttribute("data-config");
+      if (MEOWSTASH_CONFIG[key]) { el.textContent = MEOWSTASH_CONFIG[key]; }
+    });
+  </script>
+
+
+
+</body></html>

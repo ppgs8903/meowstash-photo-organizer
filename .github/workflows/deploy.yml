@@ -32,17 +32,16 @@ jobs:
 
       - name: Verify output
         run: |
-          test -f dist/index.html
-          test -f dist/en/index.html
-          test -f dist/en/features/index.html
-          test -f dist/en/pricing/index.html
-          test -f dist/en/faq/index.html
-          test -f dist/en/download/index.html
-          test -f dist/zh-cn/index.html
-          test -f dist/zh-cn/features/index.html
-          test -f dist/zh-cn/pricing/index.html
-          test -f dist/zh-cn/faq/index.html
-          test -f dist/zh-cn/download/index.html
+          # every page of both languages must exist
+          for p in "" features pricing faq download guides compare privacy-on-device; do
+            if [ -z "$p" ]; then
+              test -f dist/index.html || { echo "missing dist/index.html"; exit 1; }
+              test -f dist/zh-cn/index.html || { echo "missing dist/zh-cn/index.html"; exit 1; }
+            else
+              test -f "dist/$p/index.html" || { echo "missing dist/$p/index.html"; exit 1; }
+              test -f "dist/zh-cn/$p/index.html" || { echo "missing dist/zh-cn/$p/index.html"; exit 1; }
+            fi
+          done
           test -f dist/robots.txt
           test -f dist/sitemap.xml
           test -f dist/llms.txt
@@ -52,12 +51,16 @@ jobs:
           # no page may reference a dead external image host
           ! grep -rq "googleusercontent.com" dist/
           # every real page must carry a JSON-LD block and exactly one <h1>
-          # (index.html is the root redirect stub, so it is skipped)
-          for f in $(find dist -name '*.html' ! -path 'dist/index.html'); do
+          for f in $(find dist -name '*.html'); do
             grep -q 'application/ld+json' "$f" || { echo "no JSON-LD in $f"; exit 1; }
             test "$(grep -o '<h1' "$f" | wc -l | tr -d ' ')" = "1" || { echo "bad h1 count in $f"; exit 1; }
           done
+          # the sitemap must list every page of both languages
+          test "$(grep -c '<loc>' dist/sitemap.xml)" = "16" || { echo "wrong sitemap size"; exit 1; }
           echo "dist/ is ready ($(find dist -type f | wc -l) files)"
+
+      - name: Check internal links
+        run: python check_links.py dist
 
       - uses: actions/configure-pages@v5
 

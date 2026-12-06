@@ -278,7 +278,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </nav>
 
             <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
-              为隐私、安全与速度而生的答案。
+              iPhone 照片整理 FAQ：隐私、空间与安全保障解答
             </h1>
             <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
               关于 MeowStash 的 100% 本地整理、零重复存储、30 天「最近删除」安全机制，以及透明的 Apple In-App Purchase 规则，你想知道的都在这里。
@@ -323,7 +323,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
                 <a href="#comparison" class="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center font-label text-label-md text-light-primary hover:border-light-primary transition-colors duration-state-change">对比</a>
-                <a href="#faq-list-section" class="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center font-label text-label-md text-light-primary hover:border-light-primary transition-colors duration-state-change">全部 16 个常见问题</a>
+                <a href="#faq-list-section" class="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center font-label text-label-md text-light-primary hover:border-light-primary transition-colors duration-state-change">全部 17 个常见问题</a>
               </div>
             </div>
           </div>
@@ -402,7 +402,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <div class="flex flex-wrap lg:flex-col gap-gutter-xs" role="tablist" aria-label="FAQ Categories">
-              <button type="button" onclick="selectCategory(&#39;all&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md min-h-[44px]" data-cat="all">全部主题（16）</button>
+              <button type="button" onclick="selectCategory(&#39;all&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md min-h-[44px]" data-cat="all">全部主题（17）</button>
               <button type="button" onclick="selectCategory(&#39;privacy&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="privacy">隐私、安全与存储</button>
               <button type="button" onclick="selectCategory(&#39;organizing&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="organizing">整理与 5 万+ 照片库</button>
               <button type="button" onclick="selectCategory(&#39;quotas&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="quotas">额度与 Free 版对比 Plus 版</button>
@@ -588,6 +588,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">可通过 meowstash.com 上的「联系」页面留言，或发送邮件至我们的支持邮箱（SUPPORT_EMAIL:  <span data-config="SUPPORT_EMAIL">TBD</span>），并附上你的 iOS 版本和问题简述。</p>
                 </div>
               </details>
+
+              <!-- 17 -->
+              <details data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+                <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">17. 喵藏支持 iPad 吗？</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-gutter-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">可以。喵藏支持 iPad 兼容模式，当你想一次审阅大量照片时，可以在更大的屏幕上继续整理。同样的本地隐私模型同样适用：不会上传任何内容，照片是在原生照片图库中被引用而非复制。</p>
+                </div>
+              </details>
             </div>
 
             <p id="faq-empty" class="hidden pt-gutter-lg font-body text-body-md text-light-on-surface-variant">未找到匹配的问题。试试其他关键词，或浏览「全部主题」。</p>
@@ -604,7 +615,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            <a href="#compare-guide" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+            <a href="/compare/" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/zh-cn/compare/</span>
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash vs. Swipewipe 与 Slidebox</h3>
@@ -613,7 +624,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">查看对比 →</span>
             </a>
 
-            <a href="#guide-50k" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+            <a href="/guides/" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/zh-cn/guides/</span>
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">如何整理 5 万+ iPhone 照片</h3>
@@ -622,7 +633,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">查看指南 →</span>
             </a>
 
-            <a href="#privacy-whitepaper" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+            <a href="/privacy-on-device/" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/zh-cn/privacy-on-device/</span>
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">100% 本地处理的隐私架构</h3>

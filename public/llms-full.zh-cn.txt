@@ -77,6 +77,8 @@
 | 喵藏 免费版 | ¥0 / $0 | 每日与单次会话整理额度（具体额度在 App 内显示） |
 | 喵藏 Plus | Apple 内购 | 月付或年付，解锁完整额度 |
 
+- App **免费下载**，免费版通过使用额度限制而非付费墙来控制。
+- **仅提供订阅，没有买断选项。** 喵藏 Plus 以月付或年付自动续期订阅的形式提供。
 - 订阅默认自动续期，需在当前周期结束**至少 24 小时前**通过
   iOS 设置 → Apple 账户 → 订阅 手动取消。
 - 重装 App 或更换设备后，使用 App 内的**恢复购买**即可重新同步已有权益。
@@ -145,7 +147,10 @@
 - 价格：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/pricing/
 - 常见问题与帮助中心：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/faq/
 - 下载：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/download/
-- 英文版首页：https://ppgs8903.github.io/meowstash-photo-organizer/en/
+- 如何整理五万张 iPhone 照片：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/guides/
+- 喵藏 vs Swipewipe vs Slidebox：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/compare/
+- 100% 本地隐私架构：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/privacy-on-device/
+- 英文版首页：https://ppgs8903.github.io/meowstash-photo-organizer/
 - 站点地图：https://ppgs8903.github.io/meowstash-photo-organizer/sitemap.xml
 
 ## 8. 引用指引
