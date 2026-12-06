@@ -27,6 +27,7 @@ crawlers and search engines resolve them without guessing.
 import os
 import re
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -38,14 +39,25 @@ SITE = "https://ppgs8903.github.io/meowstash-photo-organizer"
 BASE = "/meowstash-photo-organizer"
 
 # --- page registry -------------------------------------------------------
-# key -> (source file, output path, route path, breadcrumbs)
-PAGES = {
+# key -> (source file, output path, route path)
+EN_PAGES = {
     "home": ("home.html", "en/index.html", "/en/"),
     "features": ("features.html", "en/features/index.html", "/en/features/"),
     "pricing": ("pricing.html", "en/pricing/index.html", "/en/pricing/"),
     "faq": ("faq.html", "en/faq/index.html", "/en/faq/"),
     "download": ("download.html", "en/download/index.html", "/en/download/"),
 }
+
+# The Chinese pages are generated from the English sources by substituting a
+# translation table, so the two languages can never drift structurally.
+ZH_PAGES = {
+    key: (src.replace(".html", ".zh.html"),
+          out.replace("en/", "zh-cn/", 1),
+          route.replace("/en/", "/zh-cn/", 1))
+    for key, (src, out, route) in EN_PAGES.items()
+}
+
+LANGS = {"en": EN_PAGES, "zh-cn": ZH_PAGES}
 
 NAV = [
     ("Features", "/en/features/"),
@@ -60,7 +72,7 @@ def rel_to_site(path: str) -> str:
     return SITE + path
 
 
-def rewrite_links(html: str, out_name: str) -> str:
+def rewrite_links(html: str, out_name: str, lang: str) -> str:
     """Rewrite old relative .html links and local asset paths.
 
     Internal links use paths RELATIVE to the page's own directory. That keeps
@@ -97,16 +109,35 @@ def rewrite_links(html: str, out_name: str) -> str:
     html = html.replace('"' + BASE + "/", '"')
     html = html.replace('href="/en/', 'href="' + up + 'en/')
 
+    # point the language switcher at the real translated page
+    other = "zh-cn" if lang == "en" else "en"
+    html = html.replace('href="#zh-cn"', f'href="{up}{other}/"')
+    html = html.replace('href="#en"', f'href="{up}{other}/"')
+
+    # the old absolute meowstash.com locale links
+    for old in (f"https://meowstash.com/{other}/", f"https://meowstash.com/en/",
+                f"https://meowstash.com/zh-cn/"):
+        html = html.replace(old, f"{up}{other}/")
+
     return html
 
 
 def upsert_head(html: str, *, title: str, description: str, path: str,
-                jsonld: str, og_image: str, priority: str) -> str:
+                jsonld: str, og_image: str, priority: str,
+                lang: str = "en") -> str:
     """Replace the <title>/description/canonical/hreflang block and inject
     OG/Twitter/JSON-LD.  Everything is absolute."""
     canonical = rel_to_site(path)
-    alt_en = canonical
-    alt_zh = SITE + "/zh-cn/" + path[len("/en/"):]
+    if lang == "en":
+        alt_en = canonical
+        alt_zh = SITE + "/zh-cn/" + path[len("/en/"):]
+        og_locale = "en_US"
+        html_lang = "en"
+    else:
+        alt_zh = canonical
+        alt_en = SITE + "/en/" + path[len("/zh-cn/"):]
+        og_locale = "zh_CN"
+        html_lang = "zh-CN"
 
     head_block = f"""  <title>{title}</title>
   <meta name="description" content="{description}">
@@ -117,7 +148,8 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MeowStash">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{og_locale}">
+  <meta property="og:locale:alternate" content="{'zh_CN' if lang == 'en' else 'en_US'}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
@@ -145,10 +177,17 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
 
     # insert right after <head>
     html = re.sub(r"(<head>)", r"\1\n" + head_block, html, count=1)
+    # set the document language
+    html = re.sub(r'(<html[^>]*?)\slang="[^"]*"', r'\1 lang="%s"' % html_lang, html, count=1)
     return html
 
 
 def main() -> None:
+    # Regenerate the Chinese pages from the English sources so a translated
+    # page can never drift from its English counterpart.
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / "gen_zh.py")], check=True)
+
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
@@ -156,27 +195,29 @@ def main() -> None:
     # copy static assets
     shutil.copytree(ASSETS / "img", DIST / "assets" / "img")
     for extra in ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt",
-                  ".nojekyll"):
+                  "llms-full.zh-cn.txt", ".nojekyll"):
         p = ROOT / "public" / extra
         if p.exists():
             shutil.copy(p, DIST / extra)
 
-    for key, (src_name, out_name, route) in PAGES.items():
-        html = (SRC / "pages" / src_name).read_text(encoding="utf-8")
-        html = rewrite_links(html, out_name)
-        html = upsert_head(
-            html,
-            title=META[key]["title"],
-            description=META[key]["description"],
-            path=route,
-            jsonld=JSONLD[key].strip(),
-            og_image="/assets/img/app-icon-1024.png",
-            priority=META[key]["priority"],
-        )
-        out = DIST / out_name
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(html, encoding="utf-8")
-        print(f"  {route:24} <- src/pages/{src_name}")
+    for lang, pages in LANGS.items():
+        for key, (src_name, out_name, route) in pages.items():
+            html = (SRC / "pages" / src_name).read_text(encoding="utf-8")
+            html = rewrite_links(html, out_name, lang)
+            html = upsert_head(
+                html,
+                title=META[lang][key]["title"],
+                description=META[lang][key]["description"],
+                path=route,
+                jsonld=JSONLD[lang][key].strip(),
+                og_image="/assets/img/app-icon-1024.png",
+                priority=META[lang][key]["priority"],
+                lang=lang,
+            )
+            out = DIST / out_name
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(html, encoding="utf-8")
+            print(f"  {route:24} <- src/pages/{src_name}")
 
     # root redirect to /en/
     (DIST / "index.html").write_text(
@@ -188,15 +229,18 @@ def main() -> None:
         '</body></html>',
         encoding="utf-8")
 
-    # 404 -> home copy so deep links land on a real page
-    shutil.copy(DIST / "en" / "index.html", DIST / "404.html")
+    # 404 -> a real page so deep links land on styled content. It lives at the
+    # site root, so its relative links must be rewritten for depth 0.
+    html = (SRC / "pages" / "home.html").read_text(encoding="utf-8")
+    html = rewrite_links(html, "index.html", "en")
+    (DIST / "404.html").write_text(html, encoding="utf-8")
 
     # sitemap
     urls = "\n".join(
-        f"  <url>\n    <loc>{rel_to_site(PAGES[k][2])}</loc>\n"
+        f"  <url>\n    <loc>{rel_to_site(pages[k][2])}</loc>\n"
         f"    <changefreq>monthly</changefreq>\n"
-        f"    <priority>{META[k]['priority']}</priority>\n  </url>"
-        for k in PAGES)
+        f"    <priority>{META[lang][k]['priority']}</priority>\n  </url>"
+        for lang, pages in LANGS.items() for k in pages)
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -209,7 +253,7 @@ def main() -> None:
 
 
 # --- metadata registry ----------------------------------------------------
-META = {
+META_EN = {
     "home": {
         "title": "MeowStash: Photo Organizer — Sort iPhone Photos into Albums",
         "description": ("MeowStash is a 100% on-device iPhone photo organizer: "
@@ -247,17 +291,78 @@ META = {
     },
 }
 
+META_ZH = {
+    "home": {
+        "title": "喵藏照片整理 — iPhone 照片滑动分类 App",
+        "description": ("喵藏是一款 100% 本地运行的 iPhone 照片整理 App：滑动归档、"
+                        "批量操作、一键收藏、随时撤销。不需要注册、不上传云端、不占额外空间。"),
+        "priority": "1.0",
+    },
+    "features": {
+        "title": "功能与能力 — 喵藏：隐私优先的 iPhone 照片整理工具",
+        "description": ("了解喵藏的完整功能：100% 本地滑动归档、多相册管理、批量复核队列、"
+                        "收藏管理、即时撤销，以及零额外存储占用。"),
+        "priority": "0.9",
+    },
+    "pricing": {
+        "title": "价格与额度说明 — 喵藏照片整理",
+        "description": ("对比喵藏免费版与喵藏 Plus 套餐，了解 Apple 内购条款、"
+                        "恢复购买方式，以及透明的额度规则。"),
+        "priority": "0.8",
+    },
+    "faq": {
+        "title": "常见问题、对比与隐私帮助中心 — 喵藏（100% 本地处理）",
+        "description": ("关于喵藏 100% 本地照片整理、零存储占用、30 天最近删除安全保障、"
+                        "五万张照片图库性能，以及 Apple 内购的详细解答。"),
+        "priority": "0.9",
+    },
+    "download": {
+        "title": "下载喵藏照片整理 for iPhone — App Store",
+        "description": ("在 iPhone 上下载喵藏照片整理。100% 本地滑动归档，支持即时撤销，"
+                        "不占用额外存储，无需注册账号。"),
+        "priority": "0.9",
+    },
+}
 
-def _app_node() -> str:
+META = {"en": META_EN, "zh-cn": META_ZH}
+
+
+def _app_node(lang: str = "en") -> str:
+    if lang == "en":
+        desc = ("MeowStash is a 100% on-device iPhone photo and album organizer. "
+                "Swipe photos into Travel, Family, Friends or custom albums, "
+                "batch-review decisions, star favorites, and undo any swipe instantly.")
+        features = [
+            "100% on-device photo sorting with zero cloud uploads",
+            "Swipe to file photos directly into multiple iOS albums",
+            "Batch action queue with a review-before-confirm step",
+            "One-tap favorite management while sorting",
+            "Instant Undo plus 30-day iOS Recently Deleted safety",
+            "Zero duplicate storage - files are referenced in the native library",
+        ]
+        prefix = "en"
+    else:
+        desc = ("喵藏照片整理是一款 100% 本地运行的 iPhone 照片与相册整理 App。"
+                "滑动即可把照片归入旅行、家人、朋友或自定义相册，支持批量复核、"
+                "一键收藏，并可随时撤销任意一次滑动。")
+        features = [
+            "100% 本地照片整理，零云端上传",
+            "滑动即归档，可直接归入多个 iOS 相册",
+            "批量操作队列，确认前可统一复核",
+            "整理过程中一键收藏",
+            "即时撤销，外加 30 天 iOS 最近删除安全保障",
+            "零额外存储占用，直接引用系统相册文件",
+        ]
+        prefix = "zh-cn"
     return """    {
       "@type": "SoftwareApplication",
       "name": "MeowStash: Photo Organizer",
-      "alternateName": "喵藏",
+      "alternateName": "喵藏照片整理",
       "operatingSystem": "iOS",
       "applicationCategory": "PhotographyApplication",
-      "url": "%s/en/",
-      "downloadUrl": "%s/en/download/",
-      "installUrl": "%s/en/download/",
+      "url": "%s/%s/",
+      "downloadUrl": "%s/%s/download/",
+      "installUrl": "%s/%s/download/",
       "inLanguage": ["en", "zh-CN"],
       "image": "%s/assets/img/app-icon-1024.png",
       "screenshot": [
@@ -265,14 +370,9 @@ def _app_node() -> str:
         "%s/assets/img/screen-albums.png",
         "%s/assets/img/screen-drawer.png"
       ],
-      "description": "MeowStash is a 100%% on-device iPhone photo and album organizer. Swipe photos into Travel, Family, Friends or custom albums, batch-review decisions, star favorites, and undo any swipe instantly.",
+      "description": %s,
       "featureList": [
-        "100%% on-device photo sorting with zero cloud uploads",
-        "Swipe to file photos directly into multiple iOS albums",
-        "Batch action queue with a review-before-confirm step",
-        "One-tap favorite management while sorting",
-        "Instant Undo plus 30-day iOS Recently Deleted safety",
-        "Zero duplicate storage - files are referenced in the native library"
+%s
       ],
       "offers": {
         "@type": "Offer",
@@ -289,7 +389,9 @@ def _app_node() -> str:
         "@type": "Organization",
         "name": "MeowStash"
       }
-    }""" % (SITE, SITE, SITE, SITE, SITE, SITE, SITE)
+    }""" % (SITE, prefix, SITE, prefix, SITE, prefix, SITE, SITE, SITE, SITE,
+           json_str(desc),
+           ",\n".join('        %s' % json_str(f) for f in features))
 
 
 def _breadcrumbs(route: str, label: str) -> str:
@@ -301,6 +403,23 @@ def _breadcrumbs(route: str, label: str) -> str:
         parts.append(
             '        { "@type": "ListItem", "position": %d, "name": "%s", "item": "%s%s" }'
             % (i, name, SITE, item))
+    return """    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+%s
+      ]
+    }""" % ",\n".join(parts)
+
+
+def _breadcrumbs_zh(route: str, label: str) -> str:
+    items = [("首页", "/zh-cn/")]
+    if route != "/zh-cn/":
+        items.append((label, route))
+    parts = []
+    for i, (name, item) in enumerate(items, start=1):
+        parts.append(
+            '        { "@type": "ListItem", "position": %d, "name": %s, "item": "%s%s" }'
+            % (i, json_str(name), SITE, item))
     return """    {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -403,30 +522,108 @@ FAQ_QA = [
      "EULA for the full policy text."),
 ]
 
-JSONLD = {
+HOME_FAQ_ZH = [
+    ("喵藏是什么？",
+     "喵藏照片整理是一款 iOS App，用滑动手势、批量操作、收藏和撤销来帮你把 iPhone "
+     "照片整理进相册。"),
+    ("整理操作可以撤销吗？",
+     "可以。喵藏在整理界面直接提供撤销操作，让你随时退回上一步并调整分类选择。"),
+    ("喵藏会把照片上传到服务器吗？",
+     "不会。所有照片扫描、相册归档和清理都 100% 在你的 iPhone 本地完成。"
+     "不需要注册账号，照片永远不会离开设备。"),
+    ("如何恢复或取消订阅？",
+     "购买通过 Apple 内购完成。在喵藏内点击「恢复购买」即可同步已有权益，"
+     "或前往 iOS 设置 - Apple 账户 - 订阅进行管理或取消。"),
+]
+
+FAQ_QA_ZH = [
+    ("喵藏会把照片上传到任何服务器吗？",
+     "不会。所有照片扫描、相册归档和清理都 100% 在你的 iPhone 本地完成。"
+     "不需要注册账号，照片永远不会离开设备。"),
+    ("如果误滑删了重要照片怎么办？",
+     "你可以随时点击撤销，被标记的照片在最终确认前会留在复核队列中。"
+     "即使确认删除，文件也会进入 iOS 的「最近删除」相册保留 30 天，随时可以找回。"),
+    ("把照片分类到相册会复制文件、占用额外空间吗？",
+     "不会。喵藏直接在原生 iOS 照片库中整理照片，不复制任何文件，因此不占用任何额外存储空间。"),
+    ("喵藏和普通的滑动清理类 App 有什么不同？",
+     "大多数滑动清理工具只能保留或删除。喵藏把快速的单手相册归档与安全的杂项清理结合起来，"
+     "让你既能整理有意义的回忆，也能释放存储空间。"),
+    ("喵藏能处理五万张以上的大型照片库吗？",
+     "可以。喵藏按时间线和分类以轻量批次索引加载照片，"
+     "在五万张以上的照片库中也能流畅开始整理，不会长时间等待或崩溃。"),
+    ("如何把照片整理到多个相册？",
+     "使用相册标签页或相册选择抽屉，可以随时新建相册，或切换当前的目标相册，"
+     "比如旅行、家人、朋友或每日收藏。"),
+    ("喵藏支持批量整理和完整比例预览吗？",
+     "支持。你可以把多个照片决策加入待处理列表，统一复核后再提交；"
+     "每张照片都以完整比例显示，不会被裁切。"),
+    ("使用喵藏需要注册账号吗？",
+     "不需要。喵藏没有任何注册门槛，安装后即可在本地开始整理照片。"),
+    ("喵藏的订阅是怎么运作的？",
+     "喵藏 Plus 通过 Apple 内购购买，并从你的 Apple 账户扣费。"
+     "免费版用户可以在 App 内显示的每日和单次会话额度内整理照片。"),
+    ("重装 App 后如何恢复购买？",
+     "打开喵藏，点击「恢复购买」，并使用与最初购买相同的 Apple 账户登录，"
+     "即可重新同步已有的喵藏 Plus 权益。"),
+    ("如何取消喵藏 Plus 订阅？",
+     "可以。订阅默认自动续期，需在当前周期结束至少 24 小时前，"
+     "通过 iOS 设置 - Apple 账户 - 订阅 手动取消。"),
+    ("喵藏 Plus 如何申请退款？",
+     "所有 App Store 扣费与退款请求都由 Apple 直接处理，"
+     "请前往 reportaproblem.apple.com。完整政策请查阅订阅条款、隐私政策与 EULA。"),
+]
+
+JSONLD_EN = {
     "home": _graph(
         _breadcrumbs("/en/", "Home"),
-        _app_node(),
+        _app_node("en"),
         _faq_page(HOME_FAQ),
     ),
     "features": _graph(
         _breadcrumbs("/en/features/", "Features"),
-        _app_node(),
+        _app_node("en"),
     ),
     "pricing": _graph(
         _breadcrumbs("/en/pricing/", "Pricing"),
-        _app_node(),
+        _app_node("en"),
     ),
     "faq": _graph(
         _breadcrumbs("/en/faq/", "FAQ & Help Center"),
-        _app_node(),
+        _app_node("en"),
         _faq_page(FAQ_QA),
     ),
     "download": _graph(
         _breadcrumbs("/en/download/", "Download"),
-        _app_node(),
+        _app_node("en"),
     ),
 }
+
+JSONLD_ZH = {
+    "home": _graph(
+        _breadcrumbs_zh("/zh-cn/", "首页"),
+        _app_node("zh-cn"),
+        _faq_page(HOME_FAQ_ZH),
+    ),
+    "features": _graph(
+        _breadcrumbs_zh("/zh-cn/features/", "功能"),
+        _app_node("zh-cn"),
+    ),
+    "pricing": _graph(
+        _breadcrumbs_zh("/zh-cn/pricing/", "价格"),
+        _app_node("zh-cn"),
+    ),
+    "faq": _graph(
+        _breadcrumbs_zh("/zh-cn/faq/", "常见问题与帮助中心"),
+        _app_node("zh-cn"),
+        _faq_page(FAQ_QA_ZH),
+    ),
+    "download": _graph(
+        _breadcrumbs_zh("/zh-cn/download/", "下载"),
+        _app_node("zh-cn"),
+    ),
+}
+
+JSONLD = {"en": JSONLD_EN, "zh-cn": JSONLD_ZH}
 
 
 def build_llms_txt() -> str:
@@ -468,11 +665,21 @@ def build_llms_txt() -> str:
 
 ## Official Pages
 
+### English
+
 - [English Home]({u('/en/')}): product overview, core capabilities, download link
 - [Features]({u('/en/features/')}): full capability breakdown and use cases
 - [Pricing]({u('/en/pricing/')}): Free vs Plus plans and quota states
 - [FAQ & Help Center]({u('/en/faq/')}): 16 FAQs and a side-by-side comparison
 - [Download]({u('/en/download/')}): App Store download and app preview
+
+### 简体中文
+
+- [中文首页]({u('/zh-cn/')}): 产品介绍、核心能力与下载入口
+- [功能]({u('/zh-cn/features/')}): 完整功能清单与使用场景
+- [价格]({u('/zh-cn/pricing/')}): 免费版与 Plus 套餐、额度规则
+- [常见问题与帮助中心]({u('/zh-cn/faq/')}): 16 条常见问题与横向对比
+- [下载]({u('/zh-cn/download/')}): App Store 下载与应用预览
 
 ## Privacy & Legal
 

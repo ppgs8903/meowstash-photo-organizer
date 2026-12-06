@@ -24,6 +24,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Generate Chinese pages
+        run: python gen_zh.py
+
       - name: Build static site
         run: python build.py
 
@@ -35,13 +38,24 @@ jobs:
           test -f dist/en/pricing/index.html
           test -f dist/en/faq/index.html
           test -f dist/en/download/index.html
+          test -f dist/zh-cn/index.html
+          test -f dist/zh-cn/features/index.html
+          test -f dist/zh-cn/pricing/index.html
+          test -f dist/zh-cn/faq/index.html
+          test -f dist/zh-cn/download/index.html
           test -f dist/robots.txt
           test -f dist/sitemap.xml
           test -f dist/llms.txt
           test -f dist/llms-full.txt
+          test -f dist/llms-full.zh-cn.txt
           test -f dist/.nojekyll
           # no page may reference a dead external image host
           ! grep -rq "googleusercontent.com" dist/
+          # every page must carry a JSON-LD block and exactly one <h1>
+          for f in $(find dist -name '*.html'); do
+            grep -q 'application/ld+json' "$f" || { echo "no JSON-LD in $f"; exit 1; }
+            test "$(grep -o '<h1' "$f" | wc -l | tr -d ' ')" = "1" || { echo "bad h1 count in $f"; exit 1; }
+          done
           echo "dist/ is ready ($(find dist -type f | wc -l) files)"
 
       - uses: actions/configure-pages@v5
