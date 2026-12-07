@@ -1,0 +1,16 @@
+{
+  "name": "meowstash-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static marketing site for MeowStash; assets are compiled locally so the deployed pages have no runtime CDN dependency.",
+  "scripts": {
+    "css": "tailwindcss -i src/styles/tailwind.css -o dist/assets/vendor/tailwind.css --minify --config tailwind.config.js",
+    "fonts": "python3 tools/fetch_fonts.py",
+    "build": "python3 gen_zh.py && python3 build.py"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17",
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.9"
+  }
+}

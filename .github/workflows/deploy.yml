@@ -24,6 +24,16 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Tailwind is compiled here, not fetched by the browser: the deployed
+      # pages must have no runtime CDN dependency.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install build toolchain
+        run: npm ci
+
       - name: Generate Chinese pages
         run: python gen_zh.py
 
@@ -48,6 +58,13 @@ jobs:
           test -f dist/llms-full.txt
           test -f dist/llms-full.zh-cn.txt
           test -f dist/.nojekyll
+          test -f dist/assets/vendor/tailwind.css
+          test -f dist/assets/fonts/fonts.css
+          test -f dist/assets/fonts/material-symbols-material-symbols-outlined-100-700-fallback.woff2
+          # no page may pull styles or fonts from a runtime CDN
+          ! grep -rq "cdn.tailwindcss.com" dist/
+          ! grep -rq "fonts.googleapis.com" dist/
+          ! grep -rq "fonts.gstatic.com" dist/
           # no page may reference a dead external image host
           ! grep -rq "googleusercontent.com" dist/
           # every real page must carry a JSON-LD block and exactly one <h1>

@@ -214,17 +214,25 @@ def rewrite_links(html: str, out_name: str, lang: str,
     html = html.replace('href="#zh-cn"', 'href="' + up + other_route.lstrip("/") + '"')
     html = html.replace('href="#en"', 'href="' + up + other_route.lstrip("/") + '"')
 
-    # 6. resolve every remaining root-relative internal path to a relative one
-    html = re.sub(r'href="/(?!/|https?:)([^"]*)"',
-                  lambda m: 'href="' + up + m.group(1) + '"', html)
+    # 6. resolve every remaining root-relative internal path to a relative
+    # one.  On the Chinese pages the path has to stay inside /zh-cn/, or a
+    # reader on a Chinese page lands on the English site.
+    def _local(m: "re.Match") -> str:
+        path = m.group(1)
+        if lang != "en" and not path.startswith("zh-cn/"):
+            path = "zh-cn/" + path
+        return 'href="' + up + path + '"'
+
+    html = re.sub(r'href="/(?!/|https?:)([^"]*)"', _local, html)
 
     # 6b. the legal anchors all live on the legal page, so the fragment is
     # kept and the path points at that page
     present = set(re.findall(r'id="([^"]+)"', html))
+    legal_prefix = up + ("zh-cn/" if lang != "en" else "") + "legal/"
     for anchor in ("privacy", "terms", "subscription-terms"):
         if anchor not in present:
             html = html.replace(f'href="#{anchor}"',
-                                f'href="{up}legal/#{anchor}"')
+                                f'href="{legal_prefix}#{anchor}"')
 
     # 7. drop the old site-prefix prefix if it ever shows up
     html = html.replace('"' + BASE + "/", '"')
@@ -249,6 +257,7 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
         og_locale = "zh_CN"
         html_lang = "zh-CN"
 
+    up = "../" * out_depth(route_to_out(path))
     head_block = f"""  <title>{title}</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{canonical}">
@@ -256,6 +265,9 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
   <link rel="alternate" hreflang="zh-CN" href="{alt_zh}">
   <link rel="alternate" hreflang="x-default" href="{alt_en}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <!-- 样式与字体全部随站点发布，页面不依赖任何运行时 CDN -->
+  <link rel="stylesheet" href="__UP__assets/vendor/tailwind.css">
+  <link rel="stylesheet" href="__UP__assets/fonts/fonts.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MeowStash">
   <meta property="og:locale" content="{og_locale}">
@@ -289,7 +301,7 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
     html = re.sub(r"(<head>)", r"\1\n" + head_block, html, count=1)
     # set the document language
     html = re.sub(r'(<html[^>]*?)\slang="[^"]*"', r'\1 lang="%s"' % html_lang, html, count=1)
-    return html
+    return html.replace("__UP__", up)
 
 
 def main() -> None:
@@ -308,6 +320,23 @@ def main() -> None:
 
     # copy static assets
     shutil.copytree(ASSETS / "img", DIST / "assets" / "img")
+    fonts = ASSETS / "fonts"
+    if not (fonts / "fonts.css").exists():
+        raise SystemExit("assets/fonts/fonts.css missing -- run: python3 tools/fetch_fonts.py")
+    shutil.copytree(fonts, DIST / "assets" / "fonts")
+
+    # Tailwind 在本地编译：页面不再从 cdn.tailwindcss.com 拉运行时脚本
+    tailwind = ROOT / "node_modules" / ".bin" / "tailwindcss"
+    if not tailwind.exists():
+        raise SystemExit("tailwindcss not installed -- run: npm ci")
+    (DIST / "assets" / "vendor").mkdir(parents=True, exist_ok=True)
+    subprocess.run([
+        str(tailwind),
+        "-i", str(SRC / "styles" / "tailwind.css"),
+        "-o", str(DIST / "assets" / "vendor" / "tailwind.css"),
+        "--minify",
+        "--config", str(ROOT / "tailwind.config.js"),
+    ], check=True, cwd=ROOT)
     for extra in ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt",
                   "llms-full.zh-cn.txt", ".nojekyll"):
         p = ROOT / "public" / extra
