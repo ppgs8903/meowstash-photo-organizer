@@ -296,7 +296,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
             <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">二、你的内容与你的照片库</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">你保留对照片、视频和截图中的一切权利。MeowStash 只引用已存放在系统 iOS 照片库中的资源；不会复制、上传、授权或占有它们。MeowStash 执行的每一次整理操作都可通过撤销功能回退，删除操作则回落到 iOS 维护的 30 天「最近删除」相簿。</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">你保留对照片、视频和截图中的一切权利。MeowStash 只引用已存放在系统 iOS 照片库中的资源；不会复制、上传、授权或占有它们。整理与收藏的决定都可以在整理页撤销。删除只会在你确认删除队列后才执行，随后由 iOS 把照片移到「最近删除」，在那里保留 30 天、可以随时恢复；已经执行完成的删除无法通过撤销回退。</p>
           </article>
 
           <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
@@ -345,7 +345,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">二、App 访问的内容</h3>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">MeowStash 请求标准 iOS 照片库权限：NSPhotoLibraryUsageDescription 用于读取照片库以便逐张整理，NSPhotoLibraryAddUsageDescription 用于把整理好的照片加入你选择的相簿以及切换收藏。照片留在设备上，绝不上传。App 绝不删除你的照片。</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">MeowStash 请求标准 iOS 照片库权限：NSPhotoLibraryUsageDescription 用于读取照片库以便逐张整理，NSPhotoLibraryAddUsageDescription 用于把整理好的照片加入你选择的相簿以及切换收藏。照片留在设备上，绝不上传。只有在你确认删除队列后，照片才会离开照片库：iOS 会先把它们移入「最近删除」保留 30 天，而不是立即抹除，你可以在那里恢复。</p>
             </article>
 
             <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
@@ -422,12 +422,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
             <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">订阅包含什么</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">MeowStash Plus 会提升 App 的整理能力：更大的包含额度、更高的每日与单批次上限，以及取消批次冷却限制。免费版仍然可用，并保留自己的每日额度。具体额度数字会在 App 内和价格页面上显示。本 App 不提供买断选项。</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">MeowStash Plus 取消每日整理上限，并取消 1 小时的批次冷却。单批 100 张的限制在两个方案完全一致，因为它是写入的技术分片上限，不是方案的权益。免费版保留自己的每日额度；当前生效的具体数字始终以 App 内和价格页面显示为准。本 App 不提供买断选项。</p>
           </article>
 
           <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
             <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">购买、续订与取消</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">订阅费用计入你的 Apple 账户，并在当前计费周期结束前 24 小时内自动续订，除非你在该周期结束前至少 24 小时取消。你的 Apple 账户在确认购买时扣费，并在每个周期结束前 24 小时内再次扣费。可在 iOS「设置」→ 你的 Apple 账户 →「订阅」中管理或取消订阅。取消后不再续订，已付费期间的访问权限保留到该期间结束；我们不提供当期剩余时间的分段退款。更换方案将于下次续订时生效。</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">订阅费用计入你的 Apple 账户，并在当前计费周期结束前 24 小时内自动续订，除非你在该周期结束前至少 24 小时取消。你的 Apple 账户在确认购买时扣费，并在每个周期结束前 24 小时内再次扣费。可在 iOS「设置」→ 你的 Apple 账户 →「订阅」中管理或取消订阅。取消后不再续订，已付费期间的访问权限保留到该期间结束；我们不提供当期剩余时间的分段退款。更换方案按 Apple 的规则处理：升级通常立即生效，降级在下次续订时生效。</p>
           </article>
 
           <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">

@@ -209,7 +209,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             简单的方案，透明的额度
           </h1>
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
-            所有 MeowStash Plus 订阅均通过 iOS App 中的 Apple 账户计费与管理。美国区价格以美元显示；额度上限在最终确定前仍标记为 TBD。
+            所有 MeowStash Plus 订阅均通过 iOS App 中的 Apple 账户计费与管理。美国区价格以美元显示；免费版每天 200 张，Plus 取消该每日上限。
           </p>
 
           <!-- Billing Period Switcher -->
@@ -239,15 +239,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">包含额度（FREE_QUOTA）： <strong class="text-light-on-surface" data-config="FREE_QUOTA">TBD</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">包含额度（FREE_QUOTA）： <strong class="text-light-on-surface" data-config="FREE_QUOTA">200 张 / 天</strong></span>
                 </li>
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">每日上限（DAILY_LIMIT）： <strong class="text-light-on-surface" data-config="DAILY_LIMIT">TBD</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">每日上限（DAILY_LIMIT）： <strong class="text-light-on-surface" data-config="DAILY_LIMIT">200 张</strong></span>
                 </li>
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">单次会话上限（SESSION_LIMIT）： <strong class="text-light-on-surface" data-config="SESSION_LIMIT">TBD</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">单次会话上限（SESSION_LIMIT）： <strong class="text-light-on-surface" data-config="SESSION_LIMIT">每批 100 张</strong></span>
                 </li>
               </ul>
             </div>
@@ -272,11 +272,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Plus 额度（PREMIUM_QUOTA）： <strong class="text-light-on-surface" data-config="PREMIUM_QUOTA">TBD</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Plus 额度（PREMIUM_QUOTA）： <strong class="text-light-on-surface" data-config="PREMIUM_QUOTA">不限量</strong></span>
                 </li>
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">免费试用（FREE_TRIAL_DAYS）： <strong class="text-light-on-surface" data-config="FREE_TRIAL_DAYS">TBD</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">免费试用（FREE_TRIAL_DAYS）： <strong class="text-light-on-surface" data-config="FREE_TRIAL_DAYS">无</strong></span>
                 </li>
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
@@ -325,11 +325,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pets</span>
                     <span id="state-badge-text">免费版</span>
                   </span>
-                  <span id="state-quota-metric" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">额度：TBD</span>
+                  <span id="state-quota-metric" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">额度：200 张 / 天</span>
                 </div>
                 <h3 id="state-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">免费方案 — 生效中</h3>
                 <p id="state-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  你剩余的整理额度由集中配置统一展示。未确认的限制仍为 TBD。
+                  你剩余的额度按今天已经处理完成的照片在设备本地计算。
                 </p>
                 <div class="pt-gutter-xs">
                   <span id="state-action" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">继续整理照片 →</span>
@@ -400,11 +400,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     const MEOWSTASH_CONFIG = {
-      FREE_QUOTA: "TBD",
-      PREMIUM_QUOTA: "TBD",
-      DAILY_LIMIT: "TBD",
-      SESSION_LIMIT: "TBD",
-      FREE_TRIAL_DAYS: "TBD",
+      FREE_QUOTA: "200 / day",
+      PREMIUM_QUOTA: "Unlimited",
+      DAILY_LIMIT: "200 photos",
+      SESSION_LIMIT: "100 photos per batch",
+      FREE_TRIAL_DAYS: "None",
       SUBSCRIPTION_PRICE_MONTHLY: "$3.99",
       SUBSCRIPTION_PRICE_QUARTERLY: "$9.99",
       SUBSCRIPTION_PRICE_YEARLY: "$24.99"
@@ -438,10 +438,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     var STATES = {
-      "free-ok": { badge: "FREE", metric: "Quota: TBD", title: "Free Plan — Active", desc: "Your remaining organizing quota is displayed from centralized configuration. Unconfirmed limits remain TBD.", action: "Continue sorting photos →" },
-      "free-low": { badge: "LOW QUOTA", metric: "Remaining: TBD", title: "Free Quota Running Low", desc: "You are approaching your current Free organizing limit. No alarmist timers—upgrade to MeowStash Plus anytime via Apple IAP.", action: "View MeowStash Plus →" },
-      "free-empty": { badge: "LIMIT REACHED", metric: "Remaining: 0 / TBD", title: "Free Quota Exhausted", desc: "You have reached your current Free organizing limit. Wait for the configured reset rule (TBD) or upgrade in the iOS app.", action: "Upgrade in iOS App →" },
-      "plus-ok": { badge: "PLUS ACTIVE", metric: "Entitlement: TBD", title: "MeowStash Plus — Active", desc: "Your Apple In-App Purchase subscription is active and verified via StoreKit 2.", action: "Manage in Apple Settings →" },
+      "free-ok": { badge: "FREE", metric: "Quota: 200 / day", title: "Free Plan — Active", desc: "Your remaining allowance is counted on this device from the photos you have already settled today.", action: "Continue sorting photos →" },
+      "free-low": { badge: "LOW QUOTA", metric: "Remaining: 200 / day", title: "Free Quota Running Low", desc: "You are approaching your current Free organizing limit. No alarmist timers—upgrade to MeowStash Plus anytime via Apple IAP.", action: "View MeowStash Plus →" },
+      "free-empty": { badge: "LIMIT REACHED", metric: "Remaining: 0 / 200", title: "Free Quota Exhausted", desc: "You have reached your current Free organizing limit. Wait for the daily reset at local midnight, or upgrade in the iOS app.", action: "Upgrade in iOS App →" },
+      "plus-ok": { badge: "PLUS ACTIVE", metric: "Entitlement: Active", title: "MeowStash Plus — Active", desc: "Your Apple In-App Purchase subscription is active and verified via StoreKit 2.", action: "Manage in Apple Settings →" },
       "expired": { badge: "EXPIRED", metric: "Status: Expired", title: "Subscription Expired", desc: "Your MeowStash Plus period has ended and your account has returned to Free plan limits.", action: "Renew via Apple IAP →" },
       "purchase-ok": { badge: "CONFIRMED", metric: "StoreKit 2 Verified", title: "Purchase Succeeded", desc: "Thank you! Apple has confirmed your MeowStash Plus subscription.", action: "Start organizing →" },
       "restore-ok": { badge: "RESTORED", metric: "Entitlement Synced", title: "Purchases Restored", desc: "Your previous MeowStash Plus entitlement from this Apple Account is active again.", action: "Back to albums →" },
