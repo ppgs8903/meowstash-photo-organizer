@@ -33,7 +33,7 @@ jobs:
       - name: Verify output
         run: |
           # every page of both languages must exist
-          for p in "" features pricing faq download guides compare privacy-on-device; do
+          for p in "" features pricing faq download guides compare privacy-on-device legal; do
             if [ -z "$p" ]; then
               test -f dist/index.html || { echo "missing dist/index.html"; exit 1; }
               test -f dist/zh-cn/index.html || { echo "missing dist/zh-cn/index.html"; exit 1; }
@@ -55,8 +55,10 @@ jobs:
             grep -q 'application/ld+json' "$f" || { echo "no JSON-LD in $f"; exit 1; }
             test "$(grep -o '<h1' "$f" | wc -l | tr -d ' ')" = "1" || { echo "bad h1 count in $f"; exit 1; }
           done
-          # the sitemap must list every page of both languages
-          test "$(grep -c '<loc>' dist/sitemap.xml)" = "16" || { echo "wrong sitemap size"; exit 1; }
+          # the sitemap must list every page of both languages -- the count is
+          # derived from the built routes so a new page can never be forgotten
+          pages=$(python3 -c "import build; print(len(build.ROUTES) * 2)")
+          test "$(grep -c '<loc>' dist/sitemap.xml)" = "$pages" || { echo "wrong sitemap size"; exit 1; }
           echo "dist/ is ready ($(find dist -type f | wc -l) files)"
 
       - name: Check internal links
