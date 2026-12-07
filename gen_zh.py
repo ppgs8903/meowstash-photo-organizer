@@ -21,7 +21,7 @@ PAGES = ROOT / "src" / "pages"
 I18N = ROOT / "i18n" / "zh"
 
 FILES = ["home.html", "features.html", "pricing.html", "faq.html", "download.html",
-         "guides.html", "compare.html", "privacy-on-device.html"]
+         "guides.html", "compare.html", "privacy-on-device.html", "legal.html"]
 
 # Text nodes that must never be translated: Material Symbols ligature names.
 ICON_RE = re.compile(r"^[a-z_]+$")

@@ -55,6 +55,8 @@ ROUTES = {
     "guides": ("guides.html", "/guides/", "/zh-cn/guides/"),
     "compare": ("compare.html", "/compare/", "/zh-cn/compare/"),
     "privacy": ("privacy-on-device.html", "/privacy-on-device/", "/zh-cn/privacy-on-device/"),
+    # legal documents: terms, privacy policy, subscription & refund policy
+    "legal": ("legal.html", "/legal/", "/zh-cn/legal/"),
 }
 
 LANGS = ("en", "zh-cn")
@@ -104,7 +106,7 @@ def rewrite_links(html: str, out_name: str, lang: str,
 
     # 2. the absolute meowstash.com URLs baked into the originals
     for path in ("/", "/features/", "/pricing/", "/faq/", "/download/",
-                 "/guides/", "/compare/", "/privacy-on-device/"):
+                 "/guides/", "/compare/", "/privacy-on-device/", "/legal/"):
         # English is the default language -> the site root
         html = html.replace(f"https://meowstash.com/en{path}", path)
         html = html.replace(f"https://meowstash.com{path}", path)
@@ -132,9 +134,14 @@ def rewrite_links(html: str, out_name: str, lang: str,
     # that section the link must point at the page that has it.
     present = set(re.findall(r'id="([^"]+)"', html))
     for anchor, route in (("features", "/features/"), ("faq", "/faq/"),
-                          ("download", "/download/"), ("privacy", "/privacy-on-device/")):
+                          ("download", "/download/")):
         if anchor not in present:
             html = html.replace(f'href="#{anchor}"', f'href="{up}{route.lstrip("/")}"')
+    # the legal anchors all live on the legal page, so the fragment is kept
+    for anchor in ("privacy", "terms", "subscription-terms"):
+        if anchor not in present:
+            html = html.replace(f'href="#{anchor}"',
+                                f'href="{up}legal/#{anchor}"')
 
     # 7. drop the old site-prefix prefix if it ever shows up
     html = html.replace('"' + BASE + "/", '"')
@@ -344,6 +351,13 @@ META_EN = {
                         "Works offline, with or without iCloud."),
         "priority": "0.8",
     },
+    "legal": {
+        "title": "Terms of Use, Privacy & Subscription Terms — MeowStash",
+        "description": ("MeowStash terms of use, privacy policy and subscription "
+                        "terms. MeowStash Plus pricing: $3.99 per month, $9.99 for "
+                        "3 months, $24.99 per year (US pricing, USD)."),
+        "priority": "0.6",
+    },
 }
 
 META_ZH = {
@@ -394,6 +408,12 @@ META_ZH = {
         "description": ("MeowStash 如何完全在本地整理 iPhone 照片：无需注册账号、没有服务器、"
                         "零上传，且不占用额外存储。离线可用，不依赖 iCloud。"),
         "priority": "0.8",
+    },
+    "legal": {
+        "title": "使用条款、隐私政策与订阅条款 — MeowStash",
+        "description": ("MeowStash 使用条款、隐私政策与订阅条款。MeowStash Plus 价格："
+                        "每月 $3.99、每 3 个月 $9.99、每年 $24.99（美国区，USD）。"),
+        "priority": "0.6",
     },
 }
 
@@ -530,6 +550,62 @@ def _faq_page(qa: list) -> str:
     }""" % ",\n".join(qs)
 
 
+def _legal_node(lang: str) -> str:
+    """Structured data for the legal page.
+
+    The subscription prices are the official United States App Store prices
+    in USD, and they are the same numbers the pricing table on the page and
+    the pricing page's plan configuration use.
+    """
+    if lang == "en":
+        offers = [
+            ("Monthly subscription", "$3.99", "/month",
+             "Low-barrier entry, suited to users organising photos for a short period."),
+            ("Quarterly subscription", "$9.99", "/3 months",
+             "Approx. $3.33 per month, about 17% cheaper than paying monthly."),
+            ("Annual subscription", "$24.99", "/year",
+             "Approx. $2.08 per month, about 48% cheaper than paying monthly. "
+             "Recommended plan."),
+        ]
+    else:
+        offers = [
+            ("月度订阅", "$3.99", "/月",
+             "低门槛体验，适合短期整理照片的用户。"),
+            ("季度订阅", "$9.99", "/3个月",
+             "约 $3.33/月，比按月购买便宜约 17%。"),
+            ("年度订阅", "$24.99", "/年",
+             "约 $2.08/月，比按月购买便宜约 48%。主推方案。"),
+        ]
+    items = []
+    for name, price, period, desc in offers:
+        items.append("""        {
+          "@type": "Offer",
+          "name": %s,
+          "description": %s,
+          "price": %s,
+          "priceCurrency": "USD",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": %s,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "unitText": %s
+            }
+          },
+          "availability": "https://schema.org/InStock"
+        }""" % (json_str(name), json_str(desc), json_str(price), json_str(price),
+             json_str(period)))
+    return """    {
+      "@type": "OfferCatalog",
+      "name": %s,
+      "itemListElement": [
+%s
+      ]
+    }""" % (json_str("MeowStash Plus" if lang == "en" else "MeowStash Plus"),
+             ",\n".join(items))
+
+
 def _page_faq(page: str, lang: str) -> list:
     """Read the Q&A pairs straight out of the page source.
 
@@ -629,6 +705,11 @@ def build_jsonld() -> dict:
             _app_node("en"),
             _faq_page(_page_faq("privacy-on-device.html", "en")),
         ),
+        "legal": _graph(
+            _breadcrumbs("/legal/", "Terms, Privacy & Subscription"),
+            _app_node("en"),
+            _legal_node("en"),
+        ),
     }
     zh = {
         "home": _graph(
@@ -667,6 +748,11 @@ def build_jsonld() -> dict:
             _breadcrumbs_zh("/zh-cn/privacy-on-device/", "100% 本地隐私架构"),
             _app_node("zh-cn"),
             _faq_page(_page_faq("privacy-on-device.html", "zh-cn")),
+        ),
+        "legal": _graph(
+            _breadcrumbs_zh("/zh-cn/legal/", "条款、隐私与订阅"),
+            _app_node("zh-cn"),
+            _legal_node("zh-cn"),
         ),
     }
     return {"en": en, "zh-cn": zh}
@@ -727,6 +813,8 @@ def build_llms_txt() -> str:
   on album sorting, undo safety, privacy, storage and pricing
 - [100% On-Device Privacy]({u('/privacy-on-device/')}): how local photo
   indexing works with zero server uploads
+- [Terms, Privacy & Subscription Terms]({u('/legal/')}): terms of use, privacy
+  policy, and the MeowStash Plus subscription prices in USD
 
 ### 简体中文
 
@@ -740,6 +828,8 @@ def build_llms_txt() -> str:
   隐私、存储与价格的客观对比
 - [100% 本地隐私架构]({u('/zh-cn/privacy-on-device/')}): 本地照片索引如何做到
   零服务器上传
+- [使用条款、隐私政策与订阅条款]({u('/zh-cn/legal/')}): 使用条款、隐私政策，
+  以及以美元计价的 MeowStash Plus 订阅价格
 
 ## Privacy & Legal
 

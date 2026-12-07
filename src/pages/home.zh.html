@@ -455,13 +455,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PREMIUM_QUOTA</dt>
                     <dd data-config="PREMIUM_QUOTA" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">TBD</dd>
                   </div>
+                </dl>
+                <dl class="grid grid-cols-3 gap-gutter-sm">
                   <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
                     <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">按月</dt>
-                    <dd data-config="SUBSCRIPTION_PRICE_MONTHLY" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">TBD</dd>
+                    <dd data-config="SUBSCRIPTION_PRICE_MONTHLY" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">$3.99</dd>
+                  </div>
+                  <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">按季</dt>
+                    <dd data-config="SUBSCRIPTION_PRICE_QUARTERLY" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">$9.99</dd>
                   </div>
                   <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
                     <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">按年</dt>
-                    <dd data-config="SUBSCRIPTION_PRICE_YEARLY" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">TBD</dd>
+                    <dd data-config="SUBSCRIPTION_PRICE_YEARLY" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">$24.99</dd>
                   </div>
                 </dl>
               </div>
@@ -605,8 +611,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       DAILY_LIMIT: "TBD",
       SESSION_LIMIT: "TBD",
       FREE_TRIAL_DAYS: "TBD",
-      SUBSCRIPTION_PRICE_MONTHLY: "TBD",
-      SUBSCRIPTION_PRICE_YEARLY: "TBD",
+      SUBSCRIPTION_PRICE_MONTHLY: "$3.99",
+      SUBSCRIPTION_PRICE_QUARTERLY: "$9.99",
+      SUBSCRIPTION_PRICE_YEARLY: "$24.99",
       APP_STORE_URL: "TBD"
     };
     document.querySelectorAll("[data-config]").forEach(function (el) {

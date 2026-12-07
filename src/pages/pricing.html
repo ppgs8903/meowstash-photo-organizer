@@ -209,13 +209,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Simple plans, honest limits
           </h1>
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
-            All MeowStash Plus subscriptions are billed and managed through your Apple Account in the iOS app. Unconfirmed commercial fields remain marked TBD until finalized.
+            All MeowStash Plus subscriptions are billed and managed through your Apple Account in the iOS app. US pricing is shown in USD; quota limits remain marked TBD until finalized.
           </p>
 
           <!-- Billing Period Switcher -->
           <div role="group" aria-label="Billing period" class="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant mt-gutter-xs">
             <button id="btn-monthly" type="button" onclick="setBilling(&#39;monthly&#39;)" class="px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface shadow-sm font-label text-label-md transition-colors duration-state-change min-h-[40px]">
               <span data-design-text-token="label-md">Monthly</span>
+            </button>
+            <button id="btn-quarterly" type="button" onclick="setBilling(&#39;quarterly&#39;)" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change min-h-[40px]">
+              <span data-design-text-token="label-md">Quarterly</span>
             </button>
             <button id="btn-yearly" type="button" onclick="setBilling(&#39;yearly&#39;)" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change min-h-[40px]">
               <span data-design-text-token="label-md">Yearly</span>
@@ -263,7 +266,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Apple IAP</span>
               </div>
               <div class="flex items-baseline gap-gutter-sm">
-                <p id="plus-price" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-primary tabular-nums">TBD</p>
+                <p id="plus-price" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-primary tabular-nums">$3.99</p>
                 <span id="plus-period" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">/ month</span>
               </div>
               <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
@@ -402,8 +405,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       DAILY_LIMIT: "TBD",
       SESSION_LIMIT: "TBD",
       FREE_TRIAL_DAYS: "TBD",
-      SUBSCRIPTION_PRICE_MONTHLY: "TBD",
-      SUBSCRIPTION_PRICE_YEARLY: "TBD"
+      SUBSCRIPTION_PRICE_MONTHLY: "$3.99",
+      SUBSCRIPTION_PRICE_QUARTERLY: "$9.99",
+      SUBSCRIPTION_PRICE_YEARLY: "$24.99"
     };
     document.querySelectorAll("[data-config]").forEach(function (el) {
       var key = el.getAttribute("data-config");
@@ -412,17 +416,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function setBilling(period) {
       var m = document.getElementById("btn-monthly");
+      var q = document.getElementById("btn-quarterly");
       var y = document.getElementById("btn-yearly");
       var price = document.getElementById("plus-price");
       var pLabel = document.getElementById("plus-period");
+      var active = "px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface shadow-sm font-label text-label-md transition-colors duration-state-change min-h-[40px]";
+      var idle = "px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change min-h-[40px]";
+      m.className = period === "monthly" ? active : idle;
+      q.className = period === "quarterly" ? active : idle;
+      y.className = period === "yearly" ? active : idle;
       if (period === "yearly") {
-        y.className = "px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface shadow-sm font-label text-label-md transition-colors duration-state-change min-h-[40px]";
-        m.className = "px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change min-h-[40px]";
         price.textContent = MEOWSTASH_CONFIG.SUBSCRIPTION_PRICE_YEARLY;
         pLabel.textContent = "/ year";
+      } else if (period === "quarterly") {
+        price.textContent = MEOWSTASH_CONFIG.SUBSCRIPTION_PRICE_QUARTERLY;
+        pLabel.textContent = "/ 3 months";
       } else {
-        m.className = "px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface shadow-sm font-label text-label-md transition-colors duration-state-change min-h-[40px]";
-        y.className = "px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change min-h-[40px]";
         price.textContent = MEOWSTASH_CONFIG.SUBSCRIPTION_PRICE_MONTHLY;
         pLabel.textContent = "/ month";
       }

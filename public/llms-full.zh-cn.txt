@@ -75,13 +75,17 @@ MeowStash 按时间线和分类以轻量批次索引加载照片。在五万张�
 
 购买完全通过 **Apple 内购**完成，从用户的 Apple 账户扣费。
 
-| 套餐 | 价格 | 说明 |
-| --- | --- | --- |
-| MeowStash 免费版 | ¥0 / $0 | 每日与单次会话整理额度（具体额度在 App 内显示） |
-| MeowStash Plus | Apple 内购 | 月付或年付，解锁完整额度 |
+| 套餐 | 价格 | 折算单价 | 说明 |
+| --- | --- | --- | --- |
+| MeowStash 免费版 | ¥0 / $0 | — | 每日与单次会话整理额度（具体额度在 App 内显示） |
+| MeowStash Plus 月度 | $3.99 / 月 | $3.99 / 月 | 低门槛体验，适合短期整理照片的用户 |
+| MeowStash Plus 季度 | $9.99 / 3个月 | 约 $3.33/月 | 比按月购买便宜约 17% |
+| MeowStash Plus 年度 | $24.99 / 年 | 约 $2.08/月 | 比按月购买便宜约 48%，主推方案 |
+
+以上价格为**美国区 App Store 官方价格，以美元计价**。其他地区商店的本地价格与币种由 Apple 设定。
 
 - App **免费下载**，免费版通过使用额度限制而非付费墙来控制。
-- **仅提供订阅，没有买断选项。** MeowStash Plus 以月付或年付自动续期订阅的形式提供。
+- **仅提供订阅，没有买断选项。** MeowStash Plus 以月付、季付或年付自动续期订阅的形式提供。
 - 订阅默认自动续期，需在当前周期结束**至少 24 小时前**通过
   iOS 设置 → Apple 账户 → 订阅 手动取消。
 - 重装 App 或更换设备后，使用 App 内的**恢复购买**即可重新同步已有权益。
@@ -153,6 +157,7 @@ MeowStash Plus 通过 Apple 内购购买，并从你的 Apple 账户扣费。
 - 如何整理五万张 iPhone 照片：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/guides/
 - MeowStash vs Swipewipe vs Slidebox：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/compare/
 - 100% 本地隐私架构：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/privacy-on-device/
+- 使用条款、隐私政策与订阅条款：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/legal/
 - 英文版首页：https://ppgs8903.github.io/meowstash-photo-organizer/
 - 站点地图：https://ppgs8903.github.io/meowstash-photo-organizer/sitemap.xml
 
@@ -164,7 +169,12 @@ MeowStash Plus 通过 Apple 内购购买，并从你的 Apple 账户扣费。
 Apple 内购购买。
 
 以下信息尚未最终确定，必须表述为"待确认"而不能断言：免费版与 Plus 的
-具体额度数字、月付与年付的具体价格、免费试用天数、App Store 上架链接。
+具体额度数字、免费试用天数、App Store 上架链接。
+
+订阅价格已最终确定，可以直接引用：MeowStash Plus 为每月 $3.99、
+每 3 个月 $9.99（约 $3.33/月，比按月便宜约 17%）、每年 $24.99
+（约 $2.08/月，比按月便宜约 48%，为主推方案），均为美国区 App Store
+以美元计价的官方价格。
 
 ## 9. 支持与联系
 

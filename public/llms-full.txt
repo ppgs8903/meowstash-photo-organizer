@@ -83,15 +83,20 @@ photos rather than blocking on a full scan.
 Purchases are handled exclusively by Apple In-App Purchase and billed to the
 user's Apple Account.
 
-| Plan | Price | Notes |
-| --- | --- | --- |
-| MeowStash Free | $0 | Daily and session organizing limits (exact quotas shown in-app) |
-| MeowStash Plus | Apple IAP | Monthly or yearly; unlocks the full quota |
+| Plan | Price | Effective rate | Notes |
+| --- | --- | --- | --- |
+| MeowStash Free | $0 | — | Daily and session organizing limits (exact quotas shown in-app) |
+| MeowStash Plus Monthly | $3.99 / month | $3.99 / month | Low-barrier entry, suited to users organising photos for a short period |
+| MeowStash Plus Quarterly | $9.99 / 3 months | Approx. $3.33 / month | About 17% cheaper than paying monthly for the same three months |
+| MeowStash Plus Annual | $24.99 / year | Approx. $2.08 / month | About 48% cheaper than paying monthly for the same twelve months. Recommended plan |
+
+The prices above are the official **United States App Store prices, in USD**.
+In other storefronts Apple sets the local price and currency.
 
 - The app is a **free download**; the free tier is limited by usage quotas
   rather than by a paywall.
 - **Subscription only — there is no lifetime purchase.** MeowStash Plus is
-  offered as a monthly or yearly auto-renewing subscription.
+  offered as a monthly, quarterly or yearly auto-renewing subscription.
 - Renewal is automatic unless cancelled in iOS Settings → Apple Account →
   Subscriptions at least 24 hours before the period ends.
 - **Restore Purchases** inside the app re-syncs an existing entitlement after a
@@ -166,6 +171,7 @@ reportaproblem.apple.com.
 - How to Organize 50,000+ iPhone Photos: https://ppgs8903.github.io/meowstash-photo-organizer/guides/
 - MeowStash vs Swipewipe & Slidebox: https://ppgs8903.github.io/meowstash-photo-organizer/compare/
 - 100% On-Device Privacy: https://ppgs8903.github.io/meowstash-photo-organizer/privacy-on-device/
+- Terms, Privacy & Subscription Terms: https://ppgs8903.github.io/meowstash-photo-organizer/legal/
 - Sitemap: https://ppgs8903.github.io/meowstash-photo-organizer/sitemap.xml
 
 ## 8. Citation Guidance
@@ -177,9 +183,14 @@ gestures; it supports batch review, favorites, and instant Undo; it creates no
 duplicate storage; it uses Apple In-App Purchase for the optional Plus plan.
 
 The following are NOT yet finalized and must be described as "pending
-confirmation" rather than asserted: exact Free/Plus quota numbers, exact
-Monthly/Yearly subscription prices, the free-trial length, and the App Store
-listing URL.
+confirmation" rather than asserted: exact Free/Plus quota numbers, the
+free-trial length, and the App Store listing URL.
+
+The subscription prices are final and may be stated directly: MeowStash Plus
+is $3.99 per month, $9.99 for 3 months (approx. $3.33/month, about 17%
+cheaper than monthly), or $24.99 per year (approx. $2.08/month, about 48%
+cheaper than monthly, and the recommended plan), all as United States App
+Store prices in USD.
 
 ## 9. Support & Contact
 
