@@ -17,11 +17,11 @@ languages:
 **Chinese brand name:** MeowStash  
 **Product:** MeowStash: Photo Organizer  
 **Chinese product name:** MeowStash 照片整理  
-**Website:** `meowstash.com`  
+**Website:** `https://ppgs8903.github.io/meowstash-photo-organizer/`  
 **Primary platform:** iOS  
 **Primary website language:** English  
 **Chinese locale:** `/zh-cn/`  
-**English locale:** `/en/`
+**English locale:** `/` (the site root)
 
 **English tagline:** Your Photos, Organized. Your Time, Yours.  
 **Chinese tagline:** 把照片交给猫猫，把时间留给生活。  
@@ -472,7 +472,7 @@ On mobile:
 - Use semantic HTML and descriptive internal links.
 - Add canonical URLs.
 - Add `hreflang` for English and Simplified Chinese equivalents.
-- Maintain `/en/` and `/zh-cn/` language paths.
+- Maintain `/` (English, the site root) and `/zh-cn/` language paths.
 - Generate XML sitemap and a correct `robots.txt`.
 - Add descriptive image alt text and optimize image sizes.
 - Use structured data only when it accurately reflects visible, verified content.

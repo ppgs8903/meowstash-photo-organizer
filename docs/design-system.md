@@ -20,7 +20,7 @@ languages:
 - **Subtitle (EN / ZH):** Sort Photos into Albums / 轻松分类，整理相册
 - **Bundle ID:** `com.meowstash.app`
 - **URL Scheme:** `meowstash`
-- **Website:** `https://meowstash.com` (English default `/en/`, Simplified Chinese `/zh-cn/`)
+- **Website:** `https://ppgs8903.github.io/meowstash-photo-organizer/` (English default `/`, Simplified Chinese `/zh-cn/`)
 - **GitHub Repository:** `meowstash-website`
 - **App Store Category:** Photo & Video
 - **Core Visual Mascot:** A **blue-black cat** (`mascot-ink` `#0B0F17` fur with crisp white linework and a signature cobalt-blue beret or scarf `#1668C4`). Preserve this blue-black cat identity across all 3D artwork, app icons, empty states, and micro-interactions. Never substitute an orange cat, white cat, or generic tuxedo cat.
@@ -322,7 +322,7 @@ All quota, limit, and pricing values MUST be driven by a single centralized conf
 
 ## SEO, GEO & Localization Rules
 
-- **Routes:** English at `/en/` (`/en/features/`, `/en/pricing/`, `/en/faq/`, `/en/help/`, `/en/guides/`, `/en/account/`, `/en/download/`, `/en/privacy/`, `/en/terms/`, `/en/eula/`, `/en/subscription-terms/`, `/en/refund/`, `/en/contact/`) and Simplified Chinese equivalents at `/zh-cn/`.
+- **Routes:** English at `/` (`/features/`, `/pricing/`, `/faq/`, `/guides/`, `/download/`, `/compare/`, `/privacy-on-device/`); Simplified Chinese under `/zh-cn/`.
 - **Technical SEO:** Unique `<title>` and `<meta name="description">`, single `<h1>` with logical `<h2>`/`<h3>` hierarchy, `canonical`, `hreflang="en"` & `hreflang="zh-CN"`, XML sitemap, `robots.txt`, breadcrumbs, and Schema.org (`Organization`, `WebSite`, `MobileApplication`, `BreadcrumbList`, `FAQPage`, `Article`) reflecting only verified data. No forced IP redirects.
 - **GEO (AI Search Discoverability):** Clear, factual, self-contained answers for ChatGPT, Gemini, Perplexity, Copilot, DeepSeek, and Doubao covering what MeowStash is, how iPhone photo-to-album sorting works, pricing/quota rules, download steps, and privacy facts.
 
