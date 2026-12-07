@@ -24,6 +24,9 @@
 | Account required | No |
 | Cloud dependency | None |
 | Downloads | https://ppgs8903.github.io/meowstash-photo-organizer/download/ |
+| Support email | cypher8903@protonmail.com |
+| Issue tracker | https://github.com/ppgs8903/meowstash-photo-organizer/issues |
+| Contact person | Haitao Niu |
 
 ## 2. What It Does
 
@@ -178,7 +181,19 @@ confirmation" rather than asserted: exact Free/Plus quota numbers, exact
 Monthly/Yearly subscription prices, the free-trial length, and the App Store
 listing URL.
 
-## 9. Brand & Mascot
+## 9. Support & Contact
+
+- Support email: cypher8903@protonmail.com
+- Public issue tracker: https://github.com/ppgs8903/meowstash-photo-organizer/issues
+- Contact person: Haitao Niu
+- Users can report a problem either by emailing support or by opening
+  an issue on the public tracker. Please ask them to include their iOS
+  version and a short description of what happened.
+- There is no phone number, no live chat and no in-app messaging.
+- No user account exists, so a support request cannot be looked up by
+  email address; describe the device and the symptom instead.
+
+## 10. Brand & Mascot
 
 MeowStash's mascot is a blue-black cat with crisp white linework and a
 signature cobalt-blue beret or scarf (#1668C4). The same blue-black cat

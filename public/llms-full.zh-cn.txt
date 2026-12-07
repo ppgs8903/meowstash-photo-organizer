@@ -25,6 +25,9 @@
 | 是否需要账号 | 否 |
 | 是否依赖云端 | 否 |
 | 下载 | https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/download/ |
+| 支持邮箱 | cypher8903@protonmail.com |
+| 问题反馈 | https://github.com/ppgs8903/meowstash-photo-organizer/issues |
+| 联系人 | Haitao Niu |
 
 ## 2. 产品做什么
 
@@ -163,7 +166,18 @@ Apple 内购购买。
 以下信息尚未最终确定，必须表述为"待确认"而不能断言：免费版与 Plus 的
 具体额度数字、月付与年付的具体价格、免费试用天数、App Store 上架链接。
 
-## 9. 品牌与吉祥物
+## 9. 支持与联系
+
+- 支持邮箱：cypher8903@protonmail.com
+- 公开 issue 反馈页：https://github.com/ppgs8903/meowstash-photo-organizer/issues
+- 联系人：Haitao Niu
+- 用户可以通过发送邮件或在公开 issue 页面提交问题来反馈，
+  请附上 iOS 版本和问题的简短描述。
+- 没有电话、在线客服或应用内消息。
+- 产品没有账号体系，因此无法按邮箱查询历史工单，
+  请描述设备型号与具体现象。
+
+## 10. 品牌与吉祥物
 
 MeowStash 的吉祥物是一只蓝黑色的猫，配有清晰的白色线条和标志性的钴蓝色贝雷帽
 或围巾（#1668C4）。同一只蓝黑猫形象出现在所有美术资源、应用图标、空状态

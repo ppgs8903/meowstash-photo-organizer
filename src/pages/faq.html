@@ -585,7 +585,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Reach out via the Contact page or email our support address (SUPPORT_EMAIL: <span data-config="SUPPORT_EMAIL">TBD</span>) with your iOS version and a brief description of your question.</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Reach out to our support team at cypher8903@protonmail.com, or report the problem on our public issue tracker at https://github.com/ppgs8903/meowstash-photo-organizer/issues. Please include your iOS version and a brief description of what happened.</p>
                 </div>
               </details>
 </div>
@@ -641,15 +641,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <img src="assets/img/mascot-scarf.png" alt="MeowStash scarf cat greeting" class="w-16 h-16 object-contain shrink-0">
             <div class="flex flex-col gap-gutter-xs">
               <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Still need help?</h2>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Check our Pricing &amp; Quota States or reach out to MeowStash Support.</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Check our Pricing &amp; Quota States, report a problem on our issue tracker, or reach out to MeowStash Support.</p>
             </div>
           </div>
           <div class="flex flex-wrap gap-gutter-sm">
             <a href="../pricing-en/MeowStashPricing.html" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
               <span data-design-text-token="label-lg">View Pricing &amp; Quotas</span>
             </a>
-            <a href="#contact-tbd" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <a href="mailto:cypher8903@protonmail.com" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
               <span data-design-text-token="label-lg">Contact Support</span>
+            </a>
+            <a href="https://github.com/ppgs8903/meowstash-photo-organizer/issues" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Report an Issue</span>
             </a>
           </div>
         </div>
@@ -677,10 +680,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="md:col-span-4 flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1">Legal &amp; Trust</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1">Legal, Trust &amp; Support</span>
           <a href="#privacy" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Privacy Policy</a>
           <a href="#terms" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Terms of Use &amp; EULA</a>
           <a href="#subscription-terms" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Subscription &amp; Refund Policy</a>
+          <a href="mailto:cypher8903@protonmail.com" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Support</a>
+          <a href="https://github.com/ppgs8903/meowstash-photo-organizer/issues" rel="noopener" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Report an Issue</a>
         </div>
       </div>
     </footer>
@@ -695,8 +700,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       SESSION_LIMIT: "TBD",
       QUOTA_CONSUMPTION_RULE: "TBD",
       UNDO_QUOTA_RULE: "TBD",
-      QUOTA_RESET_RULE: "TBD",
-      SUPPORT_EMAIL: "TBD"
+      QUOTA_RESET_RULE: "TBD"
     };
     document.querySelectorAll("[data-config]").forEach(function (el) {
       var key = el.getAttribute("data-config");
