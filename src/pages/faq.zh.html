@@ -497,18 +497,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">免费版包含核心的相册整理、清理与撤销功能，并受配置上限限制（FREE_QUOTA =  <span data-config="FREE_QUOTA">TBD</span>）。升级到 MeowStash Plus 后，可通过 Apple In-App Purchase 解锁更大的整理容量（PREMIUM_QUOTA =  <span data-config="PREMIUM_QUOTA">TBD</span>），并可一键恢复购买。Plus 的价格为每月 $3.99、每 3 个月 $9.99 或每年 $24.99（美国区 App Store 美元价格）；不提供买断选项。</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">免费版包含核心的相册整理、清理与撤销功能，每天可免费整理  <span data-config="FREE_QUOTA">200 张照片</span>。订阅 MeowStash Plus 后，在订阅有效期内取消每日上限（<span data-config="PREMIUM_QUOTA">每天不限张数</span>），通过 Apple In-App Purchase 购买，并可一键恢复购买。Plus 的价格为每月 $3.99、每 3 个月 $9.99 或每年 $24.99（美国区 App Store 美元价格）；不提供买断选项。</p>
                 </div>
               </details>
 
               <!-- 9 -->
               <details data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">9. 每日和单次会话的限制是多少？</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">9. 每日和单次批次的限制是多少？</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">确切的每日与会话上限统一集中在产品配置中：DAILY_LIMIT =  <span data-config="DAILY_LIMIT">TBD</span>，SESSION_LIMIT =  <span data-config="SESSION_LIMIT">TBD</span>。没有出其不意的付费墙，也没有隐藏的周费。</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">免费版每天可整理  <span data-config="DAILY_LIMIT">200 张照片（按本地自然日计算）</span>，单批最多  <span data-config="SESSION_LIMIT">100 张照片</span>。一批写满后会进入 1 小时的批次冷却，之后才会派发下一批。MeowStash Plus 取消每日上限与批次冷却。没有出其不意的付费墙，也没有隐藏的周费。</p>
                 </div>
               </details>
 
@@ -519,7 +519,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">额度消耗、撤销返还与重置时间遵循已确认的产品配置：QUOTA_CONSUMPTION_RULE =  <span data-config="QUOTA_CONSUMPTION_RULE">TBD</span>，UNDO_QUOTA_RULE =  <span data-config="UNDO_QUOTA_RULE">TBD</span>，QUOTA_RESET_RULE =  <span data-config="QUOTA_RESET_RULE">TBD</span>。</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">只有你保留或移入相册的照片才计入每日额度；浏览和删除都不会消耗额度。撤销某个操作后，该照片不再计入已整理数量，额度自然返还。额度在本地时区的午夜重置，每个新的自然日都会重新开始。</p>
                 </div>
               </details>
 
@@ -563,7 +563,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">登录后，账号的「账户」板块中提供账号删除入口，你也可以通过我们官方的「联系与支持」渠道寻求协助。删除账号不会自动取消有效的 Apple 订阅。</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">MeowStash 没有账号需要删除——应用不会要求你注册，也没有服务端档案。你的整理记录和设置只保存在 iPhone 上，删除应用即一并清除。如需管理有效的 Apple 订阅，请通过 iOS 设置中的 Apple Account 取消——订阅由 Apple 处理，与 MeowStash 无关。</p>
                 </div>
               </details>
 
@@ -694,13 +694,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     const MEOWSTASH_CONFIG = {
-      FREE_QUOTA: "TBD",
-      PREMIUM_QUOTA: "TBD",
-      DAILY_LIMIT: "TBD",
-      SESSION_LIMIT: "TBD",
-      QUOTA_CONSUMPTION_RULE: "TBD",
-      UNDO_QUOTA_RULE: "TBD",
-      QUOTA_RESET_RULE: "TBD"
+      FREE_QUOTA: "200 photos per day",
+      PREMIUM_QUOTA: "unlimited photos per day",
+      DAILY_LIMIT: "200 photos per local day",
+      SESSION_LIMIT: "100 photos per batch",
+      QUOTA_CONSUMPTION_RULE: "Only kept or moved photos count; browsing and deleting do not.",
+      UNDO_QUOTA_RULE: "Undoing a decision returns that photo to the daily allowance.",
+      QUOTA_RESET_RULE: "The allowance resets at midnight in your local time zone."
     };
     document.querySelectorAll("[data-config]").forEach(function (el) {
       var key = el.getAttribute("data-config");
@@ -721,14 +721,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function filterFaq() {
-      var q = (document.getElementById("faq-search").value || "").toLowerCase().trim();
+      var input = document.getElementById("faq-search");
+      var q = (input.value || "").toLowerCase().trim();
+      // typing a search searches every topic -- a stale category filter would
+      // hide the very answer the reader is looking for
+      if (q && currentCategory !== "all") {
+        selectCategory("all");
+        return;
+      }
       var visibleCount = 0;
+      var firstMatch = null;
       document.querySelectorAll(".faq-item").forEach(function (item) {
         var catMatch = currentCategory === "all" || item.getAttribute("data-cat") === currentCategory;
         var textMatch = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
         if (catMatch && textMatch) {
           item.classList.remove("hidden");
           visibleCount++;
+          if (q && !firstMatch) { firstMatch = item; }
         } else {
           item.classList.add("hidden");
         }
@@ -739,6 +748,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       } else {
         emptyEl.classList.add("hidden");
       }
+      // a search is a request to find the answer: jump to the first hit,
+      // open it and mark the matched phrase
+      if (firstMatch) {
+        firstMatch.open = true;
+        highlightMatch(firstMatch, q);
+        firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        clearHighlights();
+      }
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll("mark.faq-hit").forEach(function (m) {
+        var parent = m.parentNode;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      });
+    }
+
+    function highlightMatch(item, q) {
+      clearHighlights();
+      if (!q) { return; }
+      var walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT, null);
+      var hits = [];
+      var node;
+      while ((node = walker.nextNode())) {
+        var i = node.nodeValue.toLowerCase().indexOf(q);
+        if (i !== -1) { hits.push([node, i]); }
+      }
+      hits.forEach(function (pair) {
+        var node = pair[0];
+        var idx = pair[1];
+        var range = document.createRange();
+        range.setStart(node, idx);
+        range.setEnd(node, idx + q.length);
+        var mark = document.createElement("mark");
+        mark.className = "faq-hit bg-light-secondary-container text-light-on-secondary-container rounded px-0.5";
+        try {
+          range.surroundContents(mark);
+        } catch (e) {
+          // the match may straddle several text nodes -- fall back to a
+          // plain text replacement so the reader still sees where it is
+          var before = document.createTextNode(node.nodeValue.slice(0, idx));
+          var after = document.createTextNode(node.nodeValue.slice(idx + q.length));
+          mark.textContent = q;
+          node.parentNode.replaceChild(before, node);
+          node.parentNode.insertBefore(mark, before.nextSibling);
+          node.parentNode.insertBefore(after, mark.nextSibling);
+        }
+      });
     }
   </script>
 

@@ -448,12 +448,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
                   <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
-                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">FREE_QUOTA</dt>
-                    <dd data-config="FREE_QUOTA" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">TBD</dd>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">免费版每日额度</dt>
+                    <dd data-config="FREE_QUOTA" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">200 张 / 天</dd>
                   </div>
                   <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
-                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PREMIUM_QUOTA</dt>
-                    <dd data-config="PREMIUM_QUOTA" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">TBD</dd>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Plus 每日额度</dt>
+                    <dd data-config="PREMIUM_QUOTA" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">不限量</dd>
                   </div>
                 </dl>
                 <dl class="grid grid-cols-3 gap-gutter-sm">
@@ -522,7 +522,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </summary>
                 <div class="pt-gutter-sm">
                   <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                    免费版的具体额度上限（FREE_QUOTA: TBD、DAILY_LIMIT: TBD、SESSION_LIMIT: TBD）尚待最终产品确认，并始终透明地展示在应用内和定价页面。
+                    免费版每天可整理 200 张照片（按本地自然日计算），单批最多 100 张，一批写满后会进入 1 小时冷却。MeowStash Plus 取消每日上限与批次冷却。相同的数字也会透明地展示在应用内和定价页面。
                   </p>
                 </div>
               </details>
@@ -554,7 +554,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               在 iPhone 上下载 MeowStash: Photo Organizer。App Store 链接状态： <span data-config="APP_STORE_URL">TBD</span>。
             </p>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <a href="#app-store-tbd" data-component-id="button-appstore-dark" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-bright text-mascot-ink hover:bg-light-secondary-container transition-colors duration-state-change">
+              <a href="/download/#app-store-card" data-component-id="button-appstore-dark" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-bright text-mascot-ink hover:bg-light-secondary-container transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">phone_iphone</span>
                 <span data-design-text-token="label-lg" class="font-label text-label-lg">在 App Store 下载</span>
               </a>
@@ -606,11 +606,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     const MEOWSTASH_CONFIG = {
-      FREE_QUOTA: "TBD",
-      PREMIUM_QUOTA: "TBD",
-      DAILY_LIMIT: "TBD",
-      SESSION_LIMIT: "TBD",
-      FREE_TRIAL_DAYS: "TBD",
+      FREE_QUOTA: "200 photos / day",
+      PREMIUM_QUOTA: "Unlimited",
+      DAILY_LIMIT: "200 photos per local day",
+      SESSION_LIMIT: "100 photos per batch",
+      FREE_TRIAL_DAYS: "Not offered",
       SUBSCRIPTION_PRICE_MONTHLY: "$3.99",
       SUBSCRIPTION_PRICE_QUARTERLY: "$9.99",
       SUBSCRIPTION_PRICE_YEARLY: "$24.99",

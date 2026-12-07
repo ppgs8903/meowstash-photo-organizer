@@ -497,7 +497,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">The Free tier includes core album sorting, cleanup, and Undo functionality within configured limits (FREE_QUOTA = <span data-config="FREE_QUOTA">TBD</span>). Upgrading to MeowStash Plus unlocks expanded organizing capacity (PREMIUM_QUOTA = <span data-config="PREMIUM_QUOTA">TBD</span>) via Apple In-App Purchase with one-tap Restore Purchases. Plus is $3.99 per month, $9.99 for 3 months, or $24.99 per year (US App Store prices in USD); there is no lifetime purchase.</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">The Free tier includes core album sorting, cleanup, and Undo functionality with a free daily quota of <span data-config="FREE_QUOTA">200 photos per day</span>. MeowStash Plus removes that daily cap for as long as the subscription is active (<span data-config="PREMIUM_QUOTA">unlimited photos per day</span>) and is purchased via Apple In-App Purchase with one-tap Restore Purchases. Plus is $3.99 per month, $9.99 for 3 months, or $24.99 per year (US App Store prices in USD); there is no lifetime purchase.</p>
                 </div>
               </details>
 
@@ -508,7 +508,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Exact daily and session caps are centralized in product configuration: DAILY_LIMIT = <span data-config="DAILY_LIMIT">TBD</span>, SESSION_LIMIT = <span data-config="SESSION_LIMIT">TBD</span>. No surprise paywalls or hidden weekly fees.</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">On the Free tier you can organize <span data-config="DAILY_LIMIT">200 photos per local day</span>, in batches of up to <span data-config="SESSION_LIMIT">100 photos at a time</span>. After a full batch is written, a one-hour batch cooldown applies before the next batch is dispatched. MeowStash Plus removes the daily cap and the batch cooldown. No surprise paywalls or hidden weekly fees.</p>
                 </div>
               </details>
 
@@ -519,7 +519,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Consumption, undo restoration, and reset timing follow confirmed product configuration: QUOTA_CONSUMPTION_RULE = <span data-config="QUOTA_CONSUMPTION_RULE">TBD</span>, UNDO_QUOTA_RULE = <span data-config="UNDO_QUOTA_RULE">TBD</span>, QUOTA_RESET_RULE = <span data-config="QUOTA_RESET_RULE">TBD</span>.</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Only photos you keep or move into an album count towards the daily quota; browsing and deleting never consume it. Undoing a decision returns that photo to the quota, because it is no longer settled. The allowance resets at midnight in your local time zone, so each new calendar day starts fresh.</p>
                 </div>
               </details>
 
@@ -563,7 +563,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Account deletion controls are available in the Account section when signed in, and you can also request assistance through our official Contact &amp; Support channel. Deleting an account does not automatically cancel an active Apple subscription.</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">There is no MeowStash account to delete — the app never asks you to sign up and has no server-side profile. Your sorting history and settings live only on your iPhone, so removing the app removes them. To manage an active Apple subscription, cancel it through your Apple Account in iOS Settings; that is handled by Apple, not by MeowStash.</p>
                 </div>
               </details>
 
@@ -694,13 +694,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     const MEOWSTASH_CONFIG = {
-      FREE_QUOTA: "TBD",
-      PREMIUM_QUOTA: "TBD",
-      DAILY_LIMIT: "TBD",
-      SESSION_LIMIT: "TBD",
-      QUOTA_CONSUMPTION_RULE: "TBD",
-      UNDO_QUOTA_RULE: "TBD",
-      QUOTA_RESET_RULE: "TBD"
+      FREE_QUOTA: "200 photos per day",
+      PREMIUM_QUOTA: "unlimited photos per day",
+      DAILY_LIMIT: "200 photos per local day",
+      SESSION_LIMIT: "100 photos per batch",
+      QUOTA_CONSUMPTION_RULE: "Only kept or moved photos count; browsing and deleting do not.",
+      UNDO_QUOTA_RULE: "Undoing a decision returns that photo to the daily allowance.",
+      QUOTA_RESET_RULE: "The allowance resets at midnight in your local time zone."
     };
     document.querySelectorAll("[data-config]").forEach(function (el) {
       var key = el.getAttribute("data-config");
@@ -721,14 +721,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function filterFaq() {
-      var q = (document.getElementById("faq-search").value || "").toLowerCase().trim();
+      var input = document.getElementById("faq-search");
+      var q = (input.value || "").toLowerCase().trim();
+      // typing a search searches every topic -- a stale category filter would
+      // hide the very answer the reader is looking for
+      if (q && currentCategory !== "all") {
+        selectCategory("all");
+        return;
+      }
       var visibleCount = 0;
+      var firstMatch = null;
       document.querySelectorAll(".faq-item").forEach(function (item) {
         var catMatch = currentCategory === "all" || item.getAttribute("data-cat") === currentCategory;
         var textMatch = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
         if (catMatch && textMatch) {
           item.classList.remove("hidden");
           visibleCount++;
+          if (q && !firstMatch) { firstMatch = item; }
         } else {
           item.classList.add("hidden");
         }
@@ -739,6 +748,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       } else {
         emptyEl.classList.add("hidden");
       }
+      // a search is a request to find the answer: jump to the first hit,
+      // open it and mark the matched phrase
+      if (firstMatch) {
+        firstMatch.open = true;
+        highlightMatch(firstMatch, q);
+        firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        clearHighlights();
+      }
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll("mark.faq-hit").forEach(function (m) {
+        var parent = m.parentNode;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      });
+    }
+
+    function highlightMatch(item, q) {
+      clearHighlights();
+      if (!q) { return; }
+      var walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT, null);
+      var hits = [];
+      var node;
+      while ((node = walker.nextNode())) {
+        var i = node.nodeValue.toLowerCase().indexOf(q);
+        if (i !== -1) { hits.push([node, i]); }
+      }
+      hits.forEach(function (pair) {
+        var node = pair[0];
+        var idx = pair[1];
+        var range = document.createRange();
+        range.setStart(node, idx);
+        range.setEnd(node, idx + q.length);
+        var mark = document.createElement("mark");
+        mark.className = "faq-hit bg-light-secondary-container text-light-on-secondary-container rounded px-0.5";
+        try {
+          range.surroundContents(mark);
+        } catch (e) {
+          // the match may straddle several text nodes -- fall back to a
+          // plain text replacement so the reader still sees where it is
+          var before = document.createTextNode(node.nodeValue.slice(0, idx));
+          var after = document.createTextNode(node.nodeValue.slice(idx + q.length));
+          mark.textContent = q;
+          node.parentNode.replaceChild(before, node);
+          node.parentNode.insertBefore(mark, before.nextSibling);
+          node.parentNode.insertBefore(after, mark.nextSibling);
+        }
+      });
     }
   </script>
 

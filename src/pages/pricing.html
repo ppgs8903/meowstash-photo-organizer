@@ -239,15 +239,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Included Quota (FREE_QUOTA): <strong class="text-light-on-surface" data-config="FREE_QUOTA">200 / day</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Included daily quota: <strong class="text-light-on-surface" data-config="FREE_QUOTA">200 photos / day</strong></span>
                 </li>
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Daily Limit (DAILY_LIMIT): <strong class="text-light-on-surface" data-config="DAILY_LIMIT">200 photos</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Daily limit: <strong class="text-light-on-surface" data-config="DAILY_LIMIT">200 photos per local day</strong></span>
                 </li>
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Session Limit (SESSION_LIMIT): <strong class="text-light-on-surface" data-config="SESSION_LIMIT">100 photos per batch</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Batch limit: <strong class="text-light-on-surface" data-config="SESSION_LIMIT">100 photos per batch</strong></span>
                 </li>
               </ul>
             </div>
@@ -272,11 +272,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Plus Quota (PREMIUM_QUOTA): <strong class="text-light-on-surface" data-config="PREMIUM_QUOTA">Unlimited</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Plus daily quota: <strong class="text-light-on-surface" data-config="PREMIUM_QUOTA">Unlimited photos</strong></span>
                 </li>
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Free Trial (FREE_TRIAL_DAYS): <strong class="text-light-on-surface" data-config="FREE_TRIAL_DAYS">None</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Free trial: <strong class="text-light-on-surface" data-config="FREE_TRIAL_DAYS">Not offered</strong></span>
                 </li>
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
@@ -400,11 +400,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     const MEOWSTASH_CONFIG = {
-      FREE_QUOTA: "200 / day",
-      PREMIUM_QUOTA: "Unlimited",
-      DAILY_LIMIT: "200 photos",
+      FREE_QUOTA: "200 photos / day",
+      PREMIUM_QUOTA: "Unlimited photos",
+      DAILY_LIMIT: "200 photos per local day",
       SESSION_LIMIT: "100 photos per batch",
-      FREE_TRIAL_DAYS: "None",
+      FREE_TRIAL_DAYS: "Not offered",
       SUBSCRIPTION_PRICE_MONTHLY: "$3.99",
       SUBSCRIPTION_PRICE_QUARTERLY: "$9.99",
       SUBSCRIPTION_PRICE_YEARLY: "$24.99"

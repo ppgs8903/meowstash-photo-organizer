@@ -448,12 +448,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
                   <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
-                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">FREE_QUOTA</dt>
-                    <dd data-config="FREE_QUOTA" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">TBD</dd>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Free daily quota</dt>
+                    <dd data-config="FREE_QUOTA" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">200 photos / day</dd>
                   </div>
                   <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
-                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PREMIUM_QUOTA</dt>
-                    <dd data-config="PREMIUM_QUOTA" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">TBD</dd>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Plus daily quota</dt>
+                    <dd data-config="PREMIUM_QUOTA" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">Unlimited</dd>
                   </div>
                 </dl>
                 <dl class="grid grid-cols-3 gap-gutter-sm">
@@ -522,7 +522,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </summary>
                 <div class="pt-gutter-sm">
                   <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                    Exact Free plan quota limits (FREE_QUOTA: TBD, DAILY_LIMIT: TBD, SESSION_LIMIT: TBD) are pending final product confirmation and will always be displayed transparently inside the app and on the Pricing page.
+                    The Free plan organizes 200 photos per local day, in batches of up to 100 photos, with a one-hour batch cooldown after a full batch. MeowStash Plus removes the daily cap and the cooldown. The same numbers are shown transparently inside the app and on the Pricing page.
                   </p>
                 </div>
               </details>
@@ -554,7 +554,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               Download MeowStash: Photo Organizer on iPhone. App Store link status: <span data-config="APP_STORE_URL">TBD</span>.
             </p>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <a href="#app-store-tbd" data-component-id="button-appstore-dark" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-bright text-mascot-ink hover:bg-light-secondary-container transition-colors duration-state-change">
+              <a href="/download/#app-store-card" data-component-id="button-appstore-dark" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-bright text-mascot-ink hover:bg-light-secondary-container transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">phone_iphone</span>
                 <span data-design-text-token="label-lg" class="font-label text-label-lg">Download on the App Store</span>
               </a>
@@ -606,11 +606,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     const MEOWSTASH_CONFIG = {
-      FREE_QUOTA: "TBD",
-      PREMIUM_QUOTA: "TBD",
-      DAILY_LIMIT: "TBD",
-      SESSION_LIMIT: "TBD",
-      FREE_TRIAL_DAYS: "TBD",
+      FREE_QUOTA: "200 photos / day",
+      PREMIUM_QUOTA: "Unlimited",
+      DAILY_LIMIT: "200 photos per local day",
+      SESSION_LIMIT: "100 photos per batch",
+      FREE_TRIAL_DAYS: "Not offered",
       SUBSCRIPTION_PRICE_MONTHLY: "$3.99",
       SUBSCRIPTION_PRICE_QUARTERLY: "$9.99",
       SUBSCRIPTION_PRICE_YEARLY: "$24.99",

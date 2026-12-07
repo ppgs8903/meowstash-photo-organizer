@@ -80,8 +80,89 @@ def rel_to_site(path: str) -> str:
     return SITE + path
 
 
+# The shared header/footer shell is identical on every page, but its links
+# must resolve per language.  The Stitch sources hardcode hand-written
+# filenames ("../pricing-en/MeowStashPricing.html") and the home page's
+# section anchors ("#features", "#faq", "#download"), so on the sub-pages the
+# reader was sent to a stale home section instead of the real page -- and on
+# the Chinese pages the Pricing link escaped to the English site.
+#
+# fix_nav() rewrites them to the canonical route of the language being built.
+# The patterns are matched longest-first, so "../home-en/...#download" is
+# recognised as the Download page, not as the home page.
+NAV_LINK_GROUPS = (
+    ("features", [
+        r"\.\./features-en/MeowStashFeatures\.html",
+        r"\.\./home-en/MeowStashHome\.html#features",
+        r"#features-top",
+        r"#features",
+    ]),
+    ("pricing", [
+        r"\.\./pricing-en/MeowStashPricing\.html",
+        r"#pricing-plans",
+    ]),
+    ("faq", [
+        r"\.\./faq-en/MeowStashFAQ\.html",
+        r"\.\./home-en/MeowStashHome\.html#faq",
+        r"#faq-main",
+        r"#faq",
+    ]),
+    ("download", [
+        r"\.\./download-en/MeowStashDownload\.html",
+        r"\.\./home-en/MeowStashHome\.html#download",
+        r"#download-top",
+        r"#download",
+    ]),
+    ("home", [
+        r"\.\./home-en/MeowStashHome\.html",
+        r"#top",
+    ]),
+)
+
+
+def fix_nav(html: str, lang: str, here: str) -> str:
+    """Point the shared nav/footer links at the real pages of this language.
+
+    `here` is the route of the page being built (e.g. "/zh-cn/faq/").  A link
+    that already points at a section of this page stays a same-page jump; every
+    other link becomes a relative path to the canonical route of the language
+    being built, so a Chinese reader never lands on the English site.
+    """
+    routes = {k: (v[1] if lang == "en" else v[2]) for k, v in ROUTES.items()}
+    present = set(re.findall(r'id="([^"]+)"', html))
+
+    for key, patterns in NAV_LINK_GROUPS:
+        target = routes[key]
+        for pat in patterns:
+            # a same-page jump stays a same-page jump
+            if pat.startswith("#") and pat.lstrip("#") in present:
+                continue
+            href = relative_route(here, target)
+            html = re.sub(r'href="(?:%s)"' % pat, 'href="%s"' % href, html)
+    return html
+
+
+def relative_route(here: str, there: str) -> str:
+    """Relative URL from the route `here` to the route `there`.
+
+    Both are absolute site paths that end in a slash, e.g. "/zh-cn/faq/" ->
+    "/zh-cn/features/" gives "../features/".
+    """
+    here_parts = [p for p in here.strip("/").split("/") if p]
+    there_parts = [p for p in there.strip("/").split("/") if p]
+    # drop the shared language prefix -- both live under the same one
+    n = 0
+    while (n < len(here_parts) and n < len(there_parts)
+           and here_parts[n] == there_parts[n]):
+        n += 1
+    up = [".."] * (len(here_parts) - n)
+    down = there_parts[n:]
+    path = "/".join(up + down)
+    return (path + "/") if path else "./"
+
+
 def rewrite_links(html: str, out_name: str, lang: str,
-                  other_route: str = "/") -> str:
+                  other_route: str = "/", current_route: str = "/") -> str:
     """Rewrite internal links and local asset paths.
 
     Sources use ROOT-RELATIVE paths ("/pricing/", "/zh-cn/faq/").  At build
@@ -92,6 +173,14 @@ def rewrite_links(html: str, out_name: str, lang: str,
     prefix would 404 in the custom-domain case.
     """
     up = "../" * out_depth(out_name)
+
+    # 1. the shared nav/footer shell must point at the page that owns the
+    # link, in the language being built.  The Stitch sources point at
+    # hand-written filenames and at the home page's old section anchors
+    # (#features / #faq / #download), which leaves the reader on a stale
+    # section instead of the real page -- and on the Chinese pages the
+    # Pricing link escaped to the English site.
+    html = fix_nav(html, lang, current_route)
 
     # 1. legacy hand-written filenames -> the new route paths
     legacy = {
@@ -129,15 +218,9 @@ def rewrite_links(html: str, out_name: str, lang: str,
     html = re.sub(r'href="/(?!/|https?:)([^"]*)"',
                   lambda m: 'href="' + up + m.group(1) + '"', html)
 
-    # 6b. a section anchor only makes sense on the page that owns the section.
-    # The header/footer shell is shared across every page, so on a page without
-    # that section the link must point at the page that has it.
+    # 6b. the legal anchors all live on the legal page, so the fragment is
+    # kept and the path points at that page
     present = set(re.findall(r'id="([^"]+)"', html))
-    for anchor, route in (("features", "/features/"), ("faq", "/faq/"),
-                          ("download", "/download/")):
-        if anchor not in present:
-            html = html.replace(f'href="#{anchor}"', f'href="{up}{route.lstrip("/")}"')
-    # the legal anchors all live on the legal page, so the fragment is kept
     for anchor in ("privacy", "terms", "subscription-terms"):
         if anchor not in present:
             html = html.replace(f'href="#{anchor}"',
@@ -243,7 +326,7 @@ def main() -> None:
 
             html = source.read_text(encoding="utf-8")
             other_route = zh_route if lang == "en" else en_route
-            html = rewrite_links(html, out_name, lang, other_route)
+            html = rewrite_links(html, out_name, lang, other_route, route)
             html = upsert_head(
                 html,
                 title=META[lang][key]["title"],
