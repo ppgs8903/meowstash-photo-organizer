@@ -303,13 +303,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="label-md">30-Day Recovery</span>
               </span>
             </div>
-
-            <!-- Search Input -->
-            <div class="relative max-w-xl pt-gutter-xs">
-              <label for="faq-search" class="sr-only">Search FAQ and help topics</label>
-              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pt-gutter-xs pointer-events-none" aria-hidden="true">search</span>
-              <input id="faq-search" type="search" oninput="filterFaq()" placeholder="Search privacy, 50,000+ photos, undo, quota, restore..." class="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
-            </div>
           </div>
 
           <div class="lg:col-span-4 flex justify-start lg:justify-end">
@@ -590,7 +583,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </details>
 </div>
 
-            <p id="faq-empty" class="hidden pt-gutter-lg font-body text-body-md text-light-on-surface-variant">No matching questions found. Try another keyword or browse All Topics.</p>
+            <p id="faq-empty" class="hidden pt-gutter-lg font-body text-body-md text-light-on-surface-variant">No questions in this topic yet. Browse All Topics to see every answer.</p>
           </div>
         </div>
       </section>
@@ -717,27 +710,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           btn.className = "faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]";
         }
       });
-      filterFaq();
+      applyCategory();
     }
 
-    function filterFaq() {
-      var input = document.getElementById("faq-search");
-      var q = (input.value || "").toLowerCase().trim();
-      // typing a search searches every topic -- a stale category filter would
-      // hide the very answer the reader is looking for
-      if (q && currentCategory !== "all") {
-        selectCategory("all");
-        return;
-      }
+    // show only the questions of the selected topic
+    function applyCategory() {
       var visibleCount = 0;
-      var firstMatch = null;
       document.querySelectorAll(".faq-item").forEach(function (item) {
         var catMatch = currentCategory === "all" || item.getAttribute("data-cat") === currentCategory;
-        var textMatch = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
-        if (catMatch && textMatch) {
+        if (catMatch) {
           item.classList.remove("hidden");
           visibleCount++;
-          if (q && !firstMatch) { firstMatch = item; }
         } else {
           item.classList.add("hidden");
         }
@@ -748,56 +731,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       } else {
         emptyEl.classList.add("hidden");
       }
-      // a search is a request to find the answer: jump to the first hit,
-      // open it and mark the matched phrase
-      if (firstMatch) {
-        firstMatch.open = true;
-        highlightMatch(firstMatch, q);
-        firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
-      } else {
-        clearHighlights();
-      }
-    }
-
-    function clearHighlights() {
-      document.querySelectorAll("mark.faq-hit").forEach(function (m) {
-        var parent = m.parentNode;
-        parent.replaceChild(document.createTextNode(m.textContent), m);
-        parent.normalize();
-      });
-    }
-
-    function highlightMatch(item, q) {
-      clearHighlights();
-      if (!q) { return; }
-      var walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT, null);
-      var hits = [];
-      var node;
-      while ((node = walker.nextNode())) {
-        var i = node.nodeValue.toLowerCase().indexOf(q);
-        if (i !== -1) { hits.push([node, i]); }
-      }
-      hits.forEach(function (pair) {
-        var node = pair[0];
-        var idx = pair[1];
-        var range = document.createRange();
-        range.setStart(node, idx);
-        range.setEnd(node, idx + q.length);
-        var mark = document.createElement("mark");
-        mark.className = "faq-hit bg-light-secondary-container text-light-on-secondary-container rounded px-0.5";
-        try {
-          range.surroundContents(mark);
-        } catch (e) {
-          // the match may straddle several text nodes -- fall back to a
-          // plain text replacement so the reader still sees where it is
-          var before = document.createTextNode(node.nodeValue.slice(0, idx));
-          var after = document.createTextNode(node.nodeValue.slice(idx + q.length));
-          mark.textContent = q;
-          node.parentNode.replaceChild(before, node);
-          node.parentNode.insertBefore(mark, before.nextSibling);
-          node.parentNode.insertBefore(after, mark.nextSibling);
-        }
-      });
     }
   </script>
 
