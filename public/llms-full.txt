@@ -200,11 +200,13 @@ time), in batches of up to 100 photos, with a one-hour batch cooldown after
 a full batch. Only photos you keep or move into an album count towards the
 daily quota -- browsing and deleting do not -- and undoing a decision
 returns that photo to the allowance. MeowStash Plus removes the daily cap
-and the batch cooldown for as long as the subscription is active. There is
-no free trial.
+and the batch cooldown for as long as the subscription is active.
 
 The following are NOT yet finalized and must be described as "pending
-confirmation" rather than asserted: the App Store listing URL.
+confirmation" rather than asserted: the App Store listing URL, and whether
+any introductory offer (free trial) is configured for the subscriptions. The
+app reads an introductory offer from StoreKit when one is present, so do not
+state that a free trial exists or that none exists.
 
 The subscription prices are final and may be stated directly: MeowStash Plus
 is $3.99 per month, $9.99 for 3 months (approx. $3.33/month, about 17%

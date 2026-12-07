@@ -1,0 +1,29 @@
+{
+  "name": "MeowStash: Photo Organizer",
+  "short_name": "MeowStash",
+  "description": "A 100% on-device iPhone photo organizer: swipe photos into albums, batch actions, favorites, and instant Undo. No account, no cloud, no duplicate storage.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFF",
+  "theme_color": "#00509D",
+  "icons": [
+    {
+      "src": "assets/favicon/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/favicon/favicon-256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/app-icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

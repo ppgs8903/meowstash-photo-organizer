@@ -58,7 +58,16 @@ jobs:
           test -f dist/llms-full.txt
           test -f dist/llms-full.zh-cn.txt
           test -f dist/.nojekyll
+          test -f dist/site.webmanifest
           test -f dist/assets/vendor/tailwind.css
+          test -f dist/assets/favicon/favicon.ico
+          test -f dist/assets/favicon/favicon.svg
+          test -f dist/assets/favicon/favicon-32.png
+          test -f dist/assets/favicon/favicon-16.png
+          test -f dist/assets/favicon/favicon-192.png
+          test -f dist/assets/favicon/favicon-256.png
+          test -f dist/assets/favicon/favicon-48.png
+          test -f dist/assets/favicon/apple-touch-icon.png
           test -f dist/assets/fonts/fonts.css
           test -f dist/assets/fonts/material-symbols-material-symbols-outlined-100-700-fallback.woff2
           # no page may pull styles or fonts from a runtime CDN

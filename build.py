@@ -265,6 +265,14 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
   <link rel="alternate" hreflang="zh-CN" href="{alt_zh}">
   <link rel="alternate" hreflang="x-default" href="{alt_en}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <!-- favicon -->
+  <link rel="icon" href="__UP__assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="__UP__assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="__UP__assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="__UP__assets/favicon/favicon-16.png">
+  <link rel="apple-touch-icon" href="__UP__assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="__UP__site.webmanifest">
+  <meta name="theme-color" content="#00509D">
   <!-- 样式与字体全部随站点发布，页面不依赖任何运行时 CDN -->
   <link rel="stylesheet" href="__UP__assets/vendor/tailwind.css">
   <link rel="stylesheet" href="__UP__assets/fonts/fonts.css">
@@ -304,6 +312,46 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
     return html.replace("__UP__", up)
 
 
+def localize_config(doc: str) -> str:
+    """Point MEOWSTASH_CONFIG at the page's own translated text.
+
+    The pages carry their quota/price strings twice: once as the static,
+    translated text inside the element, and once in the MEOWSTASH_CONFIG
+    object that the inline script writes over it.  The English pages agree
+    with each other, so the script is invisible there -- but on the Chinese
+    pages the script still holds the English strings, so at runtime it
+    replaced every translated quota value with its English original.
+
+    Rewriting the config from the text that is already in the document keeps
+    a single source of truth per page and needs no parallel translation
+    table for the script block.
+    """
+    m = re.search(r"const MEOWSTASH_CONFIG = \{(.*?)\};", doc, re.S)
+    if not m:
+        return doc
+    body = m.group(1)
+
+    # value per key, taken from the element's own (already translated) text
+    values = {}
+    for el in re.finditer(
+            r'<[^>]*data-config="([^"]+)"[^>]*>(.*?)</', doc, re.S):
+        key, text = el.group(1), el.group(2)
+        text = unescape(re.sub(r"<[^>]+>", "", text)).strip()
+        if key not in values and text:
+            values[key] = text
+    if not values:
+        return doc
+
+    def sub_key(match):
+        key = match.group(1)
+        if key not in values:
+            return match.group(0)
+        return "%s: %s" % (key, json_str(values[key]))
+
+    new_body = re.sub(r'(\w+):\s*"[^"]*"', sub_key, body)
+    return doc[:m.start()] + "const MEOWSTASH_CONFIG = {" + new_body + "};" + doc[m.end():]
+
+
 def main() -> None:
     # Regenerate the Chinese pages from the English sources so a translated
     # page can never drift from its English counterpart.
@@ -320,6 +368,7 @@ def main() -> None:
 
     # copy static assets
     shutil.copytree(ASSETS / "img", DIST / "assets" / "img")
+    shutil.copytree(ASSETS / "favicon", DIST / "assets" / "favicon")
     fonts = ASSETS / "fonts"
     if not (fonts / "fonts.css").exists():
         raise SystemExit("assets/fonts/fonts.css missing -- run: python3 tools/fetch_fonts.py")
@@ -338,7 +387,7 @@ def main() -> None:
         "--config", str(ROOT / "tailwind.config.js"),
     ], check=True, cwd=ROOT)
     for extra in ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt",
-                  "llms-full.zh-cn.txt", ".nojekyll"):
+                  "llms-full.zh-cn.txt", "site.webmanifest", ".nojekyll"):
         p = ROOT / "public" / extra
         if p.exists():
             shutil.copy(p, DIST / extra)
@@ -356,6 +405,8 @@ def main() -> None:
             html = source.read_text(encoding="utf-8")
             other_route = zh_route if lang == "en" else en_route
             html = rewrite_links(html, out_name, lang, other_route, route)
+            if lang.startswith("zh"):
+                html = localize_config(html)
             html = upsert_head(
                 html,
                 title=META[lang][key]["title"],
