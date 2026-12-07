@@ -28,6 +28,7 @@ import os
 import re
 import shutil
 import sys
+from html import unescape
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -207,6 +208,10 @@ def main() -> None:
     import subprocess
     subprocess.run([sys.executable, str(ROOT / "gen_zh.py")], check=True)
 
+    # The FAQ JSON-LD is read out of the page markup, so it can only be
+    # built once the Chinese pages exist.
+    jsonld = build_jsonld()
+
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
@@ -237,7 +242,7 @@ def main() -> None:
                 title=META[lang][key]["title"],
                 description=META[lang][key]["description"],
                 path=route,
-                jsonld=JSONLD[lang][key].strip(),
+                jsonld=jsonld[lang][key].strip(),
                 og_image="/assets/img/app-icon-1024.png",
                 priority=META[lang][key]["priority"],
                 lang=lang,
@@ -256,7 +261,7 @@ def main() -> None:
         title=META["en"]["home"]["title"],
         description=META["en"]["home"]["description"],
         path="/",
-        jsonld=JSONLD["en"]["home"].strip(),
+        jsonld=jsonld["en"]["home"].strip(),
         og_image="/assets/img/app-icon-1024.png",
         priority=META["en"]["home"]["priority"],
         lang="en",
@@ -407,7 +412,7 @@ def _app_node(lang: str = "en") -> str:
             "One-tap favorite management while sorting",
             "Instant Undo plus 30-day iOS Recently Deleted safety",
             "Zero duplicate storage - files are referenced in the native library",
-            "Works on iPhone and iPad",
+            "Works on iPhone",
             "Free download with a free daily quota - no lifetime purchase required",
         ]
         prefix = "en"
@@ -422,7 +427,7 @@ def _app_node(lang: str = "en") -> str:
             "整理过程中一键收藏",
             "即时撤销，外加 30 天 iOS 最近删除安全保障",
             "零额外存储占用，直接引用系统相册文件",
-            "支持 iPhone 与 iPad",
+            "支持 iPhone",
             "免费下载并含每日免费额度，无需买断",
         ]
         prefix = "zh-cn"
@@ -525,6 +530,43 @@ def _faq_page(qa: list) -> str:
     }""" % ",\n".join(qs)
 
 
+def _page_faq(page: str, lang: str) -> list:
+    """Read the Q&A pairs straight out of the page source.
+
+    The FAQ accordions live in the page markup, so the JSON-LD is derived
+    from them.  A hand-kept copy would silently drift the moment a
+    question is added, removed or reworded.
+
+    Returns a list of (question, answer) pairs.
+    """
+    name = page if lang == "en" else page.replace(".html", ".zh.html")
+    path = SRC / "pages" / name
+    html = path.read_text(encoding="utf-8")
+    pairs = []
+    for block in re.findall(r"<details\b.*?</details>", html, re.S):
+        summary = re.search(r"<summary[^>]*>(.*?)</summary>", block, re.S)
+        if not summary:
+            continue
+        question = _plain_text(summary.group(1))
+        # the summary also holds the expand_more icon ligature
+        question = re.sub(r"expand_more\s*$", "", question).strip()
+        answers = re.findall(r"<p[^>]*>(.*?)</p>", block, re.S)
+        if not answers:
+            continue
+        answer = _plain_text(answers[0])
+        if not question or not answer:
+            continue
+        pairs.append((question, answer))
+    return pairs
+
+
+def _plain_text(html: str) -> str:
+    """Strip tags and unescape entities from a fragment of markup."""
+    text = re.sub(r"<[^>]+>", " ", html)
+    text = unescape(text)
+    return " ".join(text.split())
+
+
 import json
 
 
@@ -532,312 +574,102 @@ def json_str(s: str) -> str:
     return json.dumps(s, ensure_ascii=False)
 
 
-HOME_FAQ = [
-    ("What is MeowStash?",
-     "MeowStash: Photo Organizer is an iOS app that helps you sort iPhone photos "
-     "into albums using swipe gestures, batch actions, favorites, and undo."),
-    ("Can I undo an organizing action?",
-     "Yes. MeowStash includes an Undo action right in the organizing screen so you "
-     "can step back and adjust your sorting choice."),
-    ("Does MeowStash upload my photos to a server?",
-     "No. All photo scanning, album sorting, and cleanup happen 100% on-device on "
-     "your iPhone. No account is required and your photos never leave the device."),
-    ("How do I restore or cancel a subscription?",
-     "Purchases are processed by Apple In-App Purchase. Tap Restore Purchases "
-     "inside MeowStash to sync an existing entitlement, or open iOS Settings - "
-     "Apple Account - Subscriptions to manage or cancel."),
-]
 
-FAQ_QA = [
-    ("Does MeowStash upload my photos to any server?",
-     "No. All photo scanning, album sorting, and cleanup happen 100% on-device on "
-     "your iPhone. No account is required, and your photos never leave your device."),
-    ("What happens if I accidentally swipe to delete an important photo?",
-     "You can tap Undo at any time, and marked photos stay in a review queue before "
-     "final confirmation. Even after confirmation, deleted items go to your iOS "
-     "Recently Deleted album for 30 days so you can recover them anytime."),
-    ("Does sorting photos into albums duplicate files or take extra storage?",
-     "No. MeowStash organizes photos directly within your native iOS Photo Library "
-     "without copying files, so it uses zero duplicate storage space."),
-    ("How is MeowStash different from basic swipe-to-delete photo cleaners?",
-     "Most swipe cleaners only let you keep or delete. MeowStash combines fast "
-     "one-handed album sorting with safe clutter cleanup so you can both organize "
-     "meaningful memories and free up storage."),
-    ("Can MeowStash handle large photo libraries with 50,000+ photos?",
-     "Yes. MeowStash indexes and loads photos in lightweight batches by timeline "
-     "and category, letting you start organizing smoothly without waiting minutes "
-     "or crashing on 50,000+ photo libraries."),
-    ("How do I sort photos into multiple albums?",
-     "Use the Albums tab or album selector drawer to create new albums or switch "
-     "your active destination album - such as Travel, Family, Friends, or Daily "
-     "Favorites - at any time."),
-    ("Does MeowStash support batch organizing and full-aspect preview?",
-     "Yes. You can queue multiple photo decisions into your pending batch list and "
-     "review them together before committing, and every photo is shown in full "
-     "proportion without cropping."),
-    ("Is a user account required to use MeowStash?",
-     "No. MeowStash has no sign-up wall. You can start sorting photos locally as "
-     "soon as you install it."),
-    ("How does MeowStash manage subscriptions?",
-     "MeowStash Plus is purchased through Apple In-App Purchase and billed to your "
-     "Apple Account. Free plan users can organize within the daily and session "
-     "limits shown inside the app."),
-    ("How do I restore purchases after reinstalling the app?",
-     "Open MeowStash and tap Restore Purchases while signed in to the same Apple "
-     "Account. This re-syncs an existing MeowStash Plus entitlement."),
-    ("Can I cancel my MeowStash Plus subscription?",
-     "Yes. Subscriptions renew automatically unless cancelled in iOS Settings - "
-     "Apple Account - Subscriptions at least 24 hours before the current period ends."),
-    ("How do refunds work for MeowStash Plus?",
-     "App Store refund requests are handled directly by Apple via "
-     "reportaproblem.apple.com. Review our Subscription Terms, Privacy Policy, and "
-     "EULA for the full policy text."),
-    ("Does MeowStash work on iPad?",
-     "Yes. MeowStash runs on iPad in compatibility mode, so you can continue "
-     "sorting on a larger screen when you want to review many shots at once. The "
-     "same on-device privacy model applies: nothing is uploaded, and photos are "
-     "referenced in the native Photo Library rather than copied."),
-]
 
-HOME_FAQ_ZH = [
-    ("MeowStash 是什么？",
-     "MeowStash 照片整理是一款 iOS App，用滑动手势、批量操作、收藏和撤销来帮你把 iPhone "
-     "照片整理进相册。"),
-    ("整理操作可以撤销吗？",
-     "可以。MeowStash 在整理界面直接提供撤销操作，让你随时退回上一步并调整分类选择。"),
-    ("MeowStash 会把照片上传到服务器吗？",
-     "不会。所有照片扫描、相册归档和清理都 100% 在你的 iPhone 本地完成。"
-     "不需要注册账号，照片永远不会离开设备。"),
-    ("如何恢复或取消订阅？",
-     "购买通过 Apple 内购完成。在MeowStash 内点击「恢复购买」即可同步已有权益，"
-     "或前往 iOS 设置 - Apple 账户 - 订阅进行管理或取消。"),
-]
 
-FAQ_QA_ZH = [
-    ("MeowStash 会把照片上传到任何服务器吗？",
-     "不会。所有照片扫描、相册归档和清理都 100% 在你的 iPhone 本地完成。"
-     "不需要注册账号，照片永远不会离开设备。"),
-    ("如果误滑删了重要照片怎么办？",
-     "你可以随时点击撤销，被标记的照片在最终确认前会留在复核队列中。"
-     "即使确认删除，文件也会进入 iOS 的「最近删除」相册保留 30 天，随时可以找回。"),
-    ("把照片分类到相册会复制文件、占用额外空间吗？",
-     "不会。MeowStash 直接在原生 iOS 照片库中整理照片，不复制任何文件，因此不占用任何额外存储空间。"),
-    ("MeowStash 和普通的滑动清理类 App 有什么不同？",
-     "大多数滑动清理工具只能保留或删除。MeowStash 把快速的单手相册归档与安全的杂项清理结合起来，"
-     "让你既能整理有意义的回忆，也能释放存储空间。"),
-    ("MeowStash 能处理五万张以上的大型照片库吗？",
-     "可以。MeowStash 按时间线和分类以轻量批次索引加载照片，"
-     "在五万张以上的照片库中也能流畅开始整理，不会长时间等待或崩溃。"),
-    ("如何把照片整理到多个相册？",
-     "使用相册标签页或相册选择抽屉，可以随时新建相册，或切换当前的目标相册，"
-     "比如旅行、家人、朋友或每日收藏。"),
-    ("MeowStash 支持批量整理和完整比例预览吗？",
-     "支持。你可以把多个照片决策加入待处理列表，统一复核后再提交；"
-     "每张照片都以完整比例显示，不会被裁切。"),
-    ("使用MeowStash 需要注册账号吗？",
-     "不需要。MeowStash 没有任何注册门槛，安装后即可在本地开始整理照片。"),
-    ("MeowStash 的订阅是怎么运作的？",
-     "MeowStash Plus 通过 Apple 内购购买，并从你的 Apple 账户扣费。"
-     "免费版用户可以在 App 内显示的每日和单次会话额度内整理照片。"),
-    ("重装 App 后如何恢复购买？",
-     "打开MeowStash，点击「恢复购买」，并使用与最初购买相同的 Apple 账户登录，"
-     "即可重新同步已有的MeowStash Plus 权益。"),
-    ("如何取消MeowStash Plus 订阅？",
-     "可以。订阅默认自动续期，需在当前周期结束至少 24 小时前，"
-     "通过 iOS 设置 - Apple 账户 - 订阅 手动取消。"),
-    ("MeowStash Plus 如何申请退款？",
-     "所有 App Store 扣费与退款请求都由 Apple 直接处理，"
-     "请前往 reportaproblem.apple.com。完整政策请查阅订阅条款、隐私政策与 EULA。"),
-    ("MeowStash 支持 iPad 吗？",
-     "可以。MeowStash 支持 iPad 兼容模式，当你想一次审阅大量照片时，可以在更大的屏幕上继续整理。"
-     "同样的本地隐私模型同样适用：不会上传任何内容，照片是在原生照片图库中被引用而非复制。"),
-]
 
 # --- FAQ data for the long-tail pages -------------------------------------
-GUIDES_FAQ = [
-    ("How many photos can MeowStash handle?",
-     "MeowStash is designed for large libraries and is tested with 50,000+ photo "
-     "collections. Because it indexes in lightweight batches, performance stays "
-     "stable as your library grows."),
-    ("Will organizing 50,000 photos take up extra storage?",
-     "No. MeowStash never copies your photos into its own sandbox. It references "
-     "the files already in your native iOS Photo Library, so sorting a huge "
-     "library adds zero duplicate storage."),
-    ("Does sorting a large library work without internet?",
-     "Yes. All indexing and sorting happens on your device. You can sort a 50,000 "
-     "photo library in airplane mode — no upload, no server, no waiting."),
-    ("Can I use MeowStash on an iPad?",
-     "Yes. MeowStash runs on iPad in compatibility mode, so you can continue "
-     "sorting a large library on a bigger screen when you need to review many "
-     "shots at once."),
-    ("What if I sort a photo into the wrong album?",
-     "Undo it immediately. Every swipe and album move is reversible in one step, "
-     "so a mistake on a 50,000 photo library costs you nothing."),
-]
 
-COMPARE_FAQ = [
-    ("Is MeowStash free to download?",
-     "Yes. MeowStash is free to download from the App Store and includes a free "
-     "daily quota for sorting. MeowStash Plus is an optional subscription that "
-     "raises the quota. There is no lifetime purchase."),
-    ("Does MeowStash work offline?",
-     "Yes. Everything happens on your device, so privacy holds whether you are on "
-     "Wi-Fi or in airplane mode."),
-    ("Will MeowStash slow down my phone or fill up storage?",
-     "No. Photos are referenced in the native iOS Photo Library, never copied, so "
-     "MeowStash adds no duplicate storage and no background upload traffic."),
-    ("Can I try MeowStash on an iPad?",
-     "Yes. MeowStash runs on iPad in compatibility mode, which is useful when you "
-     "want to review many shots at once."),
-]
 
-PRIVACY_FAQ = [
-    ("Does MeowStash upload my photos to a server?",
-     "No. Sorting runs entirely on your device. MeowStash does not upload photos, "
-     "thumbnails, or metadata to any backend."),
-    ("Do I need an account to use MeowStash?",
-     "No. There is no sign-up and no account at all. Install the app and start "
-     "sorting."),
-    ("Does MeowStash need iCloud to work?",
-     "No. MeowStash reads and writes the local iOS Photo Library directly, so it "
-     "works with iCloud Photo Library switched on or off."),
-    ("Does sorting photos duplicate my files and use more storage?",
-     "No. MeowStash references photos already in your Photo Library instead of "
-     "copying them into an app sandbox, so organizing a library costs you zero "
-     "extra storage."),
-    ("Can I sort photos on an iPad?",
-     "Yes. MeowStash runs on iPad in compatibility mode, and the same on-device "
-     "privacy model applies there."),
-]
 
-GUIDES_FAQ_ZH = [
-    ("MeowStash 最多能处理多少张照片？",
-     "MeowStash 专为大型照片库设计，已在五万张以上的照片集合上验证。因为采用分批轻量索引，"
-     "照片库不断增长时性能依然稳定。"),
-    ("整理五万张照片会占用额外存储空间吗？",
-     "不会。MeowStash 绝不会把照片复制进自己的沙盒目录，而是直接引用原生 iOS 照片图库中"
-     "已有的文件，所以整理超大照片库的额外存储占用为零。"),
-    ("整理大型照片库需要联网吗？",
-     "不需要。所有索引与排序都在设备本地完成。你可以开着飞行模式整理五万张照片——"
-     "不上传、无服务器、无需等待。"),
-    ("我可以在 iPad 上使用MeowStash 吗？",
-     "可以。MeowStash 支持 iPad 兼容模式，当你想一次审阅大量照片时，可以在更大的屏幕上"
-     "继续整理。"),
-    ("如果把照片分到了错误的相册怎么办？",
-     "立即撤销。任何一次滑动或相册移动都能一步还原，因此在五万张照片的照片库里"
-     "犯一个错误不会有任何损失。"),
-]
 
-COMPARE_FAQ_ZH = [
-    ("MeowStash 可以免费下载吗？",
-     "可以。MeowStash 可从 App Store 免费下载，并包含每日免费整理额度。MeowStash Plus 是可选的"
-     "订阅，可提升额度。没有买断选项。"),
-    ("MeowStash 可以离线使用吗？",
-     "可以。所有处理都在设备本地完成，因此无论你用 Wi-Fi 还是飞行模式，"
-     "隐私承诺都不受影响。"),
-    ("MeowStash 会让手机变慢或占满存储吗？",
-     "不会。照片是在原生 iOS 照片图库中被引用而非复制，所以MeowStash 不会产生重复存储，"
-     "也没有后台上传流量。"),
-    ("我可以在 iPad 上试用MeowStash 吗？",
-     "可以。MeowStash 支持 iPad 兼容模式，当你想一次审阅大量照片时尤其方便。"),
-]
 
-PRIVACY_FAQ_ZH = [
-    ("MeowStash 会把我的照片上传到服务器吗？",
-     "不会。排序完全在你的设备上进行。MeowStash 不会向任何后端上传照片、缩略图或元数据。"),
-    ("使用MeowStash 需要注册账号吗？",
-     "不需要。完全没有注册流程，也没有账号。装好 App 就可以开始整理。"),
-    ("MeowStash 需要依赖 iCloud 才能工作吗？",
-     "不需要。MeowStash 直接读写本地 iOS 照片图库，因此无论 iCloud 照片图库开启还是关闭，"
-     "都能正常使用。"),
-    ("整理照片会复制文件、占用更多存储空间吗？",
-     "不会。MeowStash 引用照片图库中已有的照片，而不是把照片复制进 App 沙盒目录，"
-     "所以整理照片库的额外存储占用为零。"),
-    ("我可以在 iPad 上整理照片吗？",
-     "可以。MeowStash 支持 iPad 兼容模式，同样的本地隐私模型在 iPad 上同样适用。"),
-]
 
-JSONLD_EN = {
-    "home": _graph(
-        _breadcrumbs("/", "Home"),
-        _app_node("en"),
-        _faq_page(HOME_FAQ),
-    ),
-    "features": _graph(
-        _breadcrumbs("/features/", "Features"),
-        _app_node("en"),
-    ),
-    "pricing": _graph(
-        _breadcrumbs("/pricing/", "Pricing"),
-        _app_node("en"),
-    ),
-    "faq": _graph(
-        _breadcrumbs("/faq/", "FAQ & Help Center"),
-        _app_node("en"),
-        _faq_page(FAQ_QA),
-    ),
-    "download": _graph(
-        _breadcrumbs("/download/", "Download"),
-        _app_node("en"),
-    ),
-    "guides": _graph(
-        _breadcrumbs("/guides/", "How to Organize 50,000+ iPhone Photos"),
-        _app_node("en"),
-        _faq_page(GUIDES_FAQ),
-    ),
-    "compare": _graph(
-        _breadcrumbs("/compare/", "MeowStash vs Swipewipe & Slidebox"),
-        _app_node("en"),
-        _faq_page(COMPARE_FAQ),
-    ),
-    "privacy": _graph(
-        _breadcrumbs("/privacy-on-device/", "100% On-Device Privacy"),
-        _app_node("en"),
-        _faq_page(PRIVACY_FAQ),
-    ),
-}
+def build_jsonld() -> dict:
+    """Build the JSON-LD graph per language.
 
-JSONLD_ZH = {
-    "home": _graph(
-        _breadcrumbs_zh("/zh-cn/", "首页"),
-        _app_node("zh-cn"),
-        _faq_page(HOME_FAQ_ZH),
-    ),
-    "features": _graph(
-        _breadcrumbs_zh("/zh-cn/features/", "功能"),
-        _app_node("zh-cn"),
-    ),
-    "pricing": _graph(
-        _breadcrumbs_zh("/zh-cn/pricing/", "价格"),
-        _app_node("zh-cn"),
-    ),
-    "faq": _graph(
-        _breadcrumbs_zh("/zh-cn/faq/", "常见问题与帮助中心"),
-        _app_node("zh-cn"),
-        _faq_page(FAQ_QA_ZH),
-    ),
-    "download": _graph(
-        _breadcrumbs_zh("/zh-cn/download/", "下载"),
-        _app_node("zh-cn"),
-    ),
-    "guides": _graph(
-        _breadcrumbs_zh("/zh-cn/guides/", "如何整理五万张 iPhone 照片"),
-        _app_node("zh-cn"),
-        _faq_page(GUIDES_FAQ_ZH),
-    ),
-    "compare": _graph(
-        _breadcrumbs_zh("/zh-cn/compare/", "MeowStash vs Swipewipe vs Slidebox"),
-        _app_node("zh-cn"),
-        _faq_page(COMPARE_FAQ_ZH),
-    ),
-    "privacy": _graph(
-        _breadcrumbs_zh("/zh-cn/privacy-on-device/", "100% 本地隐私架构"),
-        _app_node("zh-cn"),
-        _faq_page(PRIVACY_FAQ_ZH),
-    ),
-}
-
-JSONLD = {"en": JSONLD_EN, "zh-cn": JSONLD_ZH}
+    Called after the Chinese pages have been regenerated, because the FAQ
+    JSON-LD is read straight out of the page markup.
+    """
+    en = {
+        "home": _graph(
+            _breadcrumbs("/", "Home"),
+            _app_node("en"),
+            _faq_page(_page_faq("home.html", "en")),
+        ),
+        "features": _graph(
+            _breadcrumbs("/features/", "Features"),
+            _app_node("en"),
+        ),
+        "pricing": _graph(
+            _breadcrumbs("/pricing/", "Pricing"),
+            _app_node("en"),
+        ),
+        "faq": _graph(
+            _breadcrumbs("/faq/", "FAQ & Help Center"),
+            _app_node("en"),
+            _faq_page(_page_faq("faq.html", "en")),
+        ),
+        "download": _graph(
+            _breadcrumbs("/download/", "Download"),
+            _app_node("en"),
+        ),
+        "guides": _graph(
+            _breadcrumbs("/guides/", "How to Organize 50,000+ iPhone Photos"),
+            _app_node("en"),
+            _faq_page(_page_faq("guides.html", "en")),
+        ),
+        "compare": _graph(
+            _breadcrumbs("/compare/", "MeowStash vs Swipewipe & Slidebox"),
+            _app_node("en"),
+            _faq_page(_page_faq("compare.html", "en")),
+        ),
+        "privacy": _graph(
+            _breadcrumbs("/privacy-on-device/", "100% On-Device Privacy"),
+            _app_node("en"),
+            _faq_page(_page_faq("privacy-on-device.html", "en")),
+        ),
+    }
+    zh = {
+        "home": _graph(
+            _breadcrumbs_zh("/zh-cn/", "首页"),
+            _app_node("zh-cn"),
+            _faq_page(_page_faq("home.html", "zh-cn")),
+        ),
+        "features": _graph(
+            _breadcrumbs_zh("/zh-cn/features/", "功能"),
+            _app_node("zh-cn"),
+        ),
+        "pricing": _graph(
+            _breadcrumbs_zh("/zh-cn/pricing/", "价格"),
+            _app_node("zh-cn"),
+        ),
+        "faq": _graph(
+            _breadcrumbs_zh("/zh-cn/faq/", "常见问题与帮助中心"),
+            _app_node("zh-cn"),
+            _faq_page(_page_faq("faq.html", "zh-cn")),
+        ),
+        "download": _graph(
+            _breadcrumbs_zh("/zh-cn/download/", "下载"),
+            _app_node("zh-cn"),
+        ),
+        "guides": _graph(
+            _breadcrumbs_zh("/zh-cn/guides/", "如何整理五万张 iPhone 照片"),
+            _app_node("zh-cn"),
+            _faq_page(_page_faq("guides.html", "zh-cn")),
+        ),
+        "compare": _graph(
+            _breadcrumbs_zh("/zh-cn/compare/", "MeowStash vs Swipewipe vs Slidebox"),
+            _app_node("zh-cn"),
+            _faq_page(_page_faq("compare.html", "zh-cn")),
+        ),
+        "privacy": _graph(
+            _breadcrumbs_zh("/zh-cn/privacy-on-device/", "100% 本地隐私架构"),
+            _app_node("zh-cn"),
+            _faq_page(_page_faq("privacy-on-device.html", "zh-cn")),
+        ),
+    }
+    return {"en": en, "zh-cn": zh}
 
 
 def build_llms_txt() -> str:
@@ -859,7 +691,7 @@ def build_llms_txt() -> str:
 - **Privacy:** 100% local processing; photos never leave the user's device
 - **Account:** Not required
 - **Languages:** English, Simplified Chinese
-- **Device support:** iPhone and iPad (compatibility mode)
+- **Device support:** iPhone
 - **Monetization:** Free download with a free daily quota, plus optional
   MeowStash Plus via Apple In-App Purchase. Subscription only — there is no
   lifetime purchase.

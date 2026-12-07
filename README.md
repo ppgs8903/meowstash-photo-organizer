@@ -10,12 +10,12 @@
 [![App Store](https://img.shields.io/badge/App_Store-Coming_Soon-0B0F17?style=flat-square&logo=apple)](https://ppgs8903.github.io/meowstash-photo-organizer/download/)
 [![License](https://img.shields.io/badge/License-MIT-F5B82E?style=flat-square)](LICENSE)
 
-**MeowStash: Photo Organizer** is a 100% on-device iPhone and iPad photo
+**MeowStash: Photo Organizer** is a 100% on-device iPhone photo
 organizer. Swipe photos straight into albums, batch-review your decisions, star
 favorites, and undo any swipe instantly — no account, no cloud, no duplicate
 storage. Free to download, with a free daily quota.
 
-**MeowStash 照片整理** 是一款完全在设备本地运行的 iPhone 与 iPad 照片整理 App。
+**MeowStash 照片整理** 是一款完全在设备本地运行的 iPhone 照片整理 App。
 滑动即归档、批量复核、一键收藏、随时撤销 —— 不需要注册、不上传云端、不占额外空间。
 免费下载，含每日免费额度。
 

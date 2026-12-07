@@ -16,7 +16,7 @@
 | Tagline (ZH) | 把照片交给猫猫，把时间留给生活。 |
 | Subtitle | Sort Photos into Albums / 轻松分类，整理相册 |
 | Category | Photo & Video (iOS App Store) |
-| Platform | iOS (iPhone and iPad, compatibility mode) |
+| Platform | iOS (iPhone) |
 | Bundle ID | com.meowstash.app |
 | URL Scheme | meowstash:// |
 | Website | https://ppgs8903.github.io/meowstash-photo-organizer/ |
