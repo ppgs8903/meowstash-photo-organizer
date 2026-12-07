@@ -332,18 +332,18 @@
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">The Free tier includes core album sorting, cleanup, and Undo functionality with a free daily quota of <span data-config="FREE_QUOTA">200 photos per day</span>. MeowStash Plus removes that daily cap for as long as the subscription is active (<span data-config="PREMIUM_QUOTA">unlimited photos per day</span>) and is purchased via Apple In-App Purchase with one-tap Restore Purchases. Plus is $3.99 per month, $9.99 for 3 months, or $24.99 per year (US App Store prices in USD); there is no lifetime purchase.</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">The Free tier includes core album sorting, cleanup, and Undo functionality with a free daily quota of <span data-config="FREE_QUOTA">100 photos per day</span>. MeowStash Plus removes that daily cap for as long as the subscription is active (<span data-config="PREMIUM_QUOTA">unlimited photos per day</span>) and is purchased via Apple In-App Purchase with one-tap Restore Purchases. Plus is $3.99 per month, $9.99 for 3 months, or $24.99 per year (US App Store prices in USD); there is no lifetime purchase.</p>
                 </div>
               </details>
 
               <!-- 4 -->
               <details data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">9. What are the daily and per-session limits?</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">9. What are the daily and per-batch limits?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">On the Free tier you can organize <span data-config="DAILY_LIMIT">200 photos per local day</span>, in batches of up to <span data-config="SESSION_LIMIT">100 photos at a time</span>. After a full batch is written, a one-hour batch cooldown applies before the next batch is dispatched. MeowStash Plus removes the daily cap and the batch cooldown. No surprise paywalls or hidden weekly fees.</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">On the Free tier you can organize <span data-config="DAILY_LIMIT">100 photos per local day</span>, in batches of up to <span data-config="SESSION_LIMIT">100 photos at a time</span>. MeowStash Plus removes the daily cap. No surprise paywalls or hidden weekly fees.</p>
                 </div>
               </details>
 
@@ -540,9 +540,9 @@
 
   <script>
     const MEOWSTASH_CONFIG = {
-      FREE_QUOTA: "200 photos per day",
+      FREE_QUOTA: "100 photos per day",
       PREMIUM_QUOTA: "unlimited photos per day",
-      DAILY_LIMIT: "200 photos per local day",
+      DAILY_LIMIT: "100 photos per local day",
       SESSION_LIMIT: "100 photos per batch",
       QUOTA_CONSUMPTION_RULE: "Only kept or moved photos count; browsing and deleting do not.",
       UNDO_QUOTA_RULE: "Undoing a decision returns that photo to the daily allowance.",

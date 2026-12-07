@@ -51,7 +51,7 @@
             Simple plans, honest limits
           </h1>
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
-            All MeowStash Plus subscriptions are billed and managed through your Apple Account in the iOS app. US pricing is shown in USD; the free plan includes 200 photos a day, and Plus removes that daily limit.
+            All MeowStash Plus subscriptions are billed and managed through your Apple Account in the iOS app. US pricing is shown in USD; the free plan includes 100 photos a day, and Plus removes that daily limit.
           </p>
 
           <!-- Billing Period Switcher -->
@@ -81,11 +81,11 @@
               <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Included daily quota: <strong class="text-light-on-surface" data-config="FREE_QUOTA">200 photos / day</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Included daily quota: <strong class="text-light-on-surface" data-config="FREE_QUOTA">100 photos / day</strong></span>
                 </li>
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Daily limit: <strong class="text-light-on-surface" data-config="DAILY_LIMIT">200 photos per local day</strong></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Daily limit: <strong class="text-light-on-surface" data-config="DAILY_LIMIT">100 photos per local day</strong></span>
                 </li>
                 <li class="flex items-center gap-gutter-sm">
                   <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">check</span>
@@ -167,7 +167,7 @@
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pets</span>
                     <span id="state-badge-text">FREE</span>
                   </span>
-                  <span id="state-quota-metric" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Quota: 200 / day</span>
+                  <span id="state-quota-metric" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Quota: 100 / day</span>
                 </div>
                 <h3 id="state-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Free Plan — Active</h3>
                 <p id="state-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
@@ -242,9 +242,9 @@
 
   <script>
     const MEOWSTASH_CONFIG = {
-      FREE_QUOTA: "200 photos / day",
+      FREE_QUOTA: "100 photos / day",
       PREMIUM_QUOTA: "Unlimited photos",
-      DAILY_LIMIT: "200 photos per local day",
+      DAILY_LIMIT: "100 photos per local day",
       SESSION_LIMIT: "100 photos per batch",
       FREE_TRIAL_DAYS: "Shown in the app",
       SUBSCRIPTION_PRICE_MONTHLY: "$3.99",
@@ -280,9 +280,9 @@
     }
 
     var STATES = {
-      "free-ok": { badge: "FREE", metric: "Quota: 200 / day", title: "Free Plan — Active", desc: "Your remaining allowance is counted on this device from the photos you have already settled today.", action: "Continue sorting photos →" },
-      "free-low": { badge: "LOW QUOTA", metric: "Remaining: 200 / day", title: "Free Quota Running Low", desc: "You are approaching your current Free organizing limit. No alarmist timers—upgrade to MeowStash Plus anytime via Apple IAP.", action: "View MeowStash Plus →" },
-      "free-empty": { badge: "LIMIT REACHED", metric: "Remaining: 0 / 200", title: "Free Quota Exhausted", desc: "You have reached your current Free organizing limit. Wait for the daily reset at local midnight, or upgrade in the iOS app.", action: "Upgrade in iOS App →" },
+      "free-ok": { badge: "FREE", metric: "Quota: 100 / day", title: "Free Plan — Active", desc: "Your remaining allowance is counted on this device from the photos you have already settled today.", action: "Continue sorting photos →" },
+      "free-low": { badge: "LOW QUOTA", metric: "Remaining: 100 / day", title: "Free Quota Running Low", desc: "You are approaching your current Free organizing limit. No alarmist timers—upgrade to MeowStash Plus anytime via Apple IAP.", action: "View MeowStash Plus →" },
+      "free-empty": { badge: "LIMIT REACHED", metric: "Remaining: 0 / 100", title: "Free Quota Exhausted", desc: "You have reached your current Free organizing limit. Wait for the daily reset at local midnight, or upgrade in the iOS app.", action: "Upgrade in iOS App →" },
       "plus-ok": { badge: "PLUS ACTIVE", metric: "Entitlement: Active", title: "MeowStash Plus — Active", desc: "Your Apple In-App Purchase subscription is active and verified via StoreKit 2.", action: "Manage in Apple Settings →" },
       "expired": { badge: "EXPIRED", metric: "Status: Expired", title: "Subscription Expired", desc: "Your MeowStash Plus period has ended and your account has returned to Free plan limits.", action: "Renew via Apple IAP →" },
       "purchase-ok": { badge: "CONFIRMED", metric: "StoreKit 2 Verified", title: "Purchase Succeeded", desc: "Thank you! Apple has confirmed your MeowStash Plus subscription.", action: "Start organizing →" },

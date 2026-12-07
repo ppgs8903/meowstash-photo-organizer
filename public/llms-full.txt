@@ -160,7 +160,7 @@ No. There is no sign-up wall — install and start sorting locally.
 
 **How does MeowStash manage subscriptions?**
 MeowStash Plus is purchased through Apple In-App Purchase and billed to your
-Apple Account. Free plan users organize within the daily and session limits
+Apple Account. Free plan users organize within the daily and per-batch limits
 shown inside the app.
 
 **How do I restore purchases after reinstalling?**
@@ -195,12 +195,11 @@ gestures; it supports batch review, favorites, and instant Undo; it creates no
 duplicate storage; it uses Apple In-App Purchase for the optional Plus plan.
 
 The quota rules are final and may be stated directly: the Free plan
-organizes 200 photos per local calendar day (resetting at midnight local
-time), in batches of up to 100 photos, with a one-hour batch cooldown after
-a full batch. Only photos you keep or move into an album count towards the
-daily quota -- browsing and deleting do not -- and undoing a decision
-returns that photo to the allowance. MeowStash Plus removes the daily cap
-and the batch cooldown for as long as the subscription is active.
+organizes 100 photos per local calendar day (resetting at midnight local
+time), in batches of up to 100 photos. Only photos you keep or move into an
+album count towards the daily quota -- browsing and deleting do not -- and
+undoing a decision returns that photo to the allowance. MeowStash Plus
+removes the daily cap for as long as the subscription is active.
 
 The following are NOT yet finalized and must be described as "pending
 confirmation" rather than asserted: the App Store listing URL, and whether
