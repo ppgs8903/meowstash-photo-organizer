@@ -38,8 +38,9 @@ while keeping a safety net for every destructive decision.
 
 1. **Inspect** — each photo is presented on a single full-aspect card showing
    date, title, and full-screen detail. Landscape shots are never edge-cropped.
-2. **Sort** — a swipe routes the photo directly into a target album (Travel,
-   Family, Friends, Daily Favorites, or any custom album the user creates).
+2. **Sort** — a swipe routes the photo directly into a target album. MeowStash
+   ships with no preset albums: it lists the albums already in the user's iOS
+   Photo Library, plus any custom album they create.
    A one-tap star marks favorites while sorting.
 3. **Batch** — multiple decisions can be queued into a pending list and
    reviewed together before anything is committed to the iOS library.
@@ -58,10 +59,21 @@ while keeping a safety net for every destructive decision.
 | Instant Undo | Reverse any swipe or album move immediately |
 | 30-Day Recovery | Deletions land in the iOS Recently Deleted album for 30 days |
 | Organization Progress | Active album, session progress, and remaining quota at a glance |
-| Cleanup Queues | Dedicated flows for screenshots, blurry photos, and duplicates |
+| Cleanup Queues | A dedicated screenshots queue that finds and clears screenshot clutter |
 | Album Wheel | Sort into target albums without endless scrolling |
+| Daily Check-In | A free daily check-in unlocks unlimited sorting for that day; a 7-day streak grants one more unlimited day, once only |
 
-### 2.3 Large Library Support
+### 2.3 Free Daily Check-In
+
+MeowStash's free tier can be extended without paying. A user who checks in
+once a day in the app unlocks unlimited sorting for that calendar day. Keep
+checking in every day and the 7th consecutive day unlocks one more unlimited
+day. That 7-day round is granted once and is never repeated. Missing a day
+resets the streak and the count starts over from 1. An unlimited day applies
+to the calendar day of the check-in, and the technical per-batch limit of 100
+photos still applies.
+
+### 2.4 Large Library Support
 
 MeowStash indexes and loads photos in lightweight batches by timeline and
 category. The app is designed to stay responsive on libraries with 50,000+

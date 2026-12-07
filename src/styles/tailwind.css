@@ -2,3 +2,26 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Material Symbols 图标字体。
+   字库在 assets/fonts/fonts.css 里以 @font-face 加载，但 @font-face 只
+   声明字体本身，不会把字体应用到元素上——必须显式给图标元素设置
+   font-family，否则 span 里的连字名（gavel、shield_lock…）会当普通文本
+   原样显示出来。原先这些图标靠 Google Fonts CDN 的 class 生效，
+   改成自托管后这一步就丢了。 */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'liga';
+}
