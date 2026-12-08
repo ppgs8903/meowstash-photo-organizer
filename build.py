@@ -57,6 +57,9 @@ ROUTES = {
     "privacy": ("privacy-on-device.html", "/privacy-on-device/", "/zh-cn/privacy-on-device/"),
     # legal documents: terms, privacy policy, subscription & refund policy
     "legal": ("legal.html", "/legal/", "/zh-cn/legal/"),
+    # standalone copy of the privacy policy document, for the App Store
+    # privacy policy URL (reviewers open it directly, not the legal index)
+    "privacy-policy": ("privacy-policy.html", "/privacy/", "/zh-cn/privacy/"),
 }
 
 LANGS = ("en", "zh-cn")
@@ -521,6 +524,13 @@ META_EN = {
                         "3 months, $24.99 per year (US pricing, USD)."),
         "priority": "0.6",
     },
+    "privacy-policy": {
+        "title": "Privacy Policy — MeowStash",
+        "description": ("The MeowStash privacy policy: no account, no server and no "
+                        "uploads. What the app processes on-device, what it never "
+                        "collects, and how purchases and support email are handled."),
+        "priority": "0.5",
+    },
 }
 
 META_ZH = {
@@ -577,6 +587,12 @@ META_ZH = {
         "description": ("MeowStash 使用条款、隐私政策与订阅条款。MeowStash Plus 价格："
                         "每月 $3.99、每 3 个月 $9.99、每年 $24.99（美国区，USD）。"),
         "priority": "0.6",
+    },
+    "privacy-policy": {
+        "title": "隐私政策 — MeowStash",
+        "description": ("MeowStash 隐私政策：无需注册账号、没有服务器、不上传照片。"
+                        "说明哪些内容只在本机处理、哪些从不收集，以及购买与支持邮件的处理方式。"),
+        "priority": "0.5",
     },
 }
 
@@ -873,6 +889,11 @@ def build_jsonld() -> dict:
             _app_node("en"),
             _legal_node("en"),
         ),
+        "privacy-policy": _graph(
+            _breadcrumbs("/privacy/", "Privacy Policy"),
+            _app_node("en"),
+            _legal_node("en"),
+        ),
     }
     zh = {
         "home": _graph(
@@ -914,6 +935,11 @@ def build_jsonld() -> dict:
         ),
         "legal": _graph(
             _breadcrumbs_zh("/zh-cn/legal/", "条款、隐私与订阅"),
+            _app_node("zh-cn"),
+            _legal_node("zh-cn"),
+        ),
+        "privacy-policy": _graph(
+            _breadcrumbs_zh("/zh-cn/privacy/", "隐私政策"),
             _app_node("zh-cn"),
             _legal_node("zh-cn"),
         ),
