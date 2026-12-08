@@ -100,20 +100,20 @@
             </div>
 
             <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-              Official App Store URL: <span data-config="APP_STORE_URL" class="font-mono text-mono-sm text-light-on-surface">TBD</span> · Free to download with optional MeowStash Plus via Apple IAP.
+              Official App Store URL: <span data-config="APP_STORE_URL" class="font-mono text-mono-sm text-light-on-surface">https://apps.apple.com/app/id6844024603</span> · Free to download with optional MeowStash Plus via Apple IAP.
             </p>
           </div>
 
           <!-- QR Code Card -->
-          <div class="lg:col-span-5 flex justify-start lg:justify-end">
+          <div class="hidden lg:flex lg:col-span-5 justify-start lg:justify-end">
             <div class="p-gutter-xl rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col items-center text-center gap-gutter-md max-w-xs w-full">
-              <div class="w-40 h-40 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center justify-center gap-gutter-xs p-gutter-md">
-                <img src="assets/img/mascot-scarf.png" alt="MeowStash scarf cat mascot" class="w-20 h-20 object-contain">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">QR Pending URL</span>
-              </div>
+              <a href="https://apps.apple.com/app/id6844024603" class="w-40 h-40 rounded-xl bg-white border border-light-outline-variant p-2 block">
+                <img src="assets/img/qr-appstore.png" alt="QR code for MeowStash: Photo Organizer on the App Store" class="w-full h-full object-contain" width="444" height="444" loading="lazy">
+              </a>
               <div class="flex flex-col gap-gutter-xs">
                 <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Scan with iPhone Camera</h2>
-                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">QR code activates automatically once <span data-config="APP_STORE_URL">TBD</span> is published.</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Point your iPhone camera at the code, or open the App Store link below.</p>
+                <a href="https://apps.apple.com/app/id6844024603" data-design-text-token="label-md" class="font-label text-label-md text-light-primary break-all">https://apps.apple.com/app/id6844024603</a>
               </div>
             </div>
           </div>
@@ -265,7 +265,7 @@
   </div>
 
   <script>
-    const MEOWSTASH_CONFIG = { APP_STORE_URL: "TBD" };
+    const MEOWSTASH_CONFIG = { APP_STORE_URL: "https://apps.apple.com/app/id6844024603" };
     document.querySelectorAll("[data-config]").forEach(function (el) {
       var key = el.getAttribute("data-config");
       if (MEOWSTASH_CONFIG[key]) { el.textContent = MEOWSTASH_CONFIG[key]; }

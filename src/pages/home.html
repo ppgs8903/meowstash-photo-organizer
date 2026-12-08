@@ -393,7 +393,7 @@
               Ready to tidy up your camera roll?
             </h2>
             <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container max-w-prose">
-              Download MeowStash: Photo Organizer on iPhone. App Store link status: <span data-config="APP_STORE_URL">TBD</span>.
+              Download MeowStash: Photo Organizer on iPhone. App Store link status: <span data-config="APP_STORE_URL">https://apps.apple.com/app/id6844024603</span>.
             </p>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
               <a href="/download/#app-store-card" data-component-id="button-appstore-dark" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-bright text-mascot-ink hover:bg-light-secondary-container transition-colors duration-state-change">
@@ -402,12 +402,12 @@
               </a>
             </div>
           </div>
-          <div class="md:col-span-4 flex justify-center md:justify-end">
-            <div class="p-gutter-md rounded-xl bg-light-surface-container-lowest text-light-on-surface flex flex-col items-center gap-gutter-xs w-44">
-              <img src="assets/img/mascot-scarf.png" alt="MeowStash scarf cat mascot" class="w-20 h-20 object-contain">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">iOS QR Code</span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">URL: TBD</span>
-            </div>
+          <div class="hidden md:col-span-4 md:flex justify-center md:justify-end">
+            <a href="https://apps.apple.com/app/id6844024603" class="p-gutter-md rounded-xl bg-light-surface-container-lowest text-light-on-surface flex flex-col items-center gap-gutter-xs w-44">
+              <img src="assets/img/qr-appstore.png" alt="QR code for MeowStash: Photo Organizer on the App Store" class="w-32 h-32 object-contain rounded-lg border border-light-outline-variant bg-white p-1" width="444" height="444" loading="lazy">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Scan to download</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">iOS 16.4 or later</span>
+            </a>
           </div>
         </div>
       </section>
@@ -456,7 +456,7 @@
       SUBSCRIPTION_PRICE_MONTHLY: "$3.99",
       SUBSCRIPTION_PRICE_QUARTERLY: "$9.99",
       SUBSCRIPTION_PRICE_YEARLY: "$24.99",
-      APP_STORE_URL: "TBD"
+      APP_STORE_URL: "https://apps.apple.com/app/id6844024603"
     };
     document.querySelectorAll("[data-config]").forEach(function (el) {
       var key = el.getAttribute("data-config");
