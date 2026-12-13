@@ -15,6 +15,7 @@ for glyphs neither language uses.
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 import urllib.request
 from pathlib import Path
@@ -83,6 +84,28 @@ def main() -> None:
         "   The pages must not depend on a font CDN at runtime. */\n\n"
     )
     (OUT / "fonts.css").write_text(header + "\n".join(rules) + "\n", encoding="utf-8")
+
+    # The icon font ships every icon in one 1.1 MB file. The site only uses
+    # a few dozen, so subset it and point fonts.css at the small copy --
+    # otherwise every page pays for thousands of unused glyphs.
+    subset_result = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "subset_icons.py")],
+        cwd=ROOT,
+    )
+    if subset_result.returncode != 0:
+        sys.exit("icon subsetting failed -- not swapping in the subset font")
+
+    # fonts.css was just regenerated pointing at the full icon font; repoint
+    # its @font-face at the subset copy.
+    css_path = OUT / "fonts.css"
+    css = css_path.read_text(encoding="utf-8")
+    css = css.replace(
+        "material-symbols-material-symbols-outlined-100-700-fallback.woff2",
+        "material-symbols-outlined-subset.woff2",
+    )
+    css = css.replace("font-display: block;", "font-display: swap;")
+    css_path.write_text(css, encoding="utf-8")
+
     total = sum(p.stat().st_size for p in OUT.glob("*.woff2"))
     print(f"{downloaded} font files -> assets/fonts ({total / 1024:.0f} KB)")
 

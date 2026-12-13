@@ -28,6 +28,7 @@ import os
 import re
 import shutil
 import sys
+from datetime import datetime, timezone
 from html import unescape
 from pathlib import Path
 
@@ -212,6 +213,10 @@ def rewrite_links(html: str, out_name: str, lang: str,
     # 4. assets: sources use "/assets/..." , resolve to the page's depth
     html = html.replace('src="/assets/', 'src="' + up + "assets/")
     html = html.replace('src="assets/', 'src="' + up + "assets/")
+    # <picture><source srcset="assets/img/..."> needs the same treatment,
+    # otherwise the WebP source 404s on every page except the root.
+    html = html.replace('srcset="/assets/', 'srcset="' + up + "assets/")
+    html = html.replace('srcset="assets/', 'srcset="' + up + "assets/")
 
     # 5. the language switcher points at the same page in the other language
     html = html.replace('href="#zh-cn"', 'href="' + up + other_route.lstrip("/") + '"')
@@ -271,9 +276,10 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
   <!-- favicon -->
   <link rel="icon" href="__UP__assets/favicon/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="__UP__assets/favicon/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="__UP__assets/favicon/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="__UP__assets/favicon/favicon-16.png">
-  <link rel="apple-touch-icon" href="__UP__assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/webp" sizes="48x48" href="__UP__assets/favicon/favicon-48.webp">
+  <link rel="icon" type="image/webp" sizes="32x32" href="__UP__assets/favicon/favicon-32.webp">
+  <link rel="icon" type="image/webp" sizes="16x16" href="__UP__assets/favicon/favicon-16.webp">
+  <link rel="apple-touch-icon" type="image/webp" href="__UP__assets/favicon/apple-touch-icon.webp">
   <link rel="manifest" href="__UP__site.webmanifest">
   <meta name="theme-color" content="#00509D">
   <!-- 样式与字体全部随站点发布，页面不依赖任何运行时 CDN -->
@@ -286,15 +292,16 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
   <meta property="og:url" content="{canonical}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{rel_to_site('/assets/img/app-icon-1024.png')}">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="MeowStash app icon: blue-black cat in a blue photo folder">
+  <meta property="og:image" content="{rel_to_site('/assets/img/og-card.jpg')}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeowStash: Your Photos, Organized. Your Time, Yours. — the blue-black cat app icon beside a screenshot of the sorting screen">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
-  <meta name="twitter:image" content="{rel_to_site('/assets/img/app-icon-1024.png')}">
-  <meta name="twitter:image:alt" content="MeowStash app icon: blue-black cat in a blue photo folder">
+  <meta name="twitter:image" content="{rel_to_site('/assets/img/og-card.jpg')}">
+  <meta name="twitter:image:alt" content="MeowStash: Your Photos, Organized. Your Time, Yours. — the blue-black cat app icon beside a screenshot of the sorting screen">
   <script type="application/ld+json">
 {jsonld}
   </script>"""
@@ -376,6 +383,13 @@ def main() -> None:
     if not (fonts / "fonts.css").exists():
         raise SystemExit("assets/fonts/fonts.css missing -- run: python3 tools/fetch_fonts.py")
     shutil.copytree(fonts, DIST / "assets" / "fonts")
+    # The full Material Symbols file (1.1 MB) is the SOURCE for the icon
+    # subsetter, not a page asset -- fonts.css points at the subset copy.
+    # Shipping it would put the whole icon set back on every visitor's wire.
+    full_icon_font = DIST / "assets" / "fonts" / (
+        "material-symbols-material-symbols-outlined-100-700-fallback.woff2")
+    if full_icon_font.exists():
+        full_icon_font.unlink()
 
     # Tailwind 在本地编译：页面不再从 cdn.tailwindcss.com 拉运行时脚本
     tailwind = ROOT / "node_modules" / ".bin" / "tailwindcss"
@@ -416,7 +430,7 @@ def main() -> None:
                 description=META[lang][key]["description"],
                 path=route,
                 jsonld=jsonld[lang][key].strip(),
-                og_image="/assets/img/app-icon-1024.png",
+                og_image="/assets/img/og-card.jpg",
                 priority=META[lang][key]["priority"],
                 lang=lang,
             )
@@ -435,18 +449,28 @@ def main() -> None:
         description=META["en"]["home"]["description"],
         path="/",
         jsonld=jsonld["en"]["home"].strip(),
-        og_image="/assets/img/app-icon-1024.png",
+        og_image="/assets/img/og-card.jpg",
         priority=META["en"]["home"]["priority"],
         lang="en",
     )
     (DIST / "404.html").write_text(html, encoding="utf-8")
 
-    # sitemap
+    # sitemap.  <lastmod> is the source file's mtime, so a page that is
+    # edited gets a fresh lastmod on the next build and an untouched page
+    # keeps its old one.  Search engines use it to decide what to recrawl.
+    def _lastmod(src_name: str) -> str:
+        path = SRC / "pages" / src_name
+        if not path.exists():
+            return ""
+        stamp = datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc)
+        return stamp.strftime("%Y-%m-%d")
+
     urls = "\n".join(
         f"  <url>\n    <loc>{rel_to_site(en_route if lang == 'en' else zh_route)}</loc>\n"
-        f"    <changefreq>monthly</changefreq>\n"
+        + (f"    <lastmod>{_lastmod(src_name)}</lastmod>\n" if _lastmod(src_name) else "")
+        + f"    <changefreq>monthly</changefreq>\n"
         f"    <priority>{META[lang][k]['priority']}</priority>\n  </url>"
-        for lang in LANGS for k, (_src, en_route, zh_route) in ROUTES.items())
+        for lang in LANGS for k, (src_name, en_route, zh_route) in ROUTES.items())
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -463,15 +487,17 @@ META_EN = {
     "home": {
         "title": "MeowStash: Photo Organizer — Sort iPhone Photos into Albums",
         "description": ("MeowStash is a 100% on-device iPhone photo organizer: "
-                        "swipe photos into albums, batch actions, favorites, and "
-                        "instant Undo. No account, no cloud, no duplicate storage."),
+                        "tap photos into albums, batch actions, favorites, and a "
+                        "review queue you control. No account, no cloud, no "
+                        "duplicate storage."),
         "priority": "1.0",
     },
     "features": {
         "title": "Features & Capabilities — MeowStash: Private iPhone Photo Organizer",
-        "description": ("Explore MeowStash features: 100% on-device swipe sorting, "
-                        "multiple albums, batch review queue, favorite management, "
-                        "instant undo, and zero storage duplication."),
+        "description": ("Explore MeowStash features: 100% on-device tap-to-file "
+                        "sorting, multiple albums, batch review queue, favorite "
+                        "management, cancellable decisions, and zero storage "
+                        "duplication."),
         "priority": "0.9",
     },
     "pricing": {
@@ -491,7 +517,7 @@ META_EN = {
     "download": {
         "title": "Download MeowStash: Photo Organizer for iPhone — App Store",
         "description": ("Download MeowStash: Photo Organizer on iPhone. Sort photos "
-                        "into albums 100% on-device with instant Undo, zero storage "
+                        "into albums 100% on-device with a review queue, zero storage "
                         "duplication, and no account required."),
         "priority": "0.9",
     },
@@ -499,15 +525,15 @@ META_EN = {
         "title": "How to Organize 50,000+ iPhone Photos Into Albums — MeowStash",
         "description": ("Step-by-step workflow for sorting a large iPhone photo "
                         "library into albums without lag. Batched on-device "
-                        "indexing, batch review queue, instant undo, zero duplicate "
-                        "storage."),
+                        "indexing, batch review queue, cancellable decisions, zero "
+                        "duplicate storage."),
         "priority": "0.8",
     },
     "compare": {
         "title": "MeowStash vs Swipewipe & Slidebox — Photo Organizer Comparison",
         "description": ("Objective comparison of MeowStash, Swipewipe and Slidebox "
-                        "on album sorting, undo safety, privacy, storage footprint "
-                        "and pricing transparency."),
+                        "on album sorting, review-queue safety, privacy, storage "
+                        "footprint and pricing transparency."),
         "priority": "0.8",
     },
     "privacy": {
@@ -535,15 +561,15 @@ META_EN = {
 
 META_ZH = {
     "home": {
-        "title": "MeowStash 照片整理 — iPhone 照片滑动分类 App",
-        "description": ("MeowStash 是一款 100% 本地运行的 iPhone 照片整理 App：滑动归档、"
-                        "批量操作、一键收藏、随时撤销。不需要注册、不上传云端、不占额外空间。"),
+        "title": "MeowStash 照片整理 — iPhone 照片点击归档 App",
+        "description": ("MeowStash 是一款 100% 本地运行的 iPhone 照片整理 App：点击归档、"
+                        "批量操作、一键收藏、执行前可撤销。不需要注册、不上传云端、不占额外空间。"),
         "priority": "1.0",
     },
     "features": {
         "title": "功能与能力 — MeowStash：隐私优先的 iPhone 照片整理工具",
-        "description": ("了解MeowStash 的完整功能：100% 本地滑动归档、多相册管理、批量复核队列、"
-                        "收藏管理、即时撤销，以及零额外存储占用。"),
+        "description": ("了解MeowStash 的完整功能：100% 本地点击归档、多相册管理、批量复核队列、"
+                        "收藏管理、执行前可撤销，以及零额外存储占用。"),
         "priority": "0.9",
     },
     "pricing": {
@@ -560,19 +586,19 @@ META_ZH = {
     },
     "download": {
         "title": "下载MeowStash 照片整理 for iPhone — App Store",
-        "description": ("在 iPhone 上下载MeowStash 照片整理。100% 本地滑动归档，支持即时撤销，"
+        "description": ("在 iPhone 上下载MeowStash 照片整理。100% 本地点击归档，支持执行前撤销，"
                         "不占用额外存储，无需注册账号。"),
         "priority": "0.9",
     },
     "guides": {
         "title": "如何整理五万张 iPhone 照片并分类进相册 — MeowStash",
         "description": ("批量整理超大 iPhone 照片库的分步教程。分批本地索引、批量复核队列、"
-                        "即时撤销、零额外存储占用。"),
+                        "执行前可撤销、零额外存储占用。"),
         "priority": "0.8",
     },
     "compare": {
         "title": "MeowStash vs Swipewipe vs Slidebox — 照片整理 App 对比",
-        "description": ("客观对比MeowStash、Swipewipe 与 Slidebox 在相册整理、撤销安全、隐私、"
+        "description": ("客观对比MeowStash、Swipewipe 与 Slidebox 在相册整理、复核队列安全、隐私、"
                         "存储占用和价格透明度上的差异。"),
         "priority": "0.8",
     },
@@ -599,32 +625,107 @@ META_ZH = {
 META = {"en": META_EN, "zh-cn": META_ZH}
 
 
-def _app_node(lang: str = "en") -> str:
+PAGE_DESCRIPTIONS = {
+    "en": {
+        "home": (
+            "MeowStash is a 100% on-device iPhone photo and album organizer. "
+            "Tap photos into Travel, Family, Friends or custom albums, "
+            "batch-review decisions, star favorites, and cancel any queued "
+            "decision before you run it."),
+        "features": (
+            "Every MeowStash capability in one place: tap-to-file sorting into "
+            "multiple iOS albums, full-aspect preview, a batch review queue, "
+            "one-tap favorites, cancellable decisions and zero duplicate "
+            "storage."),
+        "pricing": (
+            "MeowStash pricing: a free tier with a daily photo allowance and "
+            "optional MeowStash Plus via Apple In-App Purchase, with no "
+            "lifetime purchase. Subscription prices and quota rules explained."),
+        "download": (
+            "Download MeowStash: Photo Organizer for iPhone. Sort photos into "
+            "albums 100% on-device with a review queue, zero storage "
+            "duplication, and no account required."),
+        "faq": (
+            "Answers about MeowStash: 100% on-device photo organization, the "
+            "review queue, 30-day Recently Deleted safety, the daily quota, "
+            "Apple subscriptions, and large photo libraries."),
+        "guides": (
+            "A step-by-step workflow for sorting a large iPhone photo library "
+            "into albums without lag: batched on-device indexing, batch review "
+            "queue, cancellable decisions, and zero duplicate storage."),
+        "compare": (
+            "An objective comparison of MeowStash, Swipewipe and Slidebox on "
+            "album sorting, review-queue safety, privacy, storage footprint "
+            "and pricing transparency."),
+        "privacy": (
+            "How MeowStash organizes iPhone photos 100% on-device: local "
+            "indexing, no server uploads, no account, and zero duplicate "
+            "storage."),
+        "legal": (
+            "MeowStash terms of use, privacy policy and subscription terms, "
+            "including the MeowStash Plus prices and renewal rules."),
+        "privacy-policy": (
+            "The MeowStash privacy policy: what the app stores on your device, "
+            "what it never uploads, and how to reach support."),
+    },
+    "zh-cn": {
+        "home": (
+            "MeowStash 照片整理是一款 100% 本地运行的 iPhone 照片与相册整理 App。"
+            "点击即可把照片归入旅行、家人、朋友或自定义相册，支持批量复核、"
+            "一键收藏，并可在执行前撤销任何排队中的决定。"),
+        "features": (
+            "MeowStash 的完整功能清单：点击归档到多个 iOS 相册、完整比例预览、"
+            "批量复核队列、一键收藏、执行前可撤销，以及零额外存储占用。"),
+        "pricing": (
+            "MeowStash 定价：免费版含每日照片额度，可选通过 Apple 内购购买 "
+            "MeowStash Plus，不提供买断。订阅价格与额度规则说明。"),
+        "download": (
+            "在 iPhone 上下载 MeowStash 照片整理。100% 本地点击归档，配复核队列，"
+            "不占用额外存储，无需注册账号。"),
+        "faq": (
+            "关于 MeowStash 的常见问题：100% 本地照片整理、复核队列、30 天最近删除"
+            "安全保障、每日额度、Apple 订阅与大型照片库。"),
+        "guides": (
+            "批量整理超大 iPhone 照片库的分步教程：分批本地索引、批量复核队列、"
+            "执行前可撤销、零额外存储占用。"),
+        "compare": (
+            "客观对比 MeowStash、Swipewipe 与 Slidebox 在相册整理、复核队列安全、"
+            "隐私、存储占用和价格透明度上的差异。"),
+        "privacy": (
+            "MeowStash 如何做到 100% 本地整理 iPhone 照片：本地索引、不上传服务器、"
+            "无需账号、零额外存储占用。"),
+        "legal": (
+            "MeowStash 使用条款、隐私政策与订阅条款，包含 MeowStash Plus 的价格"
+            "与续订规则。"),
+        "privacy-policy": (
+            "MeowStash 隐私政策：哪些数据只保存在你的设备上、哪些永远不会被上传，"
+            "以及如何联系支持。"),
+    },
+}
+
+
+def _app_node(lang: str = "en", page: str = "home") -> str:
     if lang == "en":
-        desc = ("MeowStash is a 100% on-device iPhone photo and album organizer. "
-                "Swipe photos into Travel, Family, Friends or custom albums, "
-                "batch-review decisions, star favorites, and undo any swipe instantly.")
+        desc = PAGE_DESCRIPTIONS["en"].get(page, PAGE_DESCRIPTIONS["en"]["home"])
         features = [
             "100% on-device photo sorting with zero cloud uploads",
-            "Swipe to file photos directly into multiple iOS albums",
+            "Tap to file photos directly into multiple iOS albums",
             "Batch action queue with a review-before-confirm step",
             "One-tap favorite management while sorting",
-            "Instant Undo plus 30-day iOS Recently Deleted safety",
+            "Cancellable decisions before you run plus 30-day iOS Recently Deleted safety",
             "Zero duplicate storage - files are referenced in the native library",
             "Works on iPhone",
             "Free download with a free daily quota - no lifetime purchase required",
         ]
         prefix = "en"
     else:
-        desc = ("MeowStash 照片整理是一款 100% 本地运行的 iPhone 照片与相册整理 App。"
-                "滑动即可把照片归入旅行、家人、朋友或自定义相册，支持批量复核、"
-                "一键收藏，并可随时撤销任意一次滑动。")
+        desc = PAGE_DESCRIPTIONS["zh-cn"].get(page, PAGE_DESCRIPTIONS["zh-cn"]["home"])
         features = [
             "100% 本地照片整理，零云端上传",
-            "滑动即归档，可直接归入多个 iOS 相册",
+            "点击即归档，可直接归入多个 iOS 相册",
             "批量操作队列，确认前可统一复核",
             "整理过程中一键收藏",
-            "即时撤销，外加 30 天 iOS 最近删除安全保障",
+            "执行前可撤销决定，外加 30 天 iOS 最近删除安全保障",
             "零额外存储占用，直接引用系统相册文件",
             "支持 iPhone",
             "免费下载并含每日免费额度，无需买断",
@@ -640,7 +741,7 @@ def _app_node(lang: str = "en") -> str:
       "downloadUrl": "%s/download/",
       "installUrl": "%s/download/",
       "inLanguage": ["en", "zh-CN"],
-      "image": "%s/assets/img/app-icon-1024.png",
+      "image": "%s/assets/img/og-card.jpg",
       "screenshot": [
         "%s/assets/img/screen-sort.png",
         "%s/assets/img/screen-albums.png",
@@ -659,15 +760,26 @@ def _app_node(lang: str = "en") -> str:
       "softwareVersion": "1.0.0",
       "author": {
         "@type": "Organization",
-        "name": "MeowStash"
+        "name": "MeowStash",
+        "url": "%s/",
+        "sameAs": [
+          "https://apps.apple.com/app/id6844024603",
+          "https://github.com/ppgs8903/meowstash-photo-organizer"
+        ]
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MeowStash"
+        "name": "MeowStash",
+        "url": "%s/",
+        "sameAs": [
+          "https://apps.apple.com/app/id6844024603",
+          "https://github.com/ppgs8903/meowstash-photo-organizer"
+        ]
       }
     }""" % (SITE, SITE, SITE, SITE, SITE, SITE, SITE,
            json_str(desc),
-           ",\n".join('        %s' % json_str(f) for f in features))
+           ",\n".join('        %s' % json_str(f) for f in features),
+           SITE, SITE)
 
 
 def _breadcrumbs(route: str, label: str) -> str:
@@ -849,98 +961,98 @@ def build_jsonld() -> dict:
     en = {
         "home": _graph(
             _breadcrumbs("/", "Home"),
-            _app_node("en"),
+            _app_node("en", 'home'),
             _faq_page(_page_faq("home.html", "en")),
         ),
         "features": _graph(
             _breadcrumbs("/features/", "Features"),
-            _app_node("en"),
+            _app_node("en", 'features'),
         ),
         "pricing": _graph(
             _breadcrumbs("/pricing/", "Pricing"),
-            _app_node("en"),
+            _app_node("en", 'pricing'),
         ),
         "faq": _graph(
             _breadcrumbs("/faq/", "FAQ & Help Center"),
-            _app_node("en"),
+            _app_node("en", 'faq'),
             _faq_page(_page_faq("faq.html", "en")),
         ),
         "download": _graph(
             _breadcrumbs("/download/", "Download"),
-            _app_node("en"),
+            _app_node("en", "download"),
         ),
         "guides": _graph(
             _breadcrumbs("/guides/", "How to Organize 50,000+ iPhone Photos"),
-            _app_node("en"),
+            _app_node("en", "guides"),
             _faq_page(_page_faq("guides.html", "en")),
         ),
         "compare": _graph(
             _breadcrumbs("/compare/", "MeowStash vs Swipewipe & Slidebox"),
-            _app_node("en"),
+            _app_node("en", "compare"),
             _faq_page(_page_faq("compare.html", "en")),
         ),
         "privacy": _graph(
             _breadcrumbs("/privacy-on-device/", "100% On-Device Privacy"),
-            _app_node("en"),
+            _app_node("en", "privacy"),
             _faq_page(_page_faq("privacy-on-device.html", "en")),
         ),
         "legal": _graph(
             _breadcrumbs("/legal/", "Terms, Privacy & Subscription"),
-            _app_node("en"),
+            _app_node("en", "legal"),
             _legal_node("en"),
         ),
         "privacy-policy": _graph(
             _breadcrumbs("/privacy/", "Privacy Policy"),
-            _app_node("en"),
+            _app_node("en", "privacy-policy"),
             _legal_node("en"),
         ),
     }
     zh = {
         "home": _graph(
             _breadcrumbs_zh("/zh-cn/", "首页"),
-            _app_node("zh-cn"),
+            _app_node("zh-cn", 'home'),
             _faq_page(_page_faq("home.html", "zh-cn")),
         ),
         "features": _graph(
             _breadcrumbs_zh("/zh-cn/features/", "功能"),
-            _app_node("zh-cn"),
+            _app_node("zh-cn", 'features'),
         ),
         "pricing": _graph(
             _breadcrumbs_zh("/zh-cn/pricing/", "价格"),
-            _app_node("zh-cn"),
+            _app_node("zh-cn", 'pricing'),
         ),
         "faq": _graph(
             _breadcrumbs_zh("/zh-cn/faq/", "常见问题与帮助中心"),
-            _app_node("zh-cn"),
+            _app_node("zh-cn", 'faq'),
             _faq_page(_page_faq("faq.html", "zh-cn")),
         ),
         "download": _graph(
             _breadcrumbs_zh("/zh-cn/download/", "下载"),
-            _app_node("zh-cn"),
+            _app_node("zh-cn", "download"),
         ),
         "guides": _graph(
             _breadcrumbs_zh("/zh-cn/guides/", "如何整理五万张 iPhone 照片"),
-            _app_node("zh-cn"),
+            _app_node("zh-cn", "guides"),
             _faq_page(_page_faq("guides.html", "zh-cn")),
         ),
         "compare": _graph(
             _breadcrumbs_zh("/zh-cn/compare/", "MeowStash vs Swipewipe vs Slidebox"),
-            _app_node("zh-cn"),
+            _app_node("zh-cn", "compare"),
             _faq_page(_page_faq("compare.html", "zh-cn")),
         ),
         "privacy": _graph(
             _breadcrumbs_zh("/zh-cn/privacy-on-device/", "100% 本地隐私架构"),
-            _app_node("zh-cn"),
+            _app_node("zh-cn", "privacy"),
             _faq_page(_page_faq("privacy-on-device.html", "zh-cn")),
         ),
         "legal": _graph(
             _breadcrumbs_zh("/zh-cn/legal/", "条款、隐私与订阅"),
-            _app_node("zh-cn"),
+            _app_node("zh-cn", "legal"),
             _legal_node("zh-cn"),
         ),
         "privacy-policy": _graph(
             _breadcrumbs_zh("/zh-cn/privacy/", "隐私政策"),
-            _app_node("zh-cn"),
+            _app_node("zh-cn", "privacy-policy"),
             _legal_node("zh-cn"),
         ),
     }
@@ -974,13 +1086,13 @@ def build_llms_txt() -> str:
 
 ## Core Features
 
-- **Swipe to sort into albums:** file each photo directly into Travel, Family,
-  Friends or a custom iOS album with a single gesture.
+- **Tap to sort into albums:** file each photo directly into Travel, Family,
+  Friends or a custom iOS album with a single tap.
 - **Full-aspect preview:** see the whole frame before deciding, no edge cropping.
 - **Batch review queue:** queue multiple decisions and confirm them in one
   intentional step.
 - **Favorite management:** star standout shots in one tap while organizing.
-- **Instant Undo:** reverse any swipe or album move immediately.
+- **Cancellable decisions:** drop any queued decision before you run the batch.
 - **30-day recovery:** deletions fall back to the iOS Recently Deleted album.
 - **Zero duplicate storage:** files are referenced in the native iOS Photo
   Library, never copied into an app sandbox.
@@ -999,7 +1111,7 @@ def build_llms_txt() -> str:
 - [How to Organize 50,000+ iPhone Photos]({u('/guides/')}): step-by-step
   workflow for sorting a very large photo library without lag
 - [MeowStash vs Swipewipe & Slidebox]({u('/compare/')}): objective comparison
-  on album sorting, undo safety, privacy, storage and pricing
+  on album sorting, review-queue safety, privacy, storage and pricing
 - [100% On-Device Privacy]({u('/privacy-on-device/')}): how local photo
   indexing works with zero server uploads
 - [Terms, Privacy & Subscription Terms]({u('/legal/')}): terms of use, privacy
@@ -1013,7 +1125,7 @@ def build_llms_txt() -> str:
 - [常见问题与帮助中心]({u('/zh-cn/faq/')}): 16 条常见问题与横向对比
 - [下载]({u('/zh-cn/download/')}): App Store 下载与应用预览
 - [如何整理五万张 iPhone 照片]({u('/zh-cn/guides/')}): 大型照片库分步整理教程
-- [MeowStash vs Swipewipe vs Slidebox]({u('/zh-cn/compare/')}): 相册整理、撤销安全、
+- [MeowStash vs Swipewipe vs Slidebox]({u('/zh-cn/compare/')}): 相册整理、复核队列安全、
   隐私、存储与价格的客观对比
 - [100% 本地隐私架构]({u('/zh-cn/privacy-on-device/')}): 本地照片索引如何做到
   零服务器上传

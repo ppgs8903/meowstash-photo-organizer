@@ -84,7 +84,7 @@
     <header class="sticky top-0 z-40 bg-light-surface/90 backdrop-blur-md border-b border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
         <a href="../home-en/MeowStashHome.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
-          <img src="assets/img/app-icon-1024.png" alt="MeowStash blue-black cat app icon" class="w-9 h-9 rounded-sm object-cover shadow-sm">
+          <picture><source srcset="assets/img/app-icon-1024.webp" type="image/webp"><img src="assets/img/app-icon-1024.png" alt="MeowStash blue-black cat app icon" class="w-9 h-9 rounded-sm object-cover shadow-sm" width="1024" height="1024"></picture>
           <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash</span>
         </a>
 
@@ -134,7 +134,7 @@
               </span>
               <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
-                <span data-design-text-token="label-md">即时撤销与队列</span>
+                <span data-design-text-token="label-md">撤销与队列</span>
               </span>
               <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers_clear</span>
@@ -150,7 +150,7 @@
           <div class="lg:col-span-4 flex justify-start lg:justify-end">
             <div class="p-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md max-w-sm w-full">
               <div class="flex items-center gap-gutter-md">
-                <img src="assets/img/mascot-scarf.png" alt="MeowStash blue-black cat peeking" class="w-14 h-14 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant object-contain p-1.5 shrink-0">
+                <picture><source srcset="assets/img/mascot-scarf.webp" type="image/webp"><img src="assets/img/mascot-scarf.png" alt="MeowStash blue-black cat peeking" class="w-14 h-14 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant object-contain p-1.5 shrink-0" width="360" height="284"></picture>
                 <div class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">无需注册账号</span>
                   <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">无需注册或上传云端，即可开始本地整理。</p>
@@ -205,7 +205,7 @@
                   <th scope="row" class="p-gutter-md font-title text-title-md text-light-on-surface align-top">删除安全</th>
                   <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">快速滑动容易误删，且没有复核队列</td>
                   <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">滚动时容易丢失多选状态</td>
-                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface bg-light-secondary-container/20 align-top">复核队列 + 即时撤销 + 30 天 iOS「最近删除」兜底</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface bg-light-secondary-container/20 align-top">复核队列 + 决定可撤销 + 30 天 iOS 最近删除安全保障</td>
                 </tr>
                 <tr>
                   <th scope="row" class="p-gutter-md font-title text-title-md text-light-on-surface align-top">存储占用</th>
@@ -262,11 +262,11 @@
               <!-- GEO Golden Q2 -->
               <details open data-cat="privacy" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. 如果我误滑删了重要的照片会怎样？</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. 如果我误把重要的照片标记为待删除会怎样？</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">你可以随时点击「撤销」，被标记的照片在最终确认前会一直保留在复核队列中。即使已经确认，删除的项目也会进入 iOS「最近删除」相册并保留 30 天，你随时可以恢复。</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">排队中的决定在执行前可以撤销，被标记的照片也会先停留在复核队列里等你最终确认。即便确认之后，删掉的照片也会进入 iOS「最近删除」相册保留 30 天，随时可以找回。</p>
                 </div>
               </details>
 
@@ -332,7 +332,7 @@
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">免费版包含核心的相册整理、清理与撤销功能，每天可免费整理  <span data-config="FREE_QUOTA">100 张照片</span>。订阅 MeowStash Plus 后，在订阅有效期内取消每日上限（<span data-config="PREMIUM_QUOTA">每天不限张数</span>），通过 Apple In-App Purchase 购买，并可一键恢复购买。Plus 的价格为每月 $3.99、每 3 个月 $9.99 或每年 $24.99（美国区 App Store 美元价格）；不提供买断选项。</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">免费版包含相册整理、清理和撤销队列的功能，每天免费额度为 <span data-config="FREE_QUOTA">100 张照片</span>。订阅 MeowStash Plus 后，在订阅有效期内取消每日上限（<span data-config="PREMIUM_QUOTA">每天不限张数</span>），通过 Apple In-App Purchase 购买，并可一键恢复购买。Plus 的价格为每月 $3.99、每 3 个月 $9.99 或每年 $24.99（美国区 App Store 美元价格）；不提供买断选项。</p>
                 </div>
               </details>
 
@@ -354,7 +354,7 @@
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">只有你保留或移入相册的照片才计入每日额度；浏览和删除都不会消耗额度。撤销某个操作后，该照片不再计入已整理数量，额度自然返还。额度在本地时区的午夜重置，每个新的自然日都会重新开始。</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">只有你保留或归入相册的照片才计入每日额度；浏览和删除从不消耗额度。撤销一个排队中的决定会把那张照片退回额度，因为它不再是已结算的状态。额度在本地时区的午夜重置，每个自然日都重新开始。</p>
                 </div>
               </details>
 
@@ -454,7 +454,7 @@
               <div class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/zh-cn/compare/</span>
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash vs. Swipewipe 与 Slidebox</h3>
-                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">在相册整理、撤销安全与定价透明度上的客观对比。</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">客观对比相册整理、复核队列安全性和价格透明度。</p>
               </div>
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">查看对比 →</span>
             </a>
@@ -484,7 +484,7 @@
       <section class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-section">
         <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
           <div class="flex items-center gap-gutter-md">
-            <img src="assets/img/mascot-scarf.png" alt="MeowStash scarf cat greeting" class="w-16 h-16 object-contain shrink-0">
+            <picture><source srcset="assets/img/mascot-scarf.webp" type="image/webp"><img src="assets/img/mascot-scarf.png" alt="MeowStash scarf cat greeting" class="w-16 h-16 object-contain shrink-0" width="360" height="284"></picture>
             <div class="flex flex-col gap-gutter-xs">
               <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">还需要帮助？</h2>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">查看我们的定价与额度说明、在 issue 页面反馈问题，或联系 MeowStash 支持团队。</p>
@@ -510,7 +510,7 @@
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
         <div class="md:col-span-4 flex flex-col gap-gutter-sm">
           <div class="flex items-center gap-gutter-sm">
-            <img src="assets/img/app-icon-1024.png" alt="MeowStash icon" class="w-8 h-8 rounded-sm object-cover">
+            <picture><source srcset="assets/img/app-icon-1024.webp" type="image/webp"><img src="assets/img/app-icon-1024.png" alt="MeowStash icon" class="w-8 h-8 rounded-sm object-cover" width="1024" height="1024"></picture>
             <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash</span>
           </div>
           <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">

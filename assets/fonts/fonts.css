@@ -5,8 +5,8 @@
   font-family: 'Material Symbols Outlined';
   font-style: normal;
   font-weight: 100 700;
-  font-display: block;
-  src: url(material-symbols-material-symbols-outlined-100-700-fallback.woff2) format('woff2');
+  font-display: swap;
+  src: url(material-symbols-outlined-subset.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Instrument Sans';

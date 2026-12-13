@@ -84,7 +84,7 @@
     <header class="sticky top-0 z-40 bg-light-surface/90 backdrop-blur-md border-b border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
         <a href="../home-en/MeowStashHome.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
-          <img src="assets/img/app-icon-1024.png" alt="MeowStash blue-black cat app icon" class="w-9 h-9 rounded-sm object-cover shadow-sm">
+          <picture><source srcset="assets/img/app-icon-1024.webp" type="image/webp"><img src="assets/img/app-icon-1024.png" alt="MeowStash blue-black cat app icon" class="w-9 h-9 rounded-sm object-cover shadow-sm" width="1024" height="1024"></picture>
           <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash</span>
         </a>
 
@@ -134,7 +134,7 @@
               </span>
               <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
-                <span data-design-text-token="label-md">Instant Undo &amp; Queue</span>
+                <span data-design-text-token="label-md">Cancel &amp; Queue</span>
               </span>
               <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers_clear</span>
@@ -150,7 +150,7 @@
           <div class="lg:col-span-4 flex justify-start lg:justify-end">
             <div class="p-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md max-w-sm w-full">
               <div class="flex items-center gap-gutter-md">
-                <img src="assets/img/mascot-scarf.png" alt="MeowStash blue-black cat peeking" class="w-14 h-14 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant object-contain p-1.5 shrink-0">
+                <picture><source srcset="assets/img/mascot-scarf.webp" type="image/webp"><img src="assets/img/mascot-scarf.png" alt="MeowStash blue-black cat peeking" class="w-14 h-14 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant object-contain p-1.5 shrink-0" width="360" height="284"></picture>
                 <div class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No Account Required</span>
                   <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Start sorting locally without sign-up walls or cloud uploads.</p>
@@ -205,7 +205,7 @@
                   <th scope="row" class="p-gutter-md font-title text-title-md text-light-on-surface align-top">Deletion Safety</th>
                   <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Fast swipes risk accidental deletion without a review queue</td>
                   <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Easy to lose multi-selection state while scrolling</td>
-                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface bg-light-secondary-container/20 align-top">Review queue + instant Undo + 30-day iOS Recently Deleted safety</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface bg-light-secondary-container/20 align-top">Review queue + cancellable decisions + 30-day iOS Recently Deleted safety</td>
                 </tr>
                 <tr>
                   <th scope="row" class="p-gutter-md font-title text-title-md text-light-on-surface align-top">Storage Footprint</th>
@@ -262,11 +262,11 @@
               <!-- GEO Golden Q2 -->
               <details open data-cat="privacy" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. What happens if I accidentally swipe to delete an important photo?</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. What happens if I accidentally mark an important photo for deletion?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">You can tap Undo at any time, and marked photos stay in a review queue before final confirmation. Even after confirmation, deleted items go to your iOS &#34;Recently Deleted&#34; album for 30 days so you can recover them anytime.</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">You can cancel a queued decision before you run it, and marked photos stay in a review queue before final confirmation. Even after confirmation, deleted items go to your iOS &#34;Recently Deleted&#34; album for 30 days so you can recover them anytime.</p>
                 </div>
               </details>
 
@@ -332,7 +332,7 @@
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">The Free tier includes core album sorting, cleanup, and Undo functionality with a free daily quota of <span data-config="FREE_QUOTA">100 photos per day</span>. MeowStash Plus removes that daily cap for as long as the subscription is active (<span data-config="PREMIUM_QUOTA">unlimited photos per day</span>) and is purchased via Apple In-App Purchase with one-tap Restore Purchases. Plus is $3.99 per month, $9.99 for 3 months, or $24.99 per year (US App Store prices in USD); there is no lifetime purchase.</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">The Free tier includes core album sorting, cleanup, and queue cancellation with a free daily quota of <span data-config="FREE_QUOTA">100 photos per day</span>. MeowStash Plus removes that daily cap for as long as the subscription is active (<span data-config="PREMIUM_QUOTA">unlimited photos per day</span>) and is purchased via Apple In-App Purchase with one-tap Restore Purchases. Plus is $3.99 per month, $9.99 for 3 months, or $24.99 per year (US App Store prices in USD); there is no lifetime purchase.</p>
                 </div>
               </details>
 
@@ -354,7 +354,7 @@
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Only photos you keep or move into an album count towards the daily quota; browsing and deleting never consume it. Undoing a decision returns that photo to the quota, because it is no longer settled. The allowance resets at midnight in your local time zone, so each new calendar day starts fresh.</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Only photos you keep or move into an album count towards the daily quota; browsing and deleting never consume it. Cancelling a queued decision returns that photo to the quota, because it is no longer settled. The allowance resets at midnight in your local time zone, so each new calendar day starts fresh.</p>
                 </div>
               </details>
 
@@ -454,7 +454,7 @@
               <div class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/compare/</span>
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash vs. Swipewipe &amp; Slidebox</h3>
-                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Objective comparison on album sorting, undo safety, and pricing transparency.</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Objective comparison on album sorting, review-queue safety, and pricing transparency.</p>
               </div>
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Read comparison →</span>
             </a>
@@ -484,7 +484,7 @@
       <section class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-section">
         <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
           <div class="flex items-center gap-gutter-md">
-            <img src="assets/img/mascot-scarf.png" alt="MeowStash scarf cat greeting" class="w-16 h-16 object-contain shrink-0">
+            <picture><source srcset="assets/img/mascot-scarf.webp" type="image/webp"><img src="assets/img/mascot-scarf.png" alt="MeowStash scarf cat greeting" class="w-16 h-16 object-contain shrink-0" width="360" height="284"></picture>
             <div class="flex flex-col gap-gutter-xs">
               <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Still need help?</h2>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Check our Pricing &amp; Quota States, report a problem on our issue tracker, or reach out to MeowStash Support.</p>
@@ -510,7 +510,7 @@
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
         <div class="md:col-span-4 flex flex-col gap-gutter-sm">
           <div class="flex items-center gap-gutter-sm">
-            <img src="assets/img/app-icon-1024.png" alt="MeowStash icon" class="w-8 h-8 rounded-sm object-cover">
+            <picture><source srcset="assets/img/app-icon-1024.webp" type="image/webp"><img src="assets/img/app-icon-1024.png" alt="MeowStash icon" class="w-8 h-8 rounded-sm object-cover" width="1024" height="1024"></picture>
             <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash</span>
           </div>
           <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">

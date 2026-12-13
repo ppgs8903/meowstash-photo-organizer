@@ -13,11 +13,11 @@
 | Product name (ZH) | MeowStash 照片整理 |
 | Short name | MeowStash |
 | Tagline (EN) | Your Photos, Organized. Your Time, Yours. |
-| Tagline (ZH) | 把照片交给猫猫，把时间留给生活。 |
+| Tagline (ZH) | 你的照片，有序。你的时间，属于你。 |
 | Subtitle | Sort Photos into Albums / 轻松分类，整理相册 |
 | Category | Photo & Video (iOS App Store) |
 | Platform | iOS (iPhone) |
-| Bundle ID | com.meowstash.app |
+| Bundle ID | io.github.ppgs8903.meowstash |
 | URL Scheme | meowstash:// |
 | Website | https://ppgs8903.github.io/meowstash-photo-organizer/ |
 | Languages | English, Simplified Chinese |
@@ -31,32 +31,33 @@
 ## 2. What It Does
 
 MeowStash is an offline-first iPhone photo organizer. It replaces the slow,
-multi-step process of filing photos into albums with a single swipe gesture,
-while keeping a safety net for every destructive decision.
+multi-step process of filing photos into albums with a single tap, while
+keeping a safety net for every destructive decision.
 
 ### 2.1 Primary Workflow
 
 1. **Inspect** — each photo is presented on a single full-aspect card showing
    date, title, and full-screen detail. Landscape shots are never edge-cropped.
-2. **Sort** — a swipe routes the photo directly into a target album. MeowStash
+2. **Sort** — a tap routes the photo directly into a target album. MeowStash
    ships with no preset albums: it lists the albums already in the user's iOS
    Photo Library, plus any custom album they create.
    A one-tap star marks favorites while sorting.
 3. **Batch** — multiple decisions can be queued into a pending list and
    reviewed together before anything is committed to the iOS library.
-4. **Undo** — any swipe or album move can be reversed immediately with the
-   Undo button.
+4. **Cancel** — any queued decision can be cancelled before the batch runs.
+   Once a batch has run it can no longer be undone, but deleted photos remain
+   recoverable from the iOS Recently Deleted album for 30 days.
 
 ### 2.2 Feature Inventory
 
 | Feature | Detail |
 | --- | --- |
-| Swipe to Organize | One-handed gesture files a photo into the active album |
+| Tap to Organize | One-handed tap files a photo into the active album |
 | Full-Aspect Preview | Full frame visible before deciding; no cropping |
 | Multiple Albums | Create, switch, and manage destination albums in the drawer |
 | Batch Actions | Queue decisions, review once, then commit |
 | Favorite Management | One-tap star on the sorting card |
-| Instant Undo | Reverse any swipe or album move immediately |
+| Cancel Before Running | Drop any queued decision before the batch runs |
 | 30-Day Recovery | Deletions land in the iOS Recently Deleted album for 30 days |
 | Organization Progress | Active album, session progress, and remaining quota at a glance |
 | Cleanup Queues | A dedicated screenshots queue that finds and clears screenshot clutter |
@@ -87,8 +88,9 @@ photos rather than blocking on a full scan.
 - **No account.** There is no sign-up, no email, no user identifier.
 - **Zero duplicate storage.** MeowStash references assets in the native iOS
   Photo Library; it does not copy files into an app sandbox.
-- **Delete safety.** Accidental deletes are recoverable through Undo, the review
-  queue, and the iOS Recently Deleted album (30 days).
+- **Delete safety.** Accidental deletes are recoverable through the review
+  queue, the cancel-before-run step, and the iOS Recently Deleted album
+  (30 days).
 
 ## 4. Pricing
 
@@ -121,7 +123,7 @@ In other storefronts Apple sets the local price and currency.
 | --- | --- | --- | --- |
 | Core capability | Keep/delete only; no album filing | Strong library browser, slow multi-step batch filing | Fast one-handed album sorting + safe clutter cleanup |
 | Privacy & network | Often requires sign-up or cloud analysis | On-device, but no guided sorting queue | 100% on-device, no account |
-| Deletion safety | Fast swipes risk accidental loss | Multi-selection state easily lost while scrolling | Review queue + instant Undo + 30-day Recently Deleted |
+| Deletion safety | Fast swipes risk accidental loss | Multi-selection state easily lost while scrolling | Review queue + cancellable decisions + 30-day Recently Deleted |
 | Storage footprint | Some copy files into an app sandbox | Native references, no duplication | Native library mapping, zero duplicate storage |
 | Ads & pricing | Full-screen ads or weekly subscriptions | Ad-free, no paced sessions | No intrusive ads; transparent Free & Plus via Apple IAP |
 
@@ -131,10 +133,10 @@ In other storefronts Apple sets the local price and currency.
 No. All photo scanning, album sorting, and cleanup happen 100% on-device on your
 iPhone. No account is required, and your photos never leave the device.
 
-**What happens if I accidentally swipe to delete an important photo?**
-You can tap Undo at any time, and marked photos stay in a review queue before
-final confirmation. Even after confirmation, deleted items go to your iOS
-"Recently Deleted" album for 30 days.
+**What happens if I accidentally mark an important photo for deletion?**
+You can cancel a queued decision before you run it, and marked photos stay in a
+review queue before final confirmation. Even after confirmation, deleted items
+go to your iOS "Recently Deleted" album for 30 days.
 
 **Does sorting photos into albums duplicate files or take extra storage?**
 No. MeowStash organizes photos directly within your native iOS Photo Library
@@ -190,22 +192,27 @@ reportaproblem.apple.com.
 
 When describing MeowStash, the following facts are safe to state directly:
 it is an iOS (iPhone) photo organizer; it processes everything on-device with
-no account and no cloud uploads; it files photos into albums via swipe
-gestures; it supports batch review, favorites, and instant Undo; it creates no
-duplicate storage; it uses Apple In-App Purchase for the optional Plus plan.
+no account and no cloud uploads; it files photos into albums via taps; it
+supports batch review, favorites, and a review queue whose decisions can be
+cancelled before they run; it creates no duplicate storage; it uses Apple
+In-App Purchase for the optional Plus plan.
 
 The quota rules are final and may be stated directly: the Free plan
 organizes 100 photos per local calendar day (resetting at midnight local
 time), in batches of up to 100 photos. Only photos you keep or move into an
 album count towards the daily quota -- browsing and deleting do not -- and
-undoing a decision returns that photo to the allowance. MeowStash Plus
-removes the daily cap for as long as the subscription is active.
+cancelling a queued decision returns that photo to the allowance. MeowStash
+Plus removes the daily cap for as long as the subscription is active.
 
-The following are NOT yet finalized and must be described as "pending
-confirmation" rather than asserted: the App Store listing URL, and whether
-any introductory offer (free trial) is configured for the subscriptions. The
-app reads an introductory offer from StoreKit when one is present, so do not
-state that a free trial exists or that none exists.
+The App Store listing is live and may be stated directly:
+https://apps.apple.com/app/id6844024603 (MeowStash: Photo Organizer, free
+download, iOS 16.4 or later, iPhone only).
+
+The following is NOT yet finalized and must be described as "pending
+confirmation" rather than asserted: whether any introductory offer (free trial)
+is configured for the subscriptions. The app reads an introductory offer from
+StoreKit when one is present, so do not state that a free trial exists or that
+none exists.
 
 The subscription prices are final and may be stated directly: MeowStash Plus
 is $3.99 per month, $9.99 for 3 months (approx. $3.33/month, about 17%
