@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeowStash: Photo Organizer — Sort iPhone Photos into Albums</title>
+  <meta name="description" content="Your Photos, Organized. Your Time, Yours. MeowStash is an iOS photo organizer app with swipe sorting, multiple albums, batch actions, and instant undo.">
+  <link rel="canonical" href="https://meowstash.com/en/">
+  <link rel="alternate" hreflang="en" href="https://meowstash.com/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://meowstash.com/zh-cn/">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: "Instrument Sans", "PingFang SC", "Noto Sans SC", sans-serif; }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-safe-float { animation: none !important; transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header Shell -->
+    <header class="sticky top-0 z-40 bg-light-surface/90 backdrop-blur-md border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <picture><source srcset="assets/img/app-icon-1024.webp" type="image/webp"><img src="assets/img/app-icon-1024.png" alt="MeowStash blue-black cat app icon" class="w-9 h-9 rounded-sm object-cover shadow-sm" width="1024" height="1024"></picture>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Features</a>
+          <a href="../pricing-en/MeowStashPricing.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Pricing</a>
+          <a href="#faq" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">FAQ</a>
+          <a href="#download" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Download</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#zh-cn" lang="zh-CN" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change min-h-[40px]">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">EN / 中文</span>
+          </a>
+          <a href="#download" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs min-h-[40px] px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">phone_iphone</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Get iOS App</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <section class="relative overflow-hidden bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_library</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Buyer's Guide</span>
+            </span>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Best Photo Organizer Apps for iPhone: How to Choose</h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              Swipe cleaners, album organizers and Apple Photos all solve a different problem. This guide breaks down what each type does well, what to check before you download, and where MeowStash fits.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#download" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-mascot-ink text-light-on-primary shadow-md transition-colors duration-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Download on the App Store</span>
+              </a>
+
+              <a href="/compare/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">See the full comparison</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 relative flex items-center justify-center py-gutter-lg">
+            <img src="assets/img/screen-sort.png" alt="MeowStash sorting iPhone photos into albums" class="w-full max-w-[340px] rounded-xl object-contain">
+          </div>
+        </div>
+      </section>
+      <section class="bg-light-surface-container-low border-b border-light-outline-variant py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">THREE CATEGORIES</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">There are three kinds of photo apps for iPhone</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Before comparing features, decide which job you are hiring the app for: freeing up storage, filing memories into albums, or both.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">delete</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Swipe cleaners</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Apps like Swipewipe and Slidebox are built to clear clutter fast: swipe to keep, swipe to delete. Excellent at culling, lighter on album filing.</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">folder</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Album organizers</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Built for the other half of the job: filing thousands of photos into albums you will actually open again. MeowStash belongs in this category.</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">photo_library</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Apple Photos (built-in)</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">A solid library browser with Recently Deleted safety, but filing into albums is still manual, one photo at a time.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">AT A GLANCE</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">What each option is actually good at</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              A quick, honest side-by-side. Feature details were checked against each app's App Store page in December 2026.
+            </p>
+          </div>
+          
+          <div class="overflow-x-auto rounded-xl border border-light-outline-variant bg-light-surface-container-lowest shadow-sm">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th scope="col" class="p-gutter-md font-label text-label-md text-light-on-surface-variant">App or type</th>
+                  <th scope="col" class="p-gutter-md font-label text-label-md text-light-on-surface-variant">Best at</th>
+                  <th scope="col" class="p-gutter-md font-label text-label-md text-light-on-surface-variant">How you sort</th>
+                  <th scope="col" class="p-gutter-md font-label text-label-md text-light-on-surface-variant">What to check</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <th scope="row" class="p-gutter-md font-title text-title-md text-light-on-surface align-top">Swipe cleaners (Swipewipe, Slidebox)</th>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface bg-light-secondary-container/20 align-top">Freeing up storage quickly</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Swipe to keep or delete; Slidebox also files photos into albums with a single tap</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Where deleted photos end up, and what the subscription costs after the free tier</td></tr><tr>
+                  <th scope="row" class="p-gutter-md font-title text-title-md text-light-on-surface align-top">Album organizers (MeowStash)</th>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface bg-light-secondary-container/20 align-top">Filing a large library into albums</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Tap each photo into Travel, Family, Friends or your own albums, with a review queue before anything is written</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">That it works on-device and never copies your files</td></tr><tr>
+                  <th scope="row" class="p-gutter-md font-title text-title-md text-light-on-surface align-top">Apple Photos (built-in)</th>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface bg-light-secondary-container/20 align-top">Browsing and sharing what you already have</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">Manual, one photo at a time</td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-on-surface-variant align-top">No batch workflow — filing thousands of photos takes a long time</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">HOW TO CHOOSE</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Five questions to ask before you download</h2>
+          </div>
+          <ol class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <li class="flex flex-col gap-gutter-xs p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">STEP 1</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">What is the actual goal?</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Deleting near-duplicates and filing memories into albums are two different jobs. Pick the app built for yours.</p>
+            </li>
+
+            <li class="flex flex-col gap-gutter-xs p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">STEP 2</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">What happens to a photo you delete?</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Look for the 30-day Recently Deleted safety net instead of permanent deletion on the spot.</p>
+            </li>
+
+            <li class="flex flex-col gap-gutter-xs p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">STEP 3</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Does anything leave the device?</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">If an app needs an account or uploads thumbnails to a server, your library is no longer private by default.</p>
+            </li>
+
+            <li class="flex flex-col gap-gutter-xs p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">STEP 4</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Will it duplicate my storage?</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Some tools copy photos into their own sandbox. An organizer should reference the files you already have.</p>
+            </li>
+
+            <li class="flex flex-col gap-gutter-xs p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">STEP 5</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">What does it cost after the free tier?</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Free downloads usually hide daily quotas or subscriptions. Check the real price before you rely on the app.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">WHERE MEOWSTASH FITS</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Built for the filing job, not the deleting job</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              MeowStash is the app in this guide made for sorting a messy camera roll into albums — with as little risk as possible.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">checklist</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Tap to file, with a review queue</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Every decision is queued and shown back to you before it is written, and any queued decision can be cancelled.</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">cloud_off</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Nothing leaves your iPhone</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">No account, no server, no uploads. Sorting works in airplane mode, with or without iCloud.</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">folder</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Zero extra storage</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Photos are referenced in the native iOS Photo Library, never copied, so organizing costs no duplicate storage.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">FAQ</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Choosing a photo organizer, answered</h2>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+              <details class="group p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+                <summary class="flex items-start justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface">
+                  <span>What is the best photo organizer app for iPhone?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm">It depends on the job. For deleting clutter fast, a swipe cleaner like Swipewipe or Slidebox is hard to beat. For filing a large library into albums, look for an organizer with a batch workflow. MeowStash is built for that second job, entirely on-device.</p>
+              </details>
+
+              <details class="group p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+                <summary class="flex items-start justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface">
+                  <span>Are photo organizer apps safe to use?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm">Check two things: whether deletions go through the 30-day Recently Deleted album, and whether a decision can be reviewed before it runs. MeowStash queues every decision and lets you cancel it before it is executed.</p>
+              </details>
+
+              <details class="group p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+                <summary class="flex items-start justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface">
+                  <span>Do I need to pay for a photo organizer?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm">Every app in this guide is free to download; the difference is what the free tier allows. MeowStash includes a free daily quota, with an optional Plus subscription at $3.99 per month, $9.99 per 3 months or $24.99 per year.</p>
+              </details>
+
+              <details class="group p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+                <summary class="flex items-start justify-between gap-gutter-md cursor-pointer font-title text-title-md text-light-on-surface">
+                  <span>Does MeowStash upload my photos?</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">expand_more</span>
+                </summary>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm">No. Indexing and sorting happen on your iPhone. There is no account and no server that receives your photos, so the app works fully offline.</p>
+              </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-section">
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <img src="assets/img/mascot-scarf.png" alt="MeowStash scarf cat greeting" class="w-16 h-16 object-contain shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Ready to file your camera roll into albums?</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Free to download with a free daily quota. No account, no cloud.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <a href="/compare/" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Compare apps</span>
+            </a>
+            <a href="#download" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Get iOS App</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+<footer class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <picture><source srcset="assets/img/app-icon-1024.webp" type="image/webp"><img src="assets/img/app-icon-1024.png" alt="MeowStash icon" class="w-8 h-8 rounded-sm object-cover" width="1024" height="1024"></picture>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Your Photos, Organized. Your Time, Yours.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1">Product</span>
+          <a href="#features" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Features</a>
+          <a href="../pricing-en/MeowStashPricing.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Pricing &amp; Plans</a>
+          <a href="#faq" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">FAQ &amp; Help Center</a>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1">Legal, Trust &amp; Support</span>
+          <a href="#privacy" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Privacy Policy</a>
+          <a href="#terms" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Terms of Use &amp; EULA</a>
+          <a href="#subscription-terms" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Subscription &amp; Refund Policy</a>
+          <a href="mailto:cypher8903@protonmail.com" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Support</a>
+          <a href="https://github.com/ppgs8903/meowstash-photo-organizer/issues" rel="noopener" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Report an Issue</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const MEOWSTASH_CONFIG = {
+      FREE_QUOTA: "100 photos / day",
+      PREMIUM_QUOTA: "Unlimited",
+      DAILY_LIMIT: "100 photos per local day",
+      SESSION_LIMIT: "100 photos per batch",
+      FREE_TRIAL_DAYS: "Shown in the app",
+      SUBSCRIPTION_PRICE_MONTHLY: "$3.99",
+      SUBSCRIPTION_PRICE_QUARTERLY: "$9.99",
+      SUBSCRIPTION_PRICE_YEARLY: "$24.99",
+      APP_STORE_URL: "https://apps.apple.com/app/id6844024603"
+    };
+    document.querySelectorAll("[data-config]").forEach(function (el) {
+      var key = el.getAttribute("data-config");
+      if (MEOWSTASH_CONFIG[key]) { el.textContent = MEOWSTASH_CONFIG[key]; }
+    });
+  </script>
+
+
+<script>
+    const MEOWSTASH_CONFIG = {
+      FREE_QUOTA: "100 photos / day",
+      PREMIUM_QUOTA: "Unlimited",
+      DAILY_LIMIT: "100 photos per local day",
+      SESSION_LIMIT: "100 photos per batch",
+      FREE_TRIAL_DAYS: "Shown in the app",
+      SUBSCRIPTION_PRICE_MONTHLY: "$3.99",
+      SUBSCRIPTION_PRICE_QUARTERLY: "$9.99",
+      SUBSCRIPTION_PRICE_YEARLY: "$24.99",
+      APP_STORE_URL: "https://apps.apple.com/app/id6844024603"
+    };
+    document.querySelectorAll("[data-config]").forEach(function (el) {
+      var key = el.getAttribute("data-config");
+      if (MEOWSTASH_CONFIG[key]) { el.textContent = MEOWSTASH_CONFIG[key]; }
+    });
+  </script>
+
+
+
+</body></html>
