@@ -37,7 +37,7 @@ SRC = ROOT / "src"
 DIST = ROOT / "dist"
 ASSETS = ROOT / "assets"
 
-SITE = "https://ppgs8903.github.io/meowstash-photo-organizer"
+SITE = "https://meowstash.online"
 BASE = "/meowstash-photo-organizer"
 
 # --- page registry -------------------------------------------------------

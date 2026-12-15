@@ -1,4 +1,4 @@
-# MeowStash - https://ppgs8903.github.io/meowstash-photo-organizer/
+# MeowStash - https://meowstash.online/
 # Static site on GitHub Pages. All content is indexable.
 
 User-agent: *
@@ -56,4 +56,4 @@ Allow: /
 User-agent: Diffbot
 Allow: /
 
-Sitemap: https://ppgs8903.github.io/meowstash-photo-organizer/sitemap.xml
+Sitemap: https://meowstash.online/sitemap.xml

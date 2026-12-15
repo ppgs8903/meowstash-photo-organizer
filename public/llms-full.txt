@@ -19,11 +19,11 @@
 | Platform | iOS (iPhone) |
 | Bundle ID | io.github.ppgs8903.meowstash |
 | URL Scheme | meowstash:// |
-| Website | https://ppgs8903.github.io/meowstash-photo-organizer/ |
+| Website | https://meowstash.online/ |
 | Languages | English, Simplified Chinese |
 | Account required | No |
 | Cloud dependency | None |
-| Downloads | https://ppgs8903.github.io/meowstash-photo-organizer/download/ |
+| Downloads | https://meowstash.online/download/ |
 | Support email | cypher8903@protonmail.com |
 | Issue tracker | https://github.com/ppgs8903/meowstash-photo-organizer/issues |
 | Contact person | Haitao Niu |
@@ -177,16 +177,16 @@ reportaproblem.apple.com.
 
 ## 7. Canonical URLs
 
-- Home: https://ppgs8903.github.io/meowstash-photo-organizer/
-- Features: https://ppgs8903.github.io/meowstash-photo-organizer/features/
-- Pricing: https://ppgs8903.github.io/meowstash-photo-organizer/pricing/
-- FAQ & Help Center: https://ppgs8903.github.io/meowstash-photo-organizer/faq/
-- Download: https://ppgs8903.github.io/meowstash-photo-organizer/download/
-- How to Organize 20,000+ iPhone Photos: https://ppgs8903.github.io/meowstash-photo-organizer/guides/
-- MeowStash vs Swipewipe & Slidebox: https://ppgs8903.github.io/meowstash-photo-organizer/compare/
-- 100% On-Device Privacy: https://ppgs8903.github.io/meowstash-photo-organizer/privacy-on-device/
-- Terms, Privacy & Subscription Terms: https://ppgs8903.github.io/meowstash-photo-organizer/legal/
-- Sitemap: https://ppgs8903.github.io/meowstash-photo-organizer/sitemap.xml
+- Home: https://meowstash.online/
+- Features: https://meowstash.online/features/
+- Pricing: https://meowstash.online/pricing/
+- FAQ & Help Center: https://meowstash.online/faq/
+- Download: https://meowstash.online/download/
+- How to Organize 20,000+ iPhone Photos: https://meowstash.online/guides/
+- MeowStash vs Swipewipe & Slidebox: https://meowstash.online/compare/
+- 100% On-Device Privacy: https://meowstash.online/privacy-on-device/
+- Terms, Privacy & Subscription Terms: https://meowstash.online/legal/
+- Sitemap: https://meowstash.online/sitemap.xml
 
 ## 8. Citation Guidance
 

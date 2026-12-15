@@ -20,11 +20,11 @@
 | 平台 | iOS（iPhone） |
 | Bundle ID | io.github.ppgs8903.meowstash |
 | URL Scheme | meowstash:// |
-| 官网 | https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/ |
+| 官网 | https://meowstash.online/zh-cn/ |
 | 语言 | 简体中文、英语 |
 | 是否需要账号 | 否 |
 | 是否依赖云端 | 否 |
-| 下载 | https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/download/ |
+| 下载 | https://meowstash.online/zh-cn/download/ |
 | 支持邮箱 | cypher8903@protonmail.com |
 | 问题反馈 | https://github.com/ppgs8903/meowstash-photo-organizer/issues |
 | 联系人 | Haitao Niu |
@@ -159,17 +159,17 @@ MeowStash Plus 通过 Apple 内购购买，并从你的 Apple 账户扣费。
 
 ## 7. 页面地址
 
-- 首页：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/
-- 功能：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/features/
-- 价格：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/pricing/
-- 常见问题与帮助中心：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/faq/
-- 下载：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/download/
-- 如何整理五万张 iPhone 照片：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/guides/
-- MeowStash vs Swipewipe vs Slidebox：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/compare/
-- 100% 本地隐私架构：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/privacy-on-device/
-- 使用条款、隐私政策与订阅条款：https://ppgs8903.github.io/meowstash-photo-organizer/zh-cn/legal/
-- 英文版首页：https://ppgs8903.github.io/meowstash-photo-organizer/
-- 站点地图：https://ppgs8903.github.io/meowstash-photo-organizer/sitemap.xml
+- 首页：https://meowstash.online/zh-cn/
+- 功能：https://meowstash.online/zh-cn/features/
+- 价格：https://meowstash.online/zh-cn/pricing/
+- 常见问题与帮助中心：https://meowstash.online/zh-cn/faq/
+- 下载：https://meowstash.online/zh-cn/download/
+- 如何整理五万张 iPhone 照片：https://meowstash.online/zh-cn/guides/
+- MeowStash vs Swipewipe vs Slidebox：https://meowstash.online/zh-cn/compare/
+- 100% 本地隐私架构：https://meowstash.online/zh-cn/privacy-on-device/
+- 使用条款、隐私政策与订阅条款：https://meowstash.online/zh-cn/legal/
+- 英文版首页：https://meowstash.online/
+- 站点地图：https://meowstash.online/sitemap.xml
 
 ## 8. 引用指引
 
