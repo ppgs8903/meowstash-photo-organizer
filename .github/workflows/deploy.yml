@@ -43,8 +43,19 @@ jobs:
           # Analytics is optional: without an id the build simply ships no
           # tracker, and the site keeps working.
           ANALYTICS_WEBSITE_ID: ${{ secrets.ANALYTICS_WEBSITE_ID }}
+          # The Google tag is optional in the same way. The Ads id is
+          # what lets Google Ads report on the traffic it sent; the
+          # GA4 id is for Analytics. The conversion label is the label
+          # of the Ads conversion action that fires on an App Store
+          # click.
+          GOOGLE_ADS_ID: ${{ vars.GOOGLE_ADS_ID }}
+          GOOGLE_GA4_ID: ${{ vars.GOOGLE_GA4_ID }}
+          GOOGLE_ADS_CONVERSION_LABEL: ${{ vars.GOOGLE_ADS_CONVERSION_LABEL }}
 
       - name: Verify output
+        env:
+          GOOGLE_ADS_ID: ${{ vars.GOOGLE_ADS_ID }}
+          GOOGLE_GA4_ID: ${{ vars.GOOGLE_GA4_ID }}
         run: |
           # every page of both languages must exist
           for p in "" features pricing faq download guides compare privacy-on-device best-photo-organizer legal; do
@@ -86,7 +97,19 @@ jobs:
           # the analytics client is vendored, never pulled from a CDN
           test -f dist/assets/js/umami.js
           test -f dist/assets/js/analytics.js
+          test -f dist/assets/js/google-analytics.js
           ! grep -rq "cdn.umami.is\|/js/script.js" dist/*.html dist/*/index.html
+          # The Google tag is the one runtime CDN dependency, and only
+          # because gtag.js fetches its own config from Google at runtime
+          # (a vendored copy cannot work). It must be present only when
+          # an id is configured -- a site without an id ships no Google
+          # tag at all.
+          if grep -rq "googletagmanager.com" dist/; then
+            test -n "$GOOGLE_ADS_ID$GOGLE_GA4_ID" || { echo "google tag present without an id"; exit 1; }
+            grep -rq "googletagmanager.com" dist/*.html || { echo "google tag not on every page"; exit 1; }
+          else
+            test -z "$GOOGLE_ADS_ID$GOGLE_GA4_ID" || { echo "google id set but no tag in output"; exit 1; }
+          fi
           # every real page must carry a JSON-LD block and exactly one <h1>
           # (the Search Console verification token is not a page, so it is
           #  skipped -- it is a flat file with no markup to check)

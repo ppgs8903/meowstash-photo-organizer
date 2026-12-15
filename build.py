@@ -24,6 +24,7 @@ Every internal URL is rewritten to the absolute GitHub Pages path
 crawlers and search engines resolve them without guessing.
 """
 
+import json
 import os
 import re
 import shutil
@@ -321,6 +322,82 @@ def inject_llms_links(html: str, out_name: str, lang: str) -> str:
     return html[:insert_at] + links + html[insert_at:]
 
 
+def read_google_ids() -> dict:
+    """The Google tag ids, from the environment or google-ids.txt.
+
+    Two ids are supported and both are optional:
+
+    - ``ads``: an Ads tag id (``AW-...``), for campaign conversion
+      tracking. This is the one that lets Google Ads report on the
+      traffic it sent.
+    - ``ga4``: a GA4 measurement id (``G-...``), for Analytics.
+
+    They are read from the environment first (so CI can inject them
+    from secrets) and from a file next to the build script second.
+    Missing ids are simply absent -- the site then ships no Google tag
+    at all, exactly like the Umami block does.
+    """
+    out = {}
+
+    def one(env_name: str) -> str:
+        value = os.environ.get(env_name, "").strip()
+        if value:
+            return value
+        path = ROOT / "google-ids.txt"
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if "=" in line:
+                    key, _, val = line.partition("=")
+                    if key.strip() == env_name:
+                        return val.strip()
+        return ""
+
+    ads = one("GOOGLE_ADS_ID")
+    ga4 = one("GOOGLE_GA4_ID")
+    if ads:
+        out["ads"] = ads
+    if ga4:
+        out["ga4"] = ga4
+    return out
+
+
+def inject_google_tag(html: str, out_name: str) -> str:
+    """Add the Google tag to a built page.
+
+    The tag script itself is served by Google (it cannot be vendored --
+    it fetches its own configuration from Google at runtime), so this
+    is the one runtime CDN dependency on the site. It is only added
+    when an id is configured.
+
+    The ids are written into a small inline config block rather than
+    baked into the vendored script, so changing an id does not require
+    rebuilding the script.
+    """
+    ids = read_google_ids()
+    if not ids:
+        return html
+
+    up = "../" * out_depth(out_name)
+    conversion_label = os.environ.get("GOOGLE_ADS_CONVERSION_LABEL", "").strip()
+
+    config = (
+        "window.__MEOWSTASH_GOOGLE_IDS="
+        + json.dumps(ids, ensure_ascii=False)
+        + ";"
+    )
+    if conversion_label:
+        config += (
+            "window.__MEOWSTASH_GOOGLE_CONVERSION_LABEL="
+            + json.dumps(conversion_label)
+            + ";"
+        )
+
+    block = f"""  <script>{config}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id={ids.get('ads') or ids.get('ga4')}"></script>
+  <script defer src="{up}assets/js/google-analytics.js"></script>"""
+    return html.replace("</body>", block + "\n</body>", 1)
+
+
 def read_website_id() -> str:
     """The Umami website id, from ANALYTICS_WEBSITE_ID or analytics.txt."""
     env = os.environ.get("ANALYTICS_WEBSITE_ID", "").strip()
@@ -532,6 +609,7 @@ def main() -> None:
                 lang=lang,
             )
             html = inject_analytics(html, out_name)
+            html = inject_google_tag(html, out_name)
             html = inject_llms_links(html, out_name, lang)
             out = DIST / out_name
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -553,6 +631,7 @@ def main() -> None:
         lang="en",
     )
     html = inject_analytics(html, "404.html")
+    html = inject_google_tag(html, "404.html")
     (DIST / "404.html").write_text(html, encoding="utf-8")
 
     # sitemap.  <lastmod> is the source file's mtime, so a page that is
@@ -1079,9 +1158,6 @@ def _plain_text(html: str) -> str:
     text = re.sub(r"<[^>]+>", " ", html)
     text = unescape(text)
     return " ".join(text.split())
-
-
-import json
 
 
 def json_str(s: str) -> str:
