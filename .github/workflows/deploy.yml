@@ -54,10 +54,6 @@ jobs:
           GOOGLE_ADS_CONVERSION_LABEL: ${{ vars.GOOGLE_ADS_CONVERSION_LABEL }}
 
       - name: Verify output
-        env:
-          GOOGLE_GTM_ID: ${{ vars.GOOGLE_GTM_ID }}
-          GOOGLE_ADS_ID: ${{ vars.GOOGLE_ADS_ID }}
-          GOOGLE_GA4_ID: ${{ vars.GOOGLE_GA4_ID }}
         run: |
           # every page of both languages must exist
           for p in "" features pricing faq download guides compare privacy-on-device best-photo-organizer legal; do
@@ -107,12 +103,19 @@ jobs:
           # an id is configured -- a site without an id ships no Google
           # tag at all.
           #
+          # The ids are read back from build.py rather than from the
+          # environment: the build resolves them from the environment OR
+          # from google-ids.txt, so asking the environment here would
+          # disagree with what the build actually did. build.py is the
+          # single source of truth for this decision.
+          #
           # Only the HTML is searched: the vendored script mentions the
           # Google CDN in its own comment, so grepping the whole dist/
           # would find it even on a site with no tag.
+          google_ids=$(python3 -c "import json, build; print(json.dumps(build.read_google_ids()))")
           google_pages=$(grep -rl 'googletagmanager.com/gtm' dist/ --include='*.html' | wc -l | tr -d ' ')
           if [ "$google_pages" != "0" ]; then
-            test -n "$GOOGLE_GTM_ID$GOOGLE_ADS_ID$GOOGLE_GA4_ID" || { echo "google tag present without an id"; exit 1; }
+            test "$google_ids" != "{}" || { echo "google tag present without an id"; exit 1; }
             # every real page of both languages must carry the tag. The
             # 404 page counts too (it is a real page a visitor can land
             # on), and the Search Console token does not (it is a flat
@@ -120,7 +123,7 @@ jobs:
             all_pages=$(find dist -name '*.html' ! -name 'google*.html' | wc -l | tr -d ' ')
             test "$google_pages" = "$all_pages" || { echo "google tag on $google_pages of $all_pages pages"; exit 1; }
           else
-            test -z "$GOOGLE_GTM_ID$GOOGLE_ADS_ID$GOOGLE_GA4_ID" || { echo "google id set but no tag in output"; exit 1; }
+            test "$google_ids" = "{}" || { echo "google id set but no tag in output"; exit 1; }
           fi
           # every real page must carry a JSON-LD block and exactly one <h1>
           # (the Search Console verification token is not a page, so it is
