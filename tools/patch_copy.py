@@ -66,10 +66,18 @@ def patch(name: str, index: int, new_en: str, new_zh: str) -> None:
     src_path.write_text("".join(out), encoding="utf-8")
 
     json_path = I18N / name.replace(".html", ".json")
-    tr = json.loads(json_path.read_text(encoding="utf-8"))
+    raw = json_path.read_text(encoding="utf-8")
+    tr = json.loads(raw)
     tr[index] = new_zh
+    # Preserve the file's existing indent so a one-string edit does not
+    # reflow the whole table into an unrelated diff.
+    indent = 1
+    for candidate in (1, 2, 4):
+        if json.dumps(tr, ensure_ascii=False, indent=candidate) + "\n" == raw:
+            indent = candidate
+            break
     json_path.write_text(
-        json.dumps(tr, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        json.dumps(tr, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
     print(f"patched {name}[{index}]")
     print(f"  EN: {new_en}")
     print(f"  ZH: {new_zh}")

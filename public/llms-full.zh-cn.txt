@@ -70,7 +70,7 @@ MeowStash 的免费版可以免费延长额度。用户每天在 App 内签到�
 
 ### 2.4 大型照片库
 
-MeowStash 按时间线和分类以轻量批次索引加载照片。在五万张以上的照片库中依然
+MeowStash 按时间线和分类以轻量批次索引加载照片。在两万张以上的照片库中依然
 保持流畅，不需要等待整库扫描完成。
 
 ## 3. 隐私模型
@@ -80,6 +80,11 @@ MeowStash 按时间线和分类以轻量批次索引加载照片。在五万张�
 - **无需账号。** 没有注册、没有邮箱、没有用户标识。
 - **零重复存储。** MeowStash 引用原生 iOS 照片库中的文件，不把文件复制到 App 沙盒。
 - **删除安全。** 误删可通过复核队列、执行前撤销和 iOS「最近删除」（30 天）找回。
+
+以上描述针对 iOS App。本**官网**会使用无 Cookie 的分析服务记录匿名流量，
+以便判断哪些页面为 App Store 带来访客。它不存储广告标识符、不做广告画像、
+不做跨站标识，尊重 Do Not Track，且不出售或与广告主共享。分析脚本由
+meowstash.online 自身提供，而非第三方 CDN。
 
 ## 4. 价格
 
@@ -129,8 +134,8 @@ MeowStash 按时间线和分类以轻量批次索引加载照片。在五万张�
 大多数滑动清理工具只能保留或删除。MeowStash 把快速的单手相册归档与安全的
 杂项清理结合起来，让你既能整理有意义的回忆，也能释放存储空间。
 
-**MeowStash 能处理五万张以上的大型照片库吗？**
-可以。它按时间线和分类以轻量批次索引加载照片，在五万张以上的照片库中
+**MeowStash 能处理两万张以上的大型照片库吗？**
+可以。它按时间线和分类以轻量批次索引加载照片，在两万张以上的照片库中
 也能流畅开始整理。
 
 **如何把照片整理到多个相册？**
@@ -164,7 +169,7 @@ MeowStash Plus 通过 Apple 内购购买，并从你的 Apple 账户扣费。
 - 价格：https://meowstash.online/zh-cn/pricing/
 - 常见问题与帮助中心：https://meowstash.online/zh-cn/faq/
 - 下载：https://meowstash.online/zh-cn/download/
-- 如何整理五万张 iPhone 照片：https://meowstash.online/zh-cn/guides/
+- 如何整理两万张 iPhone 照片：https://meowstash.online/zh-cn/guides/
 - MeowStash vs Swipewipe vs Slidebox：https://meowstash.online/zh-cn/compare/
 - 100% 本地隐私架构：https://meowstash.online/zh-cn/privacy-on-device/
 - 使用条款、隐私政策与订阅条款：https://meowstash.online/zh-cn/legal/

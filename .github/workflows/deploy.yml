@@ -39,6 +39,10 @@ jobs:
 
       - name: Build static site
         run: python build.py
+        env:
+          # Analytics is optional: without an id the build simply ships no
+          # tracker, and the site keeps working.
+          ANALYTICS_WEBSITE_ID: ${{ secrets.ANALYTICS_WEBSITE_ID }}
 
       - name: Verify output
         run: |
@@ -79,6 +83,10 @@ jobs:
           ! grep -rq "fonts.gstatic.com" dist/
           # no page may reference a dead external image host
           ! grep -rq "googleusercontent.com" dist/
+          # the analytics client is vendored, never pulled from a CDN
+          test -f dist/assets/js/umami.js
+          test -f dist/assets/js/analytics.js
+          ! grep -rq "cdn.umami.is\|/js/script.js" dist/*.html dist/*/index.html
           # every real page must carry a JSON-LD block and exactly one <h1>
           for f in $(find dist -name '*.html'); do
             grep -q 'application/ld+json' "$f" || { echo "no JSON-LD in $f"; exit 1; }

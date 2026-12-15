@@ -249,6 +249,43 @@ def rewrite_links(html: str, out_name: str, lang: str,
     return html
 
 
+def inject_analytics(html: str, out_name: str) -> str:
+    """Append the vendored analytics client to a built page.
+
+    The tracker is loaded from /assets/js/ (vendored, never a runtime CDN)
+    and the config script sets the website id and fires one conversion
+    event: the App Store click.
+
+    The website id is read from a file next to the build script so the
+    deploy pipeline can inject it without touching the page sources. If it
+    is missing the analytics block is skipped entirely -- a site without
+    an id must not ship a tracker that silently sends nowhere.
+    """
+    website_id = read_website_id()
+    if not website_id:
+        return html
+
+    up = "../" * out_depth(out_name)
+    # This mirrors the official Umami snippet, except the script is served
+    # from this domain instead of a CDN (the site ships every asset it
+    # needs). No data-host-url: Umami's default ingest endpoint is used,
+    # which is what the official snippet does.
+    block = f"""  <script defer src="{up}assets/js/umami.js" data-website-id="{website_id}" data-auto-track="true" data-do-not-track="true" data-exclude-search="true" data-exclude-hash="true"></script>
+  <script defer src="{up}assets/js/analytics.js"></script>"""
+    return html.replace("</body>", block + "\n</body>", 1)
+
+
+def read_website_id() -> str:
+    """The Umami website id, from ANALYTICS_WEBSITE_ID or analytics.txt."""
+    env = os.environ.get("ANALYTICS_WEBSITE_ID", "").strip()
+    if env:
+        return env
+    path = ROOT / "analytics.txt"
+    if path.exists():
+        return path.read_text(encoding="utf-8").strip()
+    return ""
+
+
 def upsert_head(html: str, *, title: str, description: str, path: str,
                 jsonld: str, og_image: str, priority: str,
                 lang: str = "en") -> str:
@@ -380,6 +417,10 @@ def main() -> None:
     # copy static assets
     shutil.copytree(ASSETS / "img", DIST / "assets" / "img")
     shutil.copytree(ASSETS / "favicon", DIST / "assets" / "favicon")
+    # The analytics client is vendored, not fetched from a CDN at runtime:
+    # the site ships every asset it needs.
+    if (ASSETS / "js").exists():
+        shutil.copytree(ASSETS / "js", DIST / "assets" / "js")
     fonts = ASSETS / "fonts"
     if not (fonts / "fonts.css").exists():
         raise SystemExit("assets/fonts/fonts.css missing -- run: python3 tools/fetch_fonts.py")
@@ -435,6 +476,7 @@ def main() -> None:
                 priority=META[lang][key]["priority"],
                 lang=lang,
             )
+            html = inject_analytics(html, out_name)
             out = DIST / out_name
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(html, encoding="utf-8")
@@ -454,6 +496,7 @@ def main() -> None:
         priority=META["en"]["home"]["priority"],
         lang="en",
     )
+    html = inject_analytics(html, "404.html")
     (DIST / "404.html").write_text(html, encoding="utf-8")
 
     # sitemap.  <lastmod> is the source file's mtime, so a page that is
@@ -1084,7 +1127,7 @@ def build_jsonld() -> dict:
             _app_node("zh-cn", "download"),
         ),
         "guides": _graph(
-            _breadcrumbs_zh("/zh-cn/guides/", "如何整理五万张 iPhone 照片"),
+            _breadcrumbs_zh("/zh-cn/guides/", "如何整理两万张 iPhone 照片"),
             _app_node("zh-cn", "guides"),
             _faq_page(_page_faq("guides.html", "zh-cn")),
         ),
@@ -1182,7 +1225,7 @@ def build_llms_txt() -> str:
 - [价格]({u('/zh-cn/pricing/')}): 免费版与 Plus 套餐、额度规则
 - [常见问题与帮助中心]({u('/zh-cn/faq/')}): 16 条常见问题与横向对比
 - [下载]({u('/zh-cn/download/')}): App Store 下载与应用预览
-- [如何整理五万张 iPhone 照片]({u('/zh-cn/guides/')}): 大型照片库分步整理教程
+- [如何整理两万张 iPhone 照片]({u('/zh-cn/guides/')}): 大型照片库分步整理教程
 - [MeowStash vs Swipewipe vs Slidebox]({u('/zh-cn/compare/')}): 相册整理、复核队列安全、
   隐私、存储与价格的客观对比
 - [100% 本地隐私架构]({u('/zh-cn/privacy-on-device/')}): 本地照片索引如何做到

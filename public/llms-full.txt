@@ -92,6 +92,13 @@ photos rather than blocking on a full scan.
   queue, the cancel-before-run step, and the iOS Recently Deleted album
   (30 days).
 
+The statements above describe the iOS app. This **website** does record
+anonymous traffic with a cookie-less analytics service, so we can tell which
+pages send visitors to the App Store. It stores no advertising identifier,
+no advertising profile and no cross-site identifier, honours Do Not Track,
+and is never sold or shared with advertisers. The script is served from
+meowstash.online itself, not from a third-party CDN.
+
 ## 4. Pricing
 
 Purchases are handled exclusively by Apple In-App Purchase and billed to the
