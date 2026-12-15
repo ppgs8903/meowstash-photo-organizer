@@ -26,6 +26,13 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+# Google's other AI crawlers (Vertex AI grounding, Google AI surfaces)
+User-agent: Google-CloudVertexBot
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
