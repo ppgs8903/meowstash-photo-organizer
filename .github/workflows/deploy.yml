@@ -88,7 +88,9 @@ jobs:
           test -f dist/assets/js/analytics.js
           ! grep -rq "cdn.umami.is\|/js/script.js" dist/*.html dist/*/index.html
           # every real page must carry a JSON-LD block and exactly one <h1>
-          for f in $(find dist -name '*.html'); do
+          # (the Search Console verification token is not a page, so it is
+          #  skipped -- it is a flat file with no markup to check)
+          for f in $(find dist -name '*.html' ! -name 'google*.html'); do
             grep -q 'application/ld+json' "$f" || { echo "no JSON-LD in $f"; exit 1; }
             test "$(grep -o '<h1' "$f" | wc -l | tr -d ' ')" = "1" || { echo "bad h1 count in $f"; exit 1; }
           done
