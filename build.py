@@ -486,157 +486,182 @@ def main() -> None:
 # --- metadata registry ----------------------------------------------------
 META_EN = {
     "home": {
-        "title": "Photo Organizer for iPhone — Sort Photos Into Albums | MeowStash",
-        "description": ("MeowStash is a 100% on-device iPhone photo organizer: "
-                        "tap photos into albums, batch actions, favorites, and a "
-                        "review queue you control. No account, no cloud, no "
-                        "duplicate storage."),
+        "title": "iPhone Photo Organizer — Sort Photos Into Albums | MeowStash",
+        "description": (
+            "Sort a cluttered iPhone camera roll into albums. MeowStash is a "
+            "100% on-device photo organizer: tap-to-file sorting, a review "
+            "queue, no account, no cloud."),
         "priority": "1.0",
     },
     "features": {
-        "title": "Features & Capabilities — MeowStash: Private iPhone Photo Organizer",
-        "description": ("Explore MeowStash features: 100% on-device tap-to-file "
-                        "sorting, multiple albums, batch review queue, favorite "
-                        "management, cancellable decisions, and zero storage "
-                        "duplication."),
+        "title": "Features — MeowStash: Private iPhone Photo Organizer",
+        "description": (
+            "Tap-to-file sorting, multiple albums, a batch review queue, "
+            "favorite management, and cancellable decisions. All on-device, "
+            "with zero storage duplication."),
         "priority": "0.9",
     },
     "pricing": {
         "title": "Pricing & Quota States — MeowStash: Photo Organizer",
-        "description": ("Compare MeowStash Free and MeowStash Plus plans, Apple "
-                        "In-App Purchase terms, restore purchases guidance, and "
-                        "transparent quota states."),
+        "description": (
+            "Compare MeowStash Free and Plus plans, Apple In-App Purchase "
+            "terms, restore purchases guidance, and transparent quota states."),
         "priority": "0.8",
     },
     "faq": {
         "title": "Photo Organizer FAQ — On-Device, No Account | MeowStash",
-        "description": ("Answers on MeowStash 100% on-device photo organization, "
-                        "zero storage duplication, 30-day Recently Deleted safety, "
-                        "50,000+ photo library performance, and Apple IAP."),
+        "description": (
+            "Answers on 100% on-device photo organization, zero storage "
+            "duplication, 30-day Recently Deleted safety, 20,000+ photo "
+            "libraries, and Apple IAP."),
         "priority": "0.9",
     },
     "download": {
         "title": "Download MeowStash: Photo Organizer for iPhone — App Store",
-        "description": ("Download MeowStash: Photo Organizer on iPhone. Sort photos "
-                        "into albums 100% on-device with a review queue, zero storage "
-                        "duplication, and no account required."),
+        "description": (
+            "Download MeowStash on iPhone. Sort photos into albums 100% "
+            "on-device with a review queue, zero storage duplication, and no "
+            "account required."),
         "priority": "0.9",
     },
     "guides": {
-        "title": "How to Organize 50,000+ iPhone Photos Into Albums | Photo Organizer",
-        "description": ("Step-by-step workflow for sorting a large iPhone photo "
-                        "library into albums without lag. Batched on-device "
-                        "indexing, batch review queue, cancellable decisions, zero "
-                        "duplicate storage."),
+        "title": "How to Organize iPhone Photos Into Albums | MeowStash",
+        "description": (
+            "Step-by-step workflow for sorting a large iPhone photo library "
+            "into albums without lag. Batched on-device indexing, a review "
+            "queue, and cancellable decisions."),
         "priority": "0.8",
     },
     "compare": {
-        "title": "MeowStash vs Swipewipe & Slidebox — Photo Organizer Comparison",
-        "description": ("Objective comparison of MeowStash, Swipewipe and Slidebox "
-                        "on album sorting, review-queue safety, privacy, storage "
-                        "footprint and pricing transparency."),
+        "title": "MeowStash vs Swipewipe vs Slidebox — Photo Organizer Review",
+        "description": (
+            "Compare MeowStash, Swipewipe and Slidebox on album sorting, "
+            "review-queue safety, privacy, storage footprint and pricing "
+            "transparency."),
         "priority": "0.8",
     },
     "privacy": {
-        "title": "100% On-Device Photo Organization — No Cloud, No Uploads | MeowStash",
-        "description": ("How MeowStash sorts iPhone photos entirely on-device: no "
-                        "account, no server, no uploads, and zero duplicate storage. "
-                        "Works offline, with or without iCloud."),
+        "title": "100% On-Device Photo Organization — No Cloud | MeowStash",
+        "description": (
+            "How MeowStash sorts iPhone photos on-device: no account, no "
+            "server, no uploads, zero duplicate storage. Works offline, with "
+            "or without iCloud."),
         "priority": "0.8",
     },
     "best": {
-        "title": "Best Photo Organizer Apps for iPhone (2026) — How to Choose | MeowStash",
-        "description": ("Swipe cleaners, album organizers and Apple Photos: "
-                        "what each type does well, the five questions to ask "
-                        "before downloading, and where MeowStash fits. "
-                        "Checked against App Store pages, December 2026."),
+        "title": "Best Photo Organizer Apps for iPhone (2026) | MeowStash",
+        "description": (
+            "Swipe cleaners vs album organizers vs Apple Photos: what each "
+            "does well, five questions to ask before downloading, and where "
+            "MeowStash fits. Checked Dec 2026."),
         "priority": "0.8",
     },
     "legal": {
         "title": "Terms of Use, Privacy & Subscription Terms — MeowStash",
-        "description": ("MeowStash terms of use, privacy policy and subscription "
-                        "terms. MeowStash Plus pricing: $3.99 per month, $9.99 for "
-                        "3 months, $24.99 per year (US pricing, USD)."),
+        "description": (
+            "MeowStash terms of use, privacy policy and subscription terms. "
+            "Plus pricing: $3.99 per month, $9.99 for 3 months, $24.99 per "
+            "year (US pricing, USD)."),
         "priority": "0.6",
     },
     "privacy-policy": {
         "title": "Privacy Policy — MeowStash",
-        "description": ("The MeowStash privacy policy: no account, no server and no "
-                        "uploads. What the app processes on-device, what it never "
-                        "collects, and how purchases and support email are handled."),
+        "description": (
+            "The MeowStash privacy policy: no account, no server, no uploads. "
+            "What is processed on-device, what is never collected, and how "
+            "purchases are handled."),
         "priority": "0.5",
     },
 }
 
 META_ZH = {
     "home": {
-        "title": "MeowStash 照片整理 — iPhone 照片点击归档 App",
-        "description": ("MeowStash 是一款 100% 本地运行的 iPhone 照片整理 App：点击归档、"
-                        "批量操作、一键收藏、执行前可撤销。不需要注册、不上传云端、不占额外空间。"),
+        "title": "iPhone 照片整理 App — 照片点击归档进相册 | MeowStash",
+        "description": (
+            "把杂乱的 iPhone 照片图库整理成相册。MeowStash 是 100% 本地运行的"
+            "照片整理 App：点击归档、复核队列，无需注册、不上传云端、不占额外空间。"),
         "priority": "1.0",
     },
     "features": {
         "title": "功能与能力 — MeowStash：隐私优先的 iPhone 照片整理工具",
-        "description": ("了解MeowStash 的完整功能：100% 本地点击归档、多相册管理、批量复核队列、"
-                        "收藏管理、执行前可撤销，以及零额外存储占用。"),
+        "description": (
+            "完整了解 MeowStash 的功能：点击归档进相册、多相册管理、"
+            "批量复核队列、收藏管理、执行前可撤销待处理决定，全部在设备本地"
+            "完成，零额外存储占用，也不需要注册账号。"),
         "priority": "0.9",
     },
     "pricing": {
         "title": "价格与额度说明 — MeowStash 照片整理",
-        "description": ("对比MeowStash 免费版与MeowStash Plus 套餐，了解 Apple 内购条款、"
-                        "恢复购买方式，以及透明的额度规则。"),
+        "description": (
+            "对比 MeowStash 免费版与 Plus 套餐的具体权益，了解 Apple 内购"
+            "订阅条款、恢复购买方式，以及透明的免费额度与订阅额度规则，"
+            "美国区定价为美元。"),
         "priority": "0.8",
     },
     "faq": {
         "title": "常见问题、对比与隐私帮助中心 — MeowStash（100% 本地处理）",
-        "description": ("关于MeowStash 100% 本地照片整理、零存储占用、30 天最近删除安全保障、"
-                        "五万张照片图库性能，以及 Apple 内购的详细解答。"),
+        "description": (
+            "关于 100% 本地照片整理、零额外存储占用、30 天「最近删除」安全保障、"
+            "两万张照片图库性能表现、Apple 内购订阅与免费额度的详细解答，"
+            "全部答案默认展开可直接阅读。"),
         "priority": "0.9",
     },
     "download": {
-        "title": "下载MeowStash 照片整理 for iPhone — App Store",
-        "description": ("在 iPhone 上下载MeowStash 照片整理。100% 本地点击归档，支持执行前撤销，"
-                        "不占用额外存储，无需注册账号。"),
+        "title": "下载 MeowStash 照片整理 for iPhone — App Store",
+        "description": (
+            "在 iPhone 上下载 MeowStash 照片整理 App：100% 本地点击归档进相册，"
+            "支持执行前撤销待处理决定，不占用额外存储空间，无需注册账号，"
+            "App Store 链接直达。"),
         "priority": "0.9",
     },
     "guides": {
-        "title": "如何整理五万张 iPhone 照片并分类进相册 — MeowStash",
-        "description": ("批量整理超大 iPhone 照片库的分步教程。分批本地索引、批量复核队列、"
-                        "执行前可撤销、零额外存储占用。"),
+        "title": "如何整理 iPhone 照片并分类进相册 — MeowStash",
+        "description": (
+            "批量整理超大 iPhone 照片库的分步教程：分批本地索引保证流畅，"
+            "批量复核队列让你先确认再执行，执行前随时撤销，零额外存储占用，"
+            "全程无需上传云端。"),
         "priority": "0.8",
     },
     "compare": {
         "title": "MeowStash vs Swipewipe vs Slidebox — 照片整理 App 对比",
-        "description": ("客观对比MeowStash、Swipewipe 与 Slidebox 在相册整理、复核队列安全、隐私、"
-                        "存储占用和价格透明度上的差异。"),
+        "description": (
+            "客观对比 MeowStash、Swipewipe 与 Slidebox 三款照片整理 App "
+            "在相册归档能力、复核队列安全性、隐私保护、存储占用和价格"
+            "透明度上的真实差异，帮助你判断哪一款更适合自己。"),
         "priority": "0.8",
     },
     "privacy": {
         "title": "100% 本地照片整理 — 不上传云端 | MeowStash",
-        "description": ("MeowStash 如何完全在本地整理 iPhone 照片：无需注册账号、没有服务器、"
-                        "零上传，且不占用额外存储。离线可用，不依赖 iCloud。"),
+        "description": (
+            "MeowStash 如何完全在本地整理 iPhone 照片：无需注册账号、"
+            "没有服务器、零上传，且不占用额外存储空间。完全离线可用，"
+            "不依赖 iCloud，开飞行模式也能正常整理。"),
         "priority": "0.8",
     },
     "best": {
         "title": "iPhone 最佳照片整理 App 怎么选（2026）| MeowStash",
-        "description": ("滑动清理类、相册整理类与 Apple 照片各自擅长什么，"
-                        "下载前要问的五个问题，以及 MeowStash 处在哪一档。"
-                        "信息核对自各 App Store 页面，2026 年 12 月。"),
+        "description": (
+            "滑动清理类、相册整理类与 Apple 照片各自擅长什么，"
+            "下载前要问的五个问题，以及 MeowStash 处在哪一档。"
+            "信息核对自各 App Store 页面，2026 年 12 月。"),
         "priority": "0.8",
     },
     "legal": {
         "title": "使用条款、隐私政策与订阅条款 — MeowStash",
-        "description": ("MeowStash 使用条款、隐私政策与订阅条款。MeowStash Plus 价格："
-                        "每月 $3.99、每 3 个月 $9.99、每年 $24.99（美国区，USD）。"),
+        "description": (
+            "MeowStash 使用条款、隐私政策与订阅条款。Plus 价格："
+            "每月 $3.99、每 3 个月 $9.99、每年 $24.99（美国区，USD）。"),
         "priority": "0.6",
     },
     "privacy-policy": {
         "title": "隐私政策 — MeowStash",
-        "description": ("MeowStash 隐私政策：无需注册账号、没有服务器、不上传照片。"
-                        "说明哪些内容只在本机处理、哪些从不收集，以及购买与支持邮件的处理方式。"),
+        "description": (
+            "MeowStash 隐私政策：无需注册账号、没有服务器、不上传照片。"
+            "说明哪些内容只在本机处理、哪些从不收集，以及购买与支持邮件的处理方式。"),
         "priority": "0.5",
     },
 }
+
 
 META = {"en": META_EN, "zh-cn": META_ZH}
 
@@ -1005,7 +1030,7 @@ def build_jsonld() -> dict:
             _app_node("en", "download"),
         ),
         "guides": _graph(
-            _breadcrumbs("/guides/", "How to Organize 50,000+ iPhone Photos"),
+            _breadcrumbs("/guides/", "How to Organize 20,000+ iPhone Photos"),
             _app_node("en", "guides"),
             _faq_page(_page_faq("guides.html", "en")),
         ),
@@ -1129,7 +1154,7 @@ def build_llms_txt() -> str:
 - **30-day recovery:** deletions fall back to the iOS Recently Deleted album.
 - **Zero duplicate storage:** files are referenced in the native iOS Photo
   Library, never copied into an app sandbox.
-- **Large library support:** handles 50,000+ photo libraries via lightweight
+- **Large library support:** handles 20,000+ photo libraries via lightweight
   batched indexing.
 
 ## Official Pages
@@ -1141,7 +1166,7 @@ def build_llms_txt() -> str:
 - [Pricing]({u('/pricing/')}): Free vs Plus plans and quota states
 - [FAQ & Help Center]({u('/faq/')}): 17 FAQs and a side-by-side comparison
 - [Download]({u('/download/')}): App Store download and app preview
-- [How to Organize 50,000+ iPhone Photos]({u('/guides/')}): step-by-step
+- [How to Organize 20,000+ iPhone Photos]({u('/guides/')}): step-by-step
   workflow for sorting a very large photo library without lag
 - [MeowStash vs Swipewipe & Slidebox]({u('/compare/')}): objective comparison
   on album sorting, review-queue safety, privacy, storage and pricing

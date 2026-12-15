@@ -77,7 +77,7 @@ photos still applies.
 ### 2.4 Large Library Support
 
 MeowStash indexes and loads photos in lightweight batches by timeline and
-category. The app is designed to stay responsive on libraries with 50,000+
+category. The app is designed to stay responsive on libraries with 20,000+
 photos rather than blocking on a full scan.
 
 ## 3. Privacy Model
@@ -146,7 +146,7 @@ without copying files, so it uses zero duplicate storage space.
 Most swipe cleaners only let you keep or delete. MeowStash combines fast
 one-handed album sorting with safe clutter cleanup.
 
-**Can MeowStash handle large photo libraries with 50,000+ photos?**
+**Can MeowStash handle large photo libraries with 20,000+ photos?**
 Yes. It indexes and loads photos in lightweight batches by timeline and category.
 
 **How do I sort photos into multiple albums?**
@@ -182,7 +182,7 @@ reportaproblem.apple.com.
 - Pricing: https://ppgs8903.github.io/meowstash-photo-organizer/pricing/
 - FAQ & Help Center: https://ppgs8903.github.io/meowstash-photo-organizer/faq/
 - Download: https://ppgs8903.github.io/meowstash-photo-organizer/download/
-- How to Organize 50,000+ iPhone Photos: https://ppgs8903.github.io/meowstash-photo-organizer/guides/
+- How to Organize 20,000+ iPhone Photos: https://ppgs8903.github.io/meowstash-photo-organizer/guides/
 - MeowStash vs Swipewipe & Slidebox: https://ppgs8903.github.io/meowstash-photo-organizer/compare/
 - 100% On-Device Privacy: https://ppgs8903.github.io/meowstash-photo-organizer/privacy-on-device/
 - Terms, Privacy & Subscription Terms: https://ppgs8903.github.io/meowstash-photo-organizer/legal/

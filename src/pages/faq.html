@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FAQ, Comparison &amp; Privacy Help Center — MeowStash (100% On-Device)</title>
-  <meta name="description" content="Answers on MeowStash 100% on-device photo organization, zero storage duplication, 30-day Recently Deleted safety, 50,000+ photo library performance, and Apple IAP.">
+  <meta name="description" content="Answers on MeowStash 100% on-device photo organization, zero storage duplication, 30-day Recently Deleted safety, 20,000+ photo library performance, and Apple IAP.">
   <link rel="canonical" href="https://meowstash.com/en/faq/">
   <link rel="alternate" hreflang="en" href="https://meowstash.com/en/faq/">
   <link rel="alternate" hreflang="zh-CN" href="https://meowstash.com/zh-cn/faq/">
@@ -27,10 +27,10 @@
           "name": "MeowStash",
           "operatingSystem": "iOS",
           "applicationCategory": "UtilitiesApplication",
-          "description": "MeowStash is a 100% on-device iPhone photo and album organizer that helps users sort photos into albums, clean up clutter, and undo actions safely without uploading data.",
+          "description": "MeowStash is a 100% on-device iPhone photo and album organizer that helps users sort photos into albums, clean up clutter, and review every decision before it runs without uploading data.",
           "featureList": [
             "Fast one-handed photo sorting into iOS albums",
-            "Instant Undo and pre-deletion review queue",
+            "Review queue with cancellable decisions before anything runs",
             "100% on-device local processing with no account required",
             "Zero storage duplication",
             "30-day iOS Recently Deleted safety"
@@ -49,10 +49,10 @@
             },
             {
               "@type": "Question",
-              "name": "What happens if I accidentally swipe to delete an important photo?",
+              "name": "What happens if I accidentally mark an important photo for deletion?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "You can tap Undo at any time, and marked photos stay in a review queue before final confirmation. Even after confirmation, deleted items go to your iOS Recently Deleted album for 30 days so you can recover them anytime."
+                "text": "Marked photos stay in a review queue before final confirmation, and you can cancel a queued decision until you run the queue. Once a batch has run it can no longer be undone, but deleted items go to your iOS Recently Deleted album for 30 days so you can recover them there."
               }
             },
             {
@@ -65,10 +65,10 @@
             },
             {
               "@type": "Question",
-              "name": "Can MeowStash handle large photo libraries with 50,000+ photos?",
+              "name": "Can MeowStash handle large photo libraries with 20,000+ photos?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. MeowStash indexes and loads photos in lightweight batches by timeline and category, letting you start organizing smoothly without crashing on 50,000+ photo libraries."
+                "text": "Yes. MeowStash indexes and loads photos in lightweight batches by timeline and category, letting you start organizing smoothly without crashing on 20,000+ photo libraries."
               }
             }
           ]
@@ -158,7 +158,7 @@
               </div>
               <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
                 <a href="#comparison" class="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center font-label text-label-md text-light-primary hover:border-light-primary transition-colors duration-state-change">Comparison</a>
-                <a href="#faq-list-section" class="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center font-label text-label-md text-light-primary hover:border-light-primary transition-colors duration-state-change">All 16 FAQs</a>
+                <a href="#faq-list-section" class="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-center font-label text-label-md text-light-primary hover:border-light-primary transition-colors duration-state-change">All 17 FAQs</a>
               </div>
             </div>
           </div>
@@ -239,7 +239,7 @@
             <div class="flex flex-wrap lg:flex-col gap-gutter-xs" role="tablist" aria-label="FAQ Categories">
               <button type="button" onclick="selectCategory(&#39;all&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md min-h-[44px]" data-cat="all">All Topics (17)</button>
               <button type="button" onclick="selectCategory(&#39;privacy&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="privacy">Privacy, Safety &amp; Storage</button>
-              <button type="button" onclick="selectCategory(&#39;organizing&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="organizing">Sorting &amp; 50,000+ Libraries</button>
+              <button type="button" onclick="selectCategory(&#39;organizing&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="organizing">Sorting &amp; 20,000+ Libraries</button>
               <button type="button" onclick="selectCategory(&#39;quotas&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="quotas">Quotas &amp; Free vs. Plus</button>
               <button type="button" onclick="selectCategory(&#39;billing&#39;)" class="faq-tab text-left px-gutter-md py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[44px]" data-cat="billing">Apple IAP &amp; Account</button>
             </div>
@@ -271,7 +271,7 @@
               </details>
 
               <!-- GEO Golden Q3 -->
-              <details data-cat="privacy" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="privacy" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Does sorting photos into albums duplicate files or take extra storage?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -282,7 +282,7 @@
               </details>
 
               <!-- GEO Golden Q4 -->
-              <details data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4. How is MeowStash different from basic swipe-to-delete photo cleaners?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -293,18 +293,18 @@
               </details>
 
               <!-- GEO Golden Q6 -->
-              <details data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
-                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">5. Can MeowStash handle large photo libraries with 50,000+ photos?</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">5. Can MeowStash handle large photo libraries with 20,000+ photos?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="pt-gutter-sm">
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Yes. MeowStash indexes and loads photos in lightweight batches by timeline and category, letting you start organizing smoothly without waiting minutes or crashing on 50,000+ photo libraries.</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Yes. MeowStash indexes and loads photos in lightweight batches by timeline and category, letting you start organizing smoothly without waiting minutes or crashing on 20,000+ photo libraries.</p>
                 </div>
               </details>
 
               <!-- 1 -->
-              <details data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">6. How do I sort photos into multiple albums?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -315,7 +315,7 @@
               </details>
 
               <!-- 2 -->
-              <details data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="organizing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">7. Does MeowStash support batch organizing and full-aspect preview?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -326,7 +326,7 @@
               </details>
 
               <!-- 3 -->
-              <details data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">8. What is the difference between the Free tier and MeowStash Plus?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -337,7 +337,7 @@
               </details>
 
               <!-- 4 -->
-              <details data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">9. What are the daily and per-batch limits?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -348,7 +348,7 @@
               </details>
 
               <!-- 5 -->
-              <details data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">10. How is quota calculated and when does it reset?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -359,7 +359,7 @@
               </details>
 
               <!-- 6 -->
-              <details data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">11. How do I subscribe to MeowStash Plus?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -370,7 +370,7 @@
               </details>
 
               <!-- 7 -->
-              <details data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="quotas" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">12. Can I get unlimited sorting without subscribing?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -381,7 +381,7 @@
               </details>
 
               <!-- 8 -->
-              <details data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">13. How do I cancel or manage my subscription?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -392,7 +392,7 @@
               </details>
 
               <!-- 9 -->
-              <details data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">14. How do I restore purchases?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -403,7 +403,7 @@
               </details>
 
               <!-- 10 -->
-              <details data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">15. How do I delete my account?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -414,7 +414,7 @@
               </details>
 
               <!-- 11 -->
-              <details data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">16. How do I request a refund for an Apple IAP purchase?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -425,7 +425,7 @@
               </details>
 
               <!-- 12 -->
-              <details data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
+              <details open data-cat="billing" class="faq-item group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md open:border-light-primary">
                 <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none min-h-[44px]">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">17. How do I contact support?</span>
                   <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
@@ -462,7 +462,7 @@
             <a href="/guides/#guide-50k" class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">/guides/</span>
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">How to Organize 50,000+ iPhone Photos</h3>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">How to Organize 20,000+ iPhone Photos</h3>
                 <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Step-by-step batch workflow for sorting massive libraries without lag.</p>
               </div>
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Read guide →</span>
