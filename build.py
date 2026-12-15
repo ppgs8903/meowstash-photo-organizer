@@ -451,6 +451,15 @@ def main() -> None:
         if p.exists():
             shutil.copy(p, DIST / extra)
 
+    # Google Search Console ownership verification. Drop the file Google
+    # gave you into public/ with its original name (e.g.
+    # google1234abcd.html) and it is published at the site root, which is
+    # where the verifier looks. Any file matching the pattern is copied,
+    # so a new token never needs a code change.
+    for p in sorted((ROOT / "public").glob("google*.html")):
+        shutil.copy(p, DIST / p.name)
+        print(f"  {p.name:36} <- public/{p.name}")
+
     for lang in LANGS:
         for key, (src_name, en_route, zh_route) in ROUTES.items():
             route = en_route if lang == "en" else zh_route
