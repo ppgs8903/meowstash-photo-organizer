@@ -1,0 +1,16 @@
+# Google ids for the site.
+#
+# Read by build.py at build time. The same values can be supplied as
+# environment variables instead (GOOGLE_GTM_ID, GOOGLE_ADS_ID,
+# GOOGLE_GA4_ID, GOOGLE_ADS_CONVERSION_LABEL), which is what CI does.
+#
+# GTM container: the container owns the Google tags. The App Store
+# click is pushed onto the data layer as the custom event
+# "app_store_click"; the container turns it into a GA4 event and an
+# Ads conversion. Adding an Ads tag later is a change in the GTM UI,
+# not a redeploy.
+#
+# The Ads id and the GA4 id are only used when there is no container.
+# With a container they are configured inside it instead, and leaving
+# them blank here is correct.
+GOOGLE_GTM_ID=GTM-MNNG3DDB

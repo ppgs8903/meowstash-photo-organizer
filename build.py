@@ -323,14 +323,18 @@ def inject_llms_links(html: str, out_name: str, lang: str) -> str:
 
 
 def read_google_ids() -> dict:
-    """The Google tag ids, from the environment or google-ids.txt.
+    """The Google ids, from the environment or google-ids.txt.
 
-    Two ids are supported and both are optional:
+    Three ids are supported and all are optional:
 
-    - ``ads``: an Ads tag id (``AW-...``), for campaign conversion
-      tracking. This is the one that lets Google Ads report on the
-      traffic it sent.
-    - ``ga4``: a GA4 measurement id (``G-...``), for Analytics.
+    - ``gtm``: a Google Tag Manager container id (``GTM-...``). This is
+      the preferred path: the container already has the GA4
+      configuration, and any future Ads tag is added in the GTM UI
+      without a redeploy.
+    - ``ads``: an Ads tag id (``AW-...``), used only in direct mode
+      (no GTM container).
+    - ``ga4``: a GA4 measurement id (``G-...``), used only in direct
+      mode (no GTM container).
 
     They are read from the environment first (so CI can inject them
     from secrets) and from a file next to the build script second.
@@ -352,8 +356,11 @@ def read_google_ids() -> dict:
                         return val.strip()
         return ""
 
+    gtm = one("GOOGLE_GTM_ID")
     ads = one("GOOGLE_ADS_ID")
     ga4 = one("GOOGLE_GA4_ID")
+    if gtm:
+        out["gtm"] = gtm
     if ads:
         out["ads"] = ads
     if ga4:
@@ -364,10 +371,20 @@ def read_google_ids() -> dict:
 def inject_google_tag(html: str, out_name: str) -> str:
     """Add the Google tag to a built page.
 
-    The tag script itself is served by Google (it cannot be vendored --
-    it fetches its own configuration from Google at runtime), so this
-    is the one runtime CDN dependency on the site. It is only added
-    when an id is configured.
+    Two modes:
+
+    - GTM mode (a container id is configured): the standard GTM
+      snippet is injected, which is the only thing the container needs
+      in the page. The App Store click is pushed onto the data layer
+      as a custom event, and the container turns it into a GA4 event
+      and an Ads conversion.
+    - Direct mode (no container, but an Ads or GA4 id): gtag.js is
+      loaded directly against the id.
+
+    The tag script is served by Google in both modes (it cannot be
+    vendored -- it fetches its own configuration from Google at
+    runtime), so this is the one runtime CDN dependency on the site.
+    It is only added when an id is configured.
 
     The ids are written into a small inline config block rather than
     baked into the vendored script, so changing an id does not require
@@ -392,8 +409,17 @@ def inject_google_tag(html: str, out_name: str) -> str:
             + ";"
         )
 
-    block = f"""  <script>{config}</script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id={ids.get('ads') or ids.get('ga4')}"></script>
+    if ids.get("gtm"):
+        # The standard GTM snippet. The dataLayer and the gtag()
+        # shim are part of it: gtag() is how a page pushes an event
+        # that the container can trigger on.
+        block = f"""  <script>{config}</script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id={ids['gtm']}"></script>
+  <script defer src="{up}assets/js/google-analytics.js"></script>"""
+    else:
+        target = ids.get("ads") or ids.get("ga4")
+        block = f"""  <script>{config}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id={target}"></script>
   <script defer src="{up}assets/js/google-analytics.js"></script>"""
     return html.replace("</body>", block + "\n</body>", 1)
 

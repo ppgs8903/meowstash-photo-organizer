@@ -48,12 +48,14 @@ jobs:
           # GA4 id is for Analytics. The conversion label is the label
           # of the Ads conversion action that fires on an App Store
           # click.
+          GOOGLE_GTM_ID: ${{ vars.GOOGLE_GTM_ID }}
           GOOGLE_ADS_ID: ${{ vars.GOOGLE_ADS_ID }}
           GOOGLE_GA4_ID: ${{ vars.GOOGLE_GA4_ID }}
           GOOGLE_ADS_CONVERSION_LABEL: ${{ vars.GOOGLE_ADS_CONVERSION_LABEL }}
 
       - name: Verify output
         env:
+          GOOGLE_GTM_ID: ${{ vars.GOOGLE_GTM_ID }}
           GOOGLE_ADS_ID: ${{ vars.GOOGLE_ADS_ID }}
           GOOGLE_GA4_ID: ${{ vars.GOOGLE_GA4_ID }}
         run: |
@@ -100,15 +102,25 @@ jobs:
           test -f dist/assets/js/google-analytics.js
           ! grep -rq "cdn.umami.is\|/js/script.js" dist/*.html dist/*/index.html
           # The Google tag is the one runtime CDN dependency, and only
-          # because gtag.js fetches its own config from Google at runtime
+          # because the tag fetches its own config from Google at runtime
           # (a vendored copy cannot work). It must be present only when
           # an id is configured -- a site without an id ships no Google
           # tag at all.
-          if grep -rq "googletagmanager.com" dist/; then
-            test -n "$GOOGLE_ADS_ID$GOGLE_GA4_ID" || { echo "google tag present without an id"; exit 1; }
-            grep -rq "googletagmanager.com" dist/*.html || { echo "google tag not on every page"; exit 1; }
+          #
+          # Only the HTML is searched: the vendored script mentions the
+          # Google CDN in its own comment, so grepping the whole dist/
+          # would find it even on a site with no tag.
+          google_pages=$(grep -rl 'googletagmanager.com/gtm' dist/ --include='*.html' | wc -l | tr -d ' ')
+          if [ "$google_pages" != "0" ]; then
+            test -n "$GOOGLE_GTM_ID$GOOGLE_ADS_ID$GOOGLE_GA4_ID" || { echo "google tag present without an id"; exit 1; }
+            # every real page of both languages must carry the tag. The
+            # 404 page counts too (it is a real page a visitor can land
+            # on), and the Search Console token does not (it is a flat
+            # file, not a page).
+            all_pages=$(find dist -name '*.html' ! -name 'google*.html' | wc -l | tr -d ' ')
+            test "$google_pages" = "$all_pages" || { echo "google tag on $google_pages of $all_pages pages"; exit 1; }
           else
-            test -z "$GOOGLE_ADS_ID$GOGLE_GA4_ID" || { echo "google id set but no tag in output"; exit 1; }
+            test -z "$GOOGLE_GTM_ID$GOOGLE_ADS_ID$GOOGLE_GA4_ID" || { echo "google id set but no tag in output"; exit 1; }
           fi
           # every real page must carry a JSON-LD block and exactly one <h1>
           # (the Search Console verification token is not a page, so it is
