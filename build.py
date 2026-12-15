@@ -275,6 +275,52 @@ def inject_analytics(html: str, out_name: str) -> str:
     return html.replace("</body>", block + "\n</body>", 1)
 
 
+def inject_llms_links(html: str, out_name: str, lang: str) -> str:
+    """Add the machine-readable entry points to the footer.
+
+    llms.txt / llms-full.txt are the site's entry points for AI engines,
+    but nothing in the visible site pointed at them, so a crawler only
+    found them through robots.txt. A footer link makes them reachable the
+    ordinary way and states plainly that they exist.
+
+    The links are injected at build time rather than added to the page
+    sources: the footer markup differs slightly per page, and editing the
+    sources would shift every text-node index in the i18n tables.
+    """
+    if "<footer" not in html:
+        return html
+
+    up = "../" * out_depth(out_name)
+    if lang == "en":
+        label = "AI &amp; machine-readable"
+        full_label = "Full knowledge base for AI engines"
+    else:
+        label = "AI 与机器可读"
+        full_label = "给 AI 引擎的完整知识库"
+
+    # The footer is a 12-column grid with three 4-column blocks. Adding a
+    # fourth block would wrap onto its own row, so the links are appended
+    # to the existing last column and the grid layout is left alone.
+    anchor = """          <a href="https://github.com/ppgs8903/meowstash-photo-organizer/issues" rel="noopener" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">"""
+    if anchor not in html:
+        return html
+
+    # Insert right after the "Report an Issue" link, still inside the last
+    # column, so no new grid cell is created.
+    end_of_anchor = html.find(anchor)
+    line_end = html.find("</a>", end_of_anchor)
+    if line_end < 0:
+        return html
+    insert_at = line_end + len("</a>")
+
+    links = f"""
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mt-2">{label}</span>
+          <a href="{up}llms.txt" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">llms.txt &mdash; product summary</a>
+          <a href="{up}llms-full.txt" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">{full_label}</a>"""
+
+    return html[:insert_at] + links + html[insert_at:]
+
+
 def read_website_id() -> str:
     """The Umami website id, from ANALYTICS_WEBSITE_ID or analytics.txt."""
     env = os.environ.get("ANALYTICS_WEBSITE_ID", "").strip()
@@ -486,6 +532,7 @@ def main() -> None:
                 lang=lang,
             )
             html = inject_analytics(html, out_name)
+            html = inject_llms_links(html, out_name, lang)
             out = DIST / out_name
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(html, encoding="utf-8")
