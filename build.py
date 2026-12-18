@@ -666,10 +666,12 @@ def inject_homepage_content_links(html: str, out_name: str, lang: str) -> str:
         desc = page["meta"].get("description", "")
         href = f"{up}{prefix}{page['section']}/{page['slug']}/"
         thumb = thumbs.get(page["slug"], "screen-sort.png")
-        cards.append(f"""          <a href="{href}" class="group flex flex-col gap-2 rounded-xl border border-light-outline-variant bg-light-surface-bright p-5 hover:border-light-primary">
-            <img src="{up}assets/img/{thumb.replace('.png','.webp')}" alt="{title}" class="w-full h-36 object-cover rounded-lg border border-light-outline-variant" width="642" height="1380" loading="lazy">
-            <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">{title}</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">{desc}</span>
+        cards.append(f"""          <a href="{href}" class="group flex flex-row items-center gap-4 rounded-xl border border-light-outline-variant bg-light-surface-bright p-5 hover:border-light-primary">
+            <img src="{up}assets/img/{thumb.replace('.png','.webp')}" alt="{title}" class="w-20 h-24 sm:w-24 sm:h-28 shrink-0 object-cover rounded-lg border border-light-outline-variant" width="642" height="1380" loading="lazy">
+            <div class="flex flex-col gap-2 min-w-0">
+              <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">{title}</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">{desc}</span>
+            </div>
           </a>""")
 
     block = f"""    <section id="guides" class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl md:py-section">
