@@ -716,14 +716,23 @@ def inject_guides_index(html: str, out_name: str, lang: str) -> str:
         href = rel(p["route"])
         thumb = thumbs.get(p["slug"], "screen-sort.png")
         asset = posixpath.relpath("assets/img/" + thumb, start)
+        import struct
+        tw, th = 642, 1380
+        try:
+            with open(ROOT / "assets" / "img" / thumb, "rb") as fh:
+                head = fh.read(24)
+            if head[:8] == b"\x89PNG\r\n\x1a\n":
+                tw, th = struct.unpack(">II", head[16:24])
+        except OSError:
+            pass
         cards.append(
             '          <a href="%s" class="group flex flex-row items-center gap-6 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-5 hover:border-light-primary">\n'
-            '            <div class="iphone-shell iphone-thumb shrink-0"><img src="%s" alt="%s" class="w-full object-cover" loading="lazy"></div>\n'
+            '            <div class="iphone-shell iphone-thumb shrink-0"><img src="%s" alt="%s" width="%d" height="%d" class="w-full object-cover" loading="lazy"></div>\n'
             '            <div class="flex flex-col gap-2 min-w-0">\n'
             '              <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">%s</span>\n'
             '              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">%s</span>\n'
             '            </div>\n'
-            '          </a>' % (href, asset, title.replace('"', '&quot;'), title, desc))
+            '          </a>' % (href, asset, title.replace('"', '&quot;'), tw, th, title, desc))
     if lang == "en":
         heading = "Latest articles"
         blurb = "Practical iPhone photo organization guides, written in plain language."
