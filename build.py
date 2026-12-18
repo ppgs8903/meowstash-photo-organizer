@@ -745,7 +745,7 @@ def inject_guides_index(html: str, out_name: str, lang: str) -> str:
         '\n      <section id="blog-index" class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-section">\n'
         '        <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">%s</h2>\n'
         '        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose mt-3">%s</p>\n'
-        '        <div class="blog-list flex flex-col gap-gutter-md mt-gutter-lg">\n%s\n        </div>\n'
+        '        <div class="blog-list grid grid-cols-1 md:grid-cols-2 gap-gutter-md mt-gutter-lg">\n%s\n        </div>\n'
         '      </section>\n' % (heading, blurb, "\n".join(cards)))
     m = re.search(r"<main[^>]*>.*?</section>", html, re.S)
     if not m:
