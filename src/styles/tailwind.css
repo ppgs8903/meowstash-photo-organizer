@@ -122,9 +122,9 @@
 .iphone-shell.iphone-thumb img { border-radius: 15px !important; height: 11rem; object-fit: cover; }
 
 .blog-list .iphone-thumb { width: 130px; flex: 0 0 130px; }
-.blog-list .iphone-thumb img { height: 210px; object-fit: cover; }
+.blog-list .iphone-thumb img { height: auto; object-fit: contain; }
 @media (max-width: 639px) {
   .blog-list .iphone-thumb { width: 92px; flex: 0 0 92px; }
-  .blog-list .iphone-thumb img { height: 148px; }
+  .blog-list .iphone-thumb img { height: auto; }
   .blog-list a { gap: 1rem !important; }
 }
