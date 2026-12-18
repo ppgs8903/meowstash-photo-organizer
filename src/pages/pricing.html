@@ -155,18 +155,18 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
             <div class="lg:col-span-5 flex flex-wrap gap-gutter-xs" role="tablist" aria-label="Quota and IAP States">
-              <button type="button" onclick="showState(&#39;free-ok&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md min-h-[40px]" data-state="free-ok">A. Free Normal</button>
-              <button type="button" onclick="showState(&#39;free-low&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="free-low">B. Free Low</button>
-              <button type="button" onclick="showState(&#39;free-empty&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="free-empty">C. Free Exhausted</button>
-              <button type="button" onclick="showState(&#39;plus-ok&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="plus-ok">D. Plus Active</button>
-              <button type="button" onclick="showState(&#39;expired&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="expired">F. Expired</button>
-              <button type="button" onclick="showState(&#39;purchase-ok&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="purchase-ok">G. Purchase Success</button>
-              <button type="button" onclick="showState(&#39;restore-ok&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="restore-ok">H. Restore Success</button>
-              <button type="button" onclick="showState(&#39;restore-fail&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="restore-fail">I. Restore Failed</button>
+              <button type="button" onclick="showState(&#39;free-ok&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md min-h-[40px]" data-state="free-ok" role="tab" aria-selected="true" aria-controls="state-preview-card">A. Free Normal</button>
+              <button type="button" onclick="showState(&#39;free-low&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="free-low" role="tab" aria-selected="false" aria-controls="state-preview-card">B. Free Low</button>
+              <button type="button" onclick="showState(&#39;free-empty&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="free-empty" role="tab" aria-selected="false" aria-controls="state-preview-card">C. Free Exhausted</button>
+              <button type="button" onclick="showState(&#39;plus-ok&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="plus-ok" role="tab" aria-selected="false" aria-controls="state-preview-card">D. Plus Active</button>
+              <button type="button" onclick="showState(&#39;expired&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="expired" role="tab" aria-selected="false" aria-controls="state-preview-card">F. Expired</button>
+              <button type="button" onclick="showState(&#39;purchase-ok&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="purchase-ok" role="tab" aria-selected="false" aria-controls="state-preview-card">G. Purchase Success</button>
+              <button type="button" onclick="showState(&#39;restore-ok&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="restore-ok" role="tab" aria-selected="false" aria-controls="state-preview-card">H. Restore Success</button>
+              <button type="button" onclick="showState(&#39;restore-fail&#39;)" class="state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]" data-state="restore-fail" role="tab" aria-selected="false" aria-controls="state-preview-card">I. Restore Failed</button>
             </div>
 
             <div class="lg:col-span-7">
-              <div id="state-preview-card" class="p-gutter-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-gutter-md">
+              <div id="state-preview-card" role="tabpanel" aria-label="Plan state preview" class="p-gutter-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-gutter-md">
                 <div class="flex items-center justify-between gap-gutter-md">
                   <span id="state-badge" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pets</span>
@@ -306,8 +306,10 @@
       document.querySelectorAll(".state-tab").forEach(function (btn) {
         if (btn.getAttribute("data-state") === id) {
           btn.className = "state-tab px-3 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md min-h-[40px]";
+          btn.setAttribute("aria-selected", "true");
         } else {
           btn.className = "state-tab px-3 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md min-h-[40px]";
+          btn.setAttribute("aria-selected", "false");
         }
       });
     }
