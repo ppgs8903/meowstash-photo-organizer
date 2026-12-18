@@ -667,7 +667,7 @@ def inject_homepage_content_links(html: str, out_name: str, lang: str) -> str:
         href = f"{up}{prefix}{page['section']}/{page['slug']}/"
         thumb = thumbs.get(page["slug"], "screen-sort.png")
         cards.append(f"""          <a href="{href}" class="group flex flex-col gap-2 rounded-xl border border-light-outline-variant bg-light-surface-bright p-5 hover:border-light-primary">
-            <img src="{up}assets/img/{thumb}" alt="{title}" class="w-full h-36 object-cover rounded-lg border border-light-outline-variant" width="642" height="1380" loading="lazy">
+            <img src="{up}assets/img/{thumb.replace('.png','.webp')}" alt="{title}" class="w-full h-36 object-cover rounded-lg border border-light-outline-variant" width="642" height="1380" loading="lazy">
             <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">{title}</span>
             <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">{desc}</span>
           </a>""")
@@ -715,7 +715,7 @@ def inject_guides_index(html: str, out_name: str, lang: str) -> str:
         desc = p["meta"].get("description", "")
         href = rel(p["route"])
         thumb = thumbs.get(p["slug"], "screen-sort.png")
-        asset = posixpath.relpath("assets/img/" + thumb, start)
+        asset = posixpath.relpath("assets/img/" + thumb.replace(".png", ".webp"), start)
         import struct
         tw, th = 642, 1380
         try:
@@ -981,7 +981,7 @@ def rebuild_footer(html: str, out_name: str, lang: str, updated: str = "") -> st
     start = posixpath.dirname(out_name) or "."
     icon_base = posixpath.relpath("assets/img/app-icon-1024", start)
     icon_webp = icon_base + ".webp"
-    icon_png = icon_base + ".png"
+    icon_png = icon_base + ".webp"
 
     if zh:
         tagline = "你的照片，井然有序。你的时间，由你掌控。"
@@ -1123,6 +1123,22 @@ def optimize_lcp(html: str) -> str:
     if "fetchpriority=" not in tag:
         tag = tag[:-1] + ' fetchpriority="high">'
     return head + tail[:m.start()] + tag + tail[m.end():]
+
+
+def swap_png_to_webp(html: str) -> str:
+    """Use the WebP twin for every raster <img> tag (all images are WebP)."""
+    import posixpath
+    def repl(m):
+        tag = m.group(0)
+        srcm = re.search(r'src="([^"]+)\.png"', tag)
+        if not srcm:
+            return tag
+        rel = srcm.group(1)
+        fname = posixpath.basename(rel) + ".webp"
+        if not (ROOT / "assets" / "img" / fname).exists():
+            return tag
+        return tag.replace(srcm.group(0), 'src="%s.webp"' % rel)
+    return re.sub(r"<img\b[^>]*>", repl, html)
 
 
 def minify_assets() -> None:
@@ -1581,6 +1597,7 @@ def main() -> None:
             html = rebuild_footer(html, out_name, lang, updated)
             html = inject_responsive_images(html, out_name)
             html = optimize_lcp(html)
+            html = swap_png_to_webp(html)
             out = DIST / out_name
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(html, encoding="utf-8")
@@ -1685,6 +1702,7 @@ def main() -> None:
         html = inject_analytics(html, fname)
         html = inject_google_tag(html, fname)
         html = _absolutize(html)
+        html = swap_png_to_webp(html)
         (DIST / fname).write_text(html, encoding="utf-8")
 
     # --- Markdown content pages -------------------------------------------
@@ -1737,6 +1755,7 @@ def main() -> None:
         html = rebuild_footer(html, out_name, lang, updated)
         html = inject_responsive_images(html, out_name)
         html = optimize_lcp(html)
+        html = swap_png_to_webp(html)
         out = DIST / out_name
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
@@ -2166,9 +2185,9 @@ def _app_node(lang: str = "en", page: str = "home", route: str | None = None,
       "dateModified": "%s",
       "image": "%s/assets/img/og-card.jpg",
       "screenshot": [
-        "%s/assets/img/screen-sort.png",
-        "%s/assets/img/screen-albums.png",
-        "%s/assets/img/screen-drawer.png"
+        "%s/assets/img/screen-sort.webp",
+        "%s/assets/img/screen-albums.webp",
+        "%s/assets/img/screen-drawer.webp"
       ],
       "description": %s,
       "featureList": [
@@ -2272,8 +2291,8 @@ def _organization_node(lang: str = "en") -> str:
       "logo": {
         "@type": "ImageObject",
         "@id": "%s/#organization-logo",
-        "url": "%s/assets/img/app-icon-1024.png",
-        "contentUrl": "%s/assets/img/app-icon-1024.png",
+        "url": "%s/assets/img/app-icon-1024.webp",
+        "contentUrl": "%s/assets/img/app-icon-1024.webp",
         "width": 1024,
         "height": 1024
       },

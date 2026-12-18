@@ -137,8 +137,9 @@ def _enhance_images(body: str) -> str:
         img = tag[:-1] + extra + ">"
         webp = local.with_suffix(".webp")
         if webp.exists():
+            webp_img = img.replace('src="%s"' % src, 'src="%s.webp"' % src[:-4])
             return ('<picture><source srcset="%s.webp" type="image/webp">%s</picture>'
-                    % (src[:-4], img))
+                    % (src[:-4], webp_img))
         return img
 
     return re.sub(r"<img [^>]*>", repl, body)
