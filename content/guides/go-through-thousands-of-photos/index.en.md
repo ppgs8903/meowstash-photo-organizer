@@ -5,9 +5,23 @@ description: How to get through a 20,000 photo iPhone library in an afternoon - 
 eyebrow: iPhone Guide
 ---
 
+
 Nobody has a 20,000 photo library and a free weekend. The real problem is that the standard advice - open Photos, scroll, look at each one - scales badly. At thirty photos a minute, twenty thousand photos is eleven hours. At the rate most people actually manage, it is a weekend that gets cancelled.
 
-The fix is not working faster. It is changing what a unit of work is.
+![The queue keeps your place, so a large library can be sorted in short sessions.](/assets/img/screen-drawer.png "The queue keeps your place, so a large library can be sorted in short sessions.")
+
+
+| Session length | Photos per session | What to do at the end |
+| --- | --- | --- |
+| 10 minutes | 40-60 | Review and run the queue |
+| 20 minutes | 80-120 | Review the queue, then take a break |
+| 40 minutes | 150-250 | Run in batches of up to 100 |
+
+- [How To Organize Iphone Photos](/guides/how-to-organize-iphone-photos/)
+- [Manage Large Iphone Photo Library](/guides/manage-large-iphone-photo-library/)
+- [Organize Photos Into Albums Iphone](/guides/organize-photos-into-albums-iphone/)
+
+he fix is not working faster. It is changing what a unit of work is.
 
 ## Why scrolling does not scale
 

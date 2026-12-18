@@ -78,7 +78,8 @@ def _style_html(body: str, cls: dict) -> str:
     body = re.sub(r"<ol>", '<ol class="%s">' % cls["ol"], body)
     body = re.sub(r"<li>", "<li>", body)
     body = re.sub(r"<blockquote>", '<blockquote class="%s">' % cls["blockquote"], body)
-    body = re.sub(r"<table>", '<table class="%s">' % cls["table"], body)
+    body = re.sub(r"<table>", '<div class="overflow-x-auto my-6 rounded-xl border border-light-outline-variant"><table class="%s">' % cls["table"], body)
+    body = body.replace("</table>", "</table></div>")
     body = re.sub(r"<pre>", '<pre class="%s">' % cls["pre"], body)
     body = re.sub(r"<code>(?!.*class=)", '<code class="%s">' % cls["code"], body)
     # table cells
@@ -93,6 +94,13 @@ def _style_html(body: str, cls: dict) -> str:
         r"<img ",
         '<img class="mx-auto w-full max-w-[300px] rounded-xl border border-light-outline-variant" ',
         body)
+    body = re.sub(r"<a href=", '<a class="text-light-primary underline underline-offset-2" href=', body)
+    def _phone_fig(m):
+        block = m.group(0)
+        if "screen-" in block and "phone-shot" not in block:
+            return block.replace('<figure class="my-8">', '<figure class="my-8 phone-shot">', 1)
+        return block
+    body = re.sub(r'<figure class="my-8">.*?</figure>', _phone_fig, body, flags=re.S)
     return body
 
 
@@ -136,7 +144,7 @@ def _enhance_images(body: str) -> str:
     return re.sub(r"<img [^>]*>", repl, body)
 
 
-def build_page(md_text: str, lang: str, meta: dict, shell: tuple) -> str:
+def build_page(md_text: str, lang: str, meta: dict, shell: tuple, prev=None, next=None) -> str:
     head, header, footer = shell
     cls = _classes()
 
@@ -152,8 +160,27 @@ def build_page(md_text: str, lang: str, meta: dict, shell: tuple) -> str:
     eyebrow = meta.get("eyebrow", "iPhone Guide" if lang == "en" else "iPhone 指南")
 
     lang_attr = "en" if lang == "en" else "zh-CN"
+    back_label = "← Back to Blog" if lang == "en" else "← 返回博客"
+    blog_label = "Blog" if lang == "en" else "博客"
+    article_nav = (
+        '<nav aria-label="Article" class="article-nav flex flex-wrap items-center gap-2 text-sm mb-8">'
+        '<a href="/guides/">%s</a><span class="text-light-on-surface-variant">/</span>'
+        '<span class="text-light-on-surface-variant">%s</span></nav>'
+        % (back_label, html.escape(title)))
+    prev_next = ""
+    if prev or next:
+        items = []
+        if prev:
+            items.append('<a href="/%s/%s/" class="article-nav">%s</a>' % (prev["section"], prev["slug"], html.escape(prev["meta"].get("title", ""))))
+        if next:
+            items.append('<a href="/%s/%s/" class="article-nav">%s</a>' % (next["section"], next["slug"], html.escape(next["meta"].get("title", ""))))
+        prev_next = (
+            '<nav aria-label="More articles" class="article-nav mt-12 pt-6 border-t border-light-outline-variant flex flex-col sm:flex-row justify-between gap-4">'
+            '<a href="/guides/" class="article-nav">%s</a>%s</nav>'
+            % (blog_label, "".join(items)))
     prose = (
-        '<article class="max-w-prose">\n%s\n</article>' % body)
+        '%s<article class="article-body max-w-prose">\n%s\n</article>%s'
+        % (article_nav, body, prev_next))
 
     head_out = head
     # The shell's head carries the home page's metadata; build.py replaces
@@ -220,9 +247,22 @@ def main() -> int:
         print("no content pages found")
         return 0
 
+    groups = {}
+    for section, slug, lang, path in pages:
+        groups.setdefault(lang, []).append((section, slug, path))
+    for lang in groups:
+        groups[lang].sort(key=lambda x: x[1])
     for section, slug, lang, path in pages:
         meta, body = split_front_matter(path.read_text(encoding="utf-8"))
-        out = build_page(body, lang, meta, shell)
+        ordered = groups[lang]
+        idx = next(i for i, x in enumerate(ordered) if x[0] == section and x[1] == slug)
+        def _neighbor(i):
+            if i < 0 or i >= len(ordered):
+                return None
+            sec, sl, pth = ordered[i]
+            m2, _ = split_front_matter(pth.read_text(encoding="utf-8"))
+            return {"section": sec, "slug": sl, "meta": m2}
+        out = build_page(body, lang, meta, shell, _neighbor(idx - 1), _neighbor(idx + 1))
         target = ROOT / "build" / "content" / lang / section / slug
         target.mkdir(parents=True, exist_ok=True)
         (target / "index.html").write_text(out, encoding="utf-8")

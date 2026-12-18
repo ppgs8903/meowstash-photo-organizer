@@ -651,12 +651,23 @@ def inject_homepage_content_links(html: str, out_name: str, lang: str) -> str:
         heading = "博客：iPhone 照片整理技巧"
         blurb = "针对真实搜索问题的直白回答，不带任何推销。"
 
+    thumbs = {
+        "delete-screenshots-iphone": "screen-blurry.png",
+        "free-up-iphone-storage": "screen-albums.png",
+        "go-through-thousands-of-photos": "screen-drawer.png",
+        "how-to-organize-iphone-photos": "screen-sort.png",
+        "manage-large-iphone-photo-library": "screen-masonry.png",
+        "organize-photos-into-albums-iphone": "screen-albums.png",
+        "remove-photos-from-album-iphone": "screen-drawer.png",
+    }
     cards = []
     for page in mine:
         title = page["meta"].get("title", "")
         desc = page["meta"].get("description", "")
         href = f"{up}{prefix}{page['section']}/{page['slug']}/"
+        thumb = thumbs.get(page["slug"], "screen-sort.png")
         cards.append(f"""          <a href="{href}" class="group flex flex-col gap-2 rounded-xl border border-light-outline-variant bg-light-surface-bright p-5 hover:border-light-primary">
+            <img src="{up}assets/img/{thumb}" alt="{title}" class="w-full h-36 object-cover rounded-lg border border-light-outline-variant" width="642" height="1380" loading="lazy">
             <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">{title}</span>
             <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">{desc}</span>
           </a>""")
@@ -671,6 +682,62 @@ def inject_homepage_content_links(html: str, out_name: str, lang: str) -> str:
 """
 
     return html[:pos] + block + html[pos:]
+
+
+def inject_guides_index(html: str, out_name: str, lang: str) -> str:
+    """Put a visual index of every Markdown article at the top of /guides/."""
+    if not out_name.endswith("guides/index.html"):
+        return html
+    pages = [p for p in _content_pages() if p["lang"] == lang]
+    if not pages:
+        return html
+    import posixpath
+    thumbs = {
+        "delete-screenshots-iphone": "screen-blurry.png",
+        "free-up-iphone-storage": "screen-albums.png",
+        "go-through-thousands-of-photos": "screen-drawer.png",
+        "how-to-organize-iphone-photos": "screen-sort.png",
+        "manage-large-iphone-photo-library": "screen-masonry.png",
+        "organize-photos-into-albums-iphone": "screen-albums.png",
+        "remove-photos-from-album-iphone": "screen-drawer.png",
+    }
+    start = posixpath.dirname(out_name) or "."
+    def rel(route):
+        if route.startswith("/zh-cn"):
+            target = route
+        else:
+            target = route if lang == "en" else "/zh-cn" + route
+        r = posixpath.relpath(target.strip("/") or ".", start)
+        return r + "/"
+    cards = []
+    for p in pages:
+        title = p["meta"].get("title", "")
+        desc = p["meta"].get("description", "")
+        href = rel(p["route"])
+        thumb = thumbs.get(p["slug"], "screen-sort.png")
+        asset = posixpath.relpath("assets/img/" + thumb, start)
+        cards.append(
+            '          <a href="%s" class="group flex flex-col gap-3 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-4 hover:border-light-primary">\n'
+            '            <img src="%s" alt="%s" class="w-full h-44 object-cover rounded-lg border border-light-outline-variant" loading="lazy">\n'
+            '            <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">%s</span>\n'
+            '            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">%s</span>\n'
+            '          </a>' % (href, asset, title.replace('"', '&quot;'), title, desc))
+    if lang == "en":
+        heading = "Latest articles"
+        blurb = "Practical iPhone photo organization guides, written in plain language."
+    else:
+        heading = "最新文章"
+        blurb = "实用的 iPhone 照片整理指南，讲人话、可照着做。"
+    block = (
+        '\n      <section id="blog-index" class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-section">\n'
+        '        <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">%s</h2>\n'
+        '        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose mt-3">%s</p>\n'
+        '        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md mt-gutter-lg">\n%s\n        </div>\n'
+        '      </section>\n' % (heading, blurb, "\n".join(cards)))
+    m = re.search(r"<main[^>]*>.*?</section>", html, re.S)
+    if not m:
+        return html
+    return html[:m.end()] + block + html[m.end():]
 
 
 ICON_SPAN = re.compile(
@@ -852,6 +919,153 @@ def inject_updated_at(html: str, out_name: str, lang: str, updated: str) -> str:
           <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">{copy}</p>"""
     at = footer_start + anchor.end()
     return html[:at] + stamp + copyright_line + html[at:]
+
+
+
+def _rel_href(out_name: str, route: str, lang: str) -> str:
+    """Relative URL from an output page to a route in the same language."""
+    import posixpath
+    target = route if lang == "en" else "/zh-cn" + (route if route != "/" else "/")
+    is_file = "." in target.rsplit("/", 1)[-1]
+    target_dir = target.strip("/") or "."
+    start = posixpath.dirname(out_name) or "."
+    rel = posixpath.relpath(target_dir, start)
+    if is_file:
+        return rel
+    return rel if rel.endswith("/") else rel + "/"
+
+
+def inject_blog_nav(html: str, out_name: str, lang: str) -> str:
+    """Add the Blog entry to the primary navigation (top of every page)."""
+    label = "Blog" if lang == "en" else "博客"
+    href = _rel_href(out_name, "/guides/", lang)
+    m = re.search(r'<nav aria-label="Primary"[^>]*>.*?</nav>', html, re.S)
+    if not m:
+        return html
+    if ">%s</a>" % label in m.group(0):
+        return html
+    link = ('          <a href="%s" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">%s</a>\n' % (href, label))
+    block = m.group(0)
+    new = block.replace("</nav>", link + "        </nav>", 1)
+    return html[:m.start()] + new + html[m.end():]
+
+
+def rebuild_footer(html: str, out_name: str, lang: str, updated: str = "") -> str:
+    """Replace the footer with a clean, localized five-column layout."""
+    if "<footer" not in html:
+        return html
+    zh = lang.startswith("zh")
+
+    def href(route, anchor=""):
+        h = _rel_href(out_name, route, lang)
+        return h + anchor
+
+    import posixpath
+    home = href("/")
+    start = posixpath.dirname(out_name) or "."
+    icon_base = posixpath.relpath("assets/img/app-icon-1024", start)
+    icon_webp = icon_base + ".webp"
+    icon_png = icon_base + ".png"
+
+    if zh:
+        tagline = "你的照片，井然有序。你的时间，由你掌控。"
+        blurb = "100% 本地运行的 iPhone 相册整理工具。"
+        cols = [
+            ("产品", [
+                ("功能", href("/features/")),
+                ("价格与方案", href("/pricing/")),
+                ("常见问题", href("/faq/")),
+                ("下载", href("/download/")),
+            ]),
+            ("了解", [
+                ("对比 MeowStash", href("/compare/")),
+                ("本地隐私", href("/privacy-on-device/")),
+                ("最佳照片整理 App", href("/best-photo-organizer/")),
+            ]),
+            ("法律", [
+                ("隐私政策", href("/legal/", "#privacy")),
+                ("使用条款与 EULA", href("/legal/", "#terms")),
+                ("订阅与退款政策", href("/legal/", "#subscription-terms")),
+                ("完整隐私政策", href("/privacy/")),
+            ]),
+            ("支持", [
+                ("联系支持", "mailto:cypher8903@protonmail.com"),
+                ("报告问题", "https://github.com/ppgs8903/meowstash-photo-organizer/issues"),
+                ("App Store", "https://apps.apple.com/app/id6844024603"),
+                ("AI 与机器可读", href("/llms.txt")),
+                ("AI 全文", href("/llms-full.txt")),
+            ]),
+        ]
+        updated_label = "内容最后更新"
+        rights = "保留所有权利。"
+    else:
+        tagline = "Your Photos, Organized. Your Time, Yours."
+        blurb = "A 100% on-device photo organizer for iPhone."
+        cols = [
+            ("Product", [
+                ("Features", href("/features/")),
+                ("Pricing & Plans", href("/pricing/")),
+                ("FAQ & Help Center", href("/faq/")),
+                ("Download", href("/download/")),
+            ]),
+            ("Learn", [
+                ("Compare MeowStash", href("/compare/")),
+                ("On-device privacy", href("/privacy-on-device/")),
+                ("Best photo organizer apps", href("/best-photo-organizer/")),
+            ]),
+            ("Legal", [
+                ("Privacy Policy", href("/legal/", "#privacy")),
+                ("Terms of Use & EULA", href("/legal/", "#terms")),
+                ("Subscription & Refund Policy", href("/legal/", "#subscription-terms")),
+                ("Privacy Policy (full)", href("/privacy/")),
+            ]),
+            ("Support", [
+                ("Support", "mailto:cypher8903@protonmail.com"),
+                ("Report an Issue", "https://github.com/ppgs8903/meowstash-photo-organizer/issues"),
+                ("App Store", "https://apps.apple.com/app/id6844024603"),
+                ("AI & machine-readable", href("/llms.txt")),
+                ("Full text for AI", href("/llms-full.txt")),
+            ]),
+        ]
+        updated_label = "Content last updated"
+        rights = "All rights reserved."
+
+    col_html = []
+    for title, links in cols:
+        anchors = "\n".join(
+            '          <a class="ms-footer-link" href="%s">%s</a>' % (u, t)
+            for t, u in links)
+        col_html.append(
+            '        <div class="ms-footer-col">\n'
+            '          <span class="ms-footer-title">%s</span>\n%s\n'
+            '        </div>' % (title, anchors))
+
+    year = datetime.now(tz=timezone.utc).year
+    stamp = ""
+    if updated:
+        stamp = ('<span data-updated-at="%s">%s: %s</span>'
+                 % (updated, updated_label, updated))
+    footer = (
+        '<footer class="bg-light-surface-container-low border-t border-light-outline-variant">\n'
+        '  <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl">\n'
+        '    <div class="ms-footer-grid">\n'
+        '      <div class="ms-footer-col">\n'
+        '        <div class="flex items-center gap-gutter-sm">\n'
+        '          <picture><source srcset="%s" type="image/webp"><img src="%s" alt="MeowStash icon" class="w-8 h-8 rounded-sm object-cover" width="1024" height="1024"></picture>\n'
+        '          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MeowStash</span>\n'
+        '        </div>\n'
+        '        <p class="ms-footer-text">%s</p>\n'
+        '        <p class="ms-footer-muted">%s</p>\n'
+        '      </div>\n%s\n'
+        '    </div>\n'
+        '    <div class="ms-footer-bottom">\n'
+        '      <span>&copy; %d MeowStash. %s</span>\n'
+        '      %s\n'
+        '    </div>\n'
+        '  </div>\n'
+        '</footer>' % (icon_webp, icon_png, tagline, blurb,
+                       "\n".join(col_html), year, rights, stamp))
+    return re.sub(r"<footer\b.*?</footer>", lambda _m: footer, html, count=1, flags=re.S)
 
 
 def minify_assets() -> None:
@@ -1297,6 +1511,7 @@ def main() -> None:
             html = inject_lazy_images(html)
             html = inject_skip_link(html, lang)
             html = inject_homepage_content_links(html, out_name, lang)
+            html = inject_guides_index(html, out_name, lang)
             html = inject_analytics(html, out_name)
             html = inject_google_tag(html, out_name)
             html = inject_llms_links(html, out_name, lang)
@@ -1305,6 +1520,8 @@ def main() -> None:
             html = inject_legal_links(html, out_name, lang)
             html = inject_app_store_footer(html, lang)
             html = inject_updated_at(html, out_name, lang, updated)
+            html = inject_blog_nav(html, out_name, lang)
+            html = rebuild_footer(html, out_name, lang, updated)
             out = DIST / out_name
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(html, encoding="utf-8")
@@ -1457,6 +1674,8 @@ def main() -> None:
         html = inject_legal_links(html, out_name, lang)
         html = inject_app_store_footer(html, lang)
         html = inject_updated_at(html, out_name, lang, updated)
+        html = inject_blog_nav(html, out_name, lang)
+        html = rebuild_footer(html, out_name, lang, updated)
         out = DIST / out_name
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")

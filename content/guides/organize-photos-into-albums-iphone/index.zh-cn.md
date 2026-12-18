@@ -7,7 +7,17 @@ eyebrow: iPhone 指南
 
 往相簿里加照片，两张的事，也就两步。加到几百张，就变成十分钟的事。
 
-先看苹果官方的做法：
+先| 步骤 | 发生什么 | 能否撤销 |
+| --- | --- | --- |
+| 选择相册 | 照片进入该相册的待执行队列 | 执行前可以 |
+| 复核队列 | 检查每一条归档决定 | 可以 |
+| 执行队列 | 最多 100 张照片归入相册 | 之后可从相册移除 |
+
+- [从相册移除照片](/guides/remove-photos-from-album-iphone/)
+- [整理 iPhone 照片](/guides/how-to-organize-iphone-photos/)
+- [大图库怎么管](/guides/manage-large-iphone-photo-library/)
+
+看苹果官方的做法：
 
 1. 打开"照片"，进"相簿"。
 2. 点左上角 +，选"新建相簿"。

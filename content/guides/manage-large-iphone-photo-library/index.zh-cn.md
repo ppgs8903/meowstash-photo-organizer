@@ -7,7 +7,17 @@ eyebrow: iPhone 指南
 
 照片过了几万张，这就不再是分类问题，是时间问题。这件事得小到明天你还愿意再干一次。
 
-有两篇帖子比我说得清楚。r/ios：["I have 300000+ photos in my iphone camera roll and nothing works"](https://www.reddit.com/r/ios/comments/1klaxf6/i_have_300000_photos_in_my_iphone_camera_roll_and/)。r/ApplePhotos：["I have over 300 thousand photos in my phone, I no longer want that many"](https://www.reddit.com/r/ApplePhotos/comments/1wqg5zz/i_have_over_300_thousand_photos_in_my_phone_i_no/)。
+有| 图库规模 | 每批数量 | 建议次数 |
+| --- | --- | --- |
+| 5,000 张 | 每次最多 100 张 | 3–5 次 |
+| 20,000 张 | 每次最多 100 张 | 10–15 次短时间整理 |
+| 20,000+ 张 | 每次最多 100 张 | 10–15 次短时间整理 |
+
+- [快速过完几千张照片](/guides/go-through-thousands-of-photos/)
+- [整理 iPhone 照片](/guides/how-to-organize-iphone-photos/)
+- [释放 iPhone 空间](/guides/free-up-iphone-storage/)
+
+两篇帖子比我说得清楚。r/ios：["I have 300000+ photos in my iphone camera roll and nothing works"](https://www.reddit.com/r/ios/comments/1klaxf6/i_have_300000_photos_in_my_iphone_camera_roll_and/)。r/ApplePhotos：["I have over 300 thousand photos in my phone, I no longer want that many"](https://www.reddit.com/r/ApplePhotos/comments/1wqg5zz/i_have_over_300_thousand_photos_in_my_phone_i_no/)。
 
 没有一个回帖的人找到了一下午就能搞定的办法。大家最后落到的都是同一句无聊的话：小块来，一天十几二十分钟，从最老的开始。
 

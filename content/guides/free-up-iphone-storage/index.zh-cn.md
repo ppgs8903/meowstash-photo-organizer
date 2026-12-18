@@ -5,7 +5,22 @@ description: 你的 iPhone 照片空间到底被什么占了，「优化储存�
 eyebrow: iPhone 指南
 ---
 
+
 如果你的 iPhone 存储条红了，照片通常不是你以为的那个原因。下面是真实情况，以及真正管用的办法。
+
+![归档进相册只是引用原文件，不会让存储占用翻倍。](/assets/img/screen-albums.png "归档进相册只是引用原文件，不会让存储占用翻倍。")
+
+
+| 占用空间的内容 | 是否适合先清理 | 说明 |
+| --- | --- | --- |
+| 重复照片 | 是 | 保留最清晰的一张 |
+| 截屏 | 是 | 先检查收据和票据 |
+| 大视频 | 是 | 删除前确认 iCloud 备份 |
+| 模糊照片 | 通常可以 | 放大确认后再删 |
+
+- [清理 iPhone 截图](/guides/delete-screenshots-iphone/)
+- [大图库怎么管](/guides/manage-large-iphone-photo-library/)
+- [把照片归入相簿](/guides/organize-photos-into-albums-iphone/)
 
 ## 第一步：先看清楚到底是谁占了空间
 

@@ -5,7 +5,22 @@ description: Where your iPhone photo storage actually goes, why "optimize storag
 eyebrow: iPhone Guide
 ---
 
+
 If your iPhone storage bar is red, the photos are usually not the reason people expect. Here is what is really going on, and what actually helps.
+
+![Sorting into albums references the original files, so it never doubles your storage.](/assets/img/screen-albums.png "Sorting into albums references the original files, so it never doubles your storage.")
+
+
+| What takes space | Safe to clear first | Notes |
+| --- | --- | --- |
+| Duplicate photos | Yes | Keep the sharpest copy |
+| Screenshots | Yes | Review receipts and tickets first |
+| Large videos | Yes | Check iCloud backups before deleting |
+| Blurry photos | Usually | Review at full size before deleting |
+
+- [Delete Screenshots Iphone](/guides/delete-screenshots-iphone/)
+- [Manage Large Iphone Photo Library](/guides/manage-large-iphone-photo-library/)
+- [Organize Photos Into Albums Iphone](/guides/organize-photos-into-albums-iphone/)
 
 ## First: check what is actually taking the room
 

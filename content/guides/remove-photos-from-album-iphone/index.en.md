@@ -5,9 +5,23 @@ description: Three ways to take a photo out of an iPhone album - and why "Remove
 eyebrow: iPhone Guide
 ---
 
+
 Removing a photo from an album and deleting the photo are two different operations, and the difference matters more than most guides admit.
 
-- **Delete Photo** removes the file from your library. It is gone from every album, and it goes to Recently Deleted for 30 days.
+![Removing a photo from an album only removes the album reference, not the original file.](/assets/img/screen-albums.png "Removing a photo from an album only removes the album reference, not the original file.")
+
+
+| Action | Removes from album | Deletes original file | Where to undo |
+| --- | --- | --- | --- |
+| Remove from album | Yes | No | Photos app |
+| Delete photo | Yes | Yes (Recently Deleted, 30 days) | Recently Deleted |
+| MeowStash album move | Yes | No | Album / review queue |
+
+- [Organize Photos Into Albums Iphone](/guides/organize-photos-into-albums-iphone/)
+- [How To Organize Iphone Photos](/guides/how-to-organize-iphone-photos/)
+- [Delete Screenshots Iphone](/guides/delete-screenshots-iphone/)
+
+ **Delete Photo** removes the file from your library. It is gone from every album, and it goes to Recently Deleted for 30 days.
 - **Remove from Album** takes the photo out of that one album. The file stays in your library, and it stays in every other album.
 
 Most people who search for this want the second one and end up doing the first one by accident. Here is how to tell them apart.

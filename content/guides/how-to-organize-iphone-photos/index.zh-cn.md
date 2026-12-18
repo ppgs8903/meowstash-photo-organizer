@@ -7,7 +7,17 @@ eyebrow: iPhone 指南
 
 一口气把整个相机胶卷清完，这事基本不成立。大多数人划到六百来张就停了，一年后回去看还是老样子。
 
-管用的做法小很多：一天清一百张，而且动手之前能先看一眼自己选了什么。
+管| 方式 | 单击归档 | 写入前复核 | 离线可用 |
+| --- | --- | --- | --- |
+| 照片 App | 有限 | 可以 | 可以 |
+| 云端 AI 整理工具 | 可以 | 视产品而定 | 不可以 |
+| MeowStash | 可以 | 可以——批量复核队列 | 可以 |
+
+- [快速过完几千张照片](/guides/go-through-thousands-of-photos/)
+- [把照片归入相簿](/guides/organize-photos-into-albums-iphone/)
+- [从相册移除照片](/guides/remove-photos-from-album-iphone/)
+
+用的做法小很多：一天清一百张，而且动手之前能先看一眼自己选了什么。
 
 ## Photos 自带的其实不少
 

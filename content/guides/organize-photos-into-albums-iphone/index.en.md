@@ -7,7 +7,17 @@ eyebrow: iPhone Guide
 
 Adding photos to an album takes two seconds. Then it takes ten minutes.
 
-The Apple way, for reference:
+T| Step | What happens | Can undo |
+| --- | --- | --- |
+| Pick an album | The photo is queued for that album | Yes, before running the queue |
+| Review the queue | Check every queued assignment | Yes |
+| Run the queue | Up to 100 photos are added to albums | Remove from album later |
+
+- [Remove Photos From Album Iphone](/guides/remove-photos-from-album-iphone/)
+- [How To Organize Iphone Photos](/guides/how-to-organize-iphone-photos/)
+- [Manage Large Iphone Photo Library](/guides/manage-large-iphone-photo-library/)
+
+he Apple way, for reference:
 
 1. Open Photos, go to Albums.
 2. Tap + then New Album.

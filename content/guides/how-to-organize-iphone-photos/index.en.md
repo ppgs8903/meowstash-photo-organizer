@@ -7,7 +7,17 @@ eyebrow: iPhone Guide
 
 Sitting down to clear your whole camera roll in one evening doesn't work. Most people find that out around photo 600, stop, and a year later the roll looks the same.
 
-What does work is smaller. A hundred photos a day, and a way to see what you picked before it actually runs.
+W| Approach | One-tap filing | Review before write | Works offline |
+| --- | --- | --- | --- |
+| Photos app | Limited | Yes | Yes |
+| Cloud AI sorters | Yes | Varies | No |
+| MeowStash | Yes | Yes - batch review queue | Yes |
+
+- [Go Through Thousands Of Photos](/guides/go-through-thousands-of-photos/)
+- [Organize Photos Into Albums Iphone](/guides/organize-photos-into-albums-iphone/)
+- [Remove Photos From Album Iphone](/guides/remove-photos-from-album-iphone/)
+
+hat does work is smaller. A hundred photos a day, and a way to see what you picked before it actually runs.
 
 ## Photos already sorts more than you think
 

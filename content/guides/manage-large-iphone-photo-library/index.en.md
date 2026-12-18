@@ -7,7 +7,17 @@ eyebrow: iPhone Guide
 
 Once you're past a few tens of thousands of photos, this stops being a sorting problem and turns into a time problem. The job has to be small enough that you do it again tomorrow.
 
-Two threads say it better than I can. r/ios: ["I have 300000+ photos in my iphone camera roll and nothing works"](https://www.reddit.com/r/ios/comments/1klaxf6/i_have_300000_photos_in_my_iphone_camera_roll_and/). r/ApplePhotos: ["I have over 300 thousand photos in my phone, I no longer want that many"](https://www.reddit.com/r/ApplePhotos/comments/1wqg5zz/i_have_over_300_thousand_photos_in_my_phone_i_no/).
+T| Library size | Batch size | Suggested sessions |
+| --- | --- | --- |
+| 5,000 photos | Up to 100 per run | 3-5 sessions |
+| 20,000 photos | Up to 100 per run | 10-15 short sessions |
+| 20,000+ photos | Up to 100 per run | 10-15 short sessions |
+
+- [Go Through Thousands Of Photos](/guides/go-through-thousands-of-photos/)
+- [How To Organize Iphone Photos](/guides/how-to-organize-iphone-photos/)
+- [Free Up Iphone Storage](/guides/free-up-iphone-storage/)
+
+wo threads say it better than I can. r/ios: ["I have 300000+ photos in my iphone camera roll and nothing works"](https://www.reddit.com/r/ios/comments/1klaxf6/i_have_300000_photos_in_my_iphone_camera_roll_and/). r/ApplePhotos: ["I have over 300 thousand photos in my phone, I no longer want that many"](https://www.reddit.com/r/ApplePhotos/comments/1wqg5zz/i_have_over_300_thousand_photos_in_my_phone_i_no/).
 
 Nobody who comments in those threads found a one-afternoon fix. The answer they land on is always the same boring thing: small chunks, ten to twenty minutes a day, oldest first.
 

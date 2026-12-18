@@ -5,9 +5,23 @@ description: Four ways to clear screenshots off an iPhone, and how MeowStash fil
 eyebrow: iPhone Guide
 ---
 
+
 Your camera roll is not really a camera roll any more. It is a receipts folder, a chat-log archive, a ticket wallet and a photo album, all stacked on top of each other in one endless grid. Most people find their screenshots before they find their photos.
 
-Apple's own Photos app has no filter for screenshots. You cannot sort them, you cannot select them in bulk, and you cannot send the whole pile anywhere. So people search the web, find a dozen different answers, and give up.
+![Flag blurry and duplicate shots first, then review the batch before anything is deleted.](/assets/img/screen-blurry.png "Flag blurry and duplicate shots first, then review the batch before anything is deleted.")
+
+
+| Method | Speed | Risk of deleting the wrong photo | Undo |
+| --- | --- | --- | --- |
+| Photos app manual select | Fast | Medium | Recently Deleted, 30 days |
+| Swipe-style cleaner apps | Very fast | High - deletions apply instantly | Recently Deleted, 30 days |
+| MeowStash | Medium | Low - every decision waits in a review queue | Recently Deleted, 30 days |
+
+- [How To Organize Iphone Photos](/guides/how-to-organize-iphone-photos/)
+- [Go Through Thousands Of Photos](/guides/go-through-thousands-of-photos/)
+- [Manage Large Iphone Photo Library](/guides/manage-large-iphone-photo-library/)
+
+pple's own Photos app has no filter for screenshots. You cannot sort them, you cannot select them in bulk, and you cannot send the whole pile anywhere. So people search the web, find a dozen different answers, and give up.
 
 Here is what actually works, cheapest method first.
 
