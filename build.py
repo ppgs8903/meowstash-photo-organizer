@@ -1077,6 +1077,45 @@ def rebuild_footer(html: str, out_name: str, lang: str, updated: str = "") -> st
     return html[:idx] + footer + html[end + len("</footer>"):]
 
 
+def inject_responsive_images(html: str, out_name: str) -> str:
+    """Add srcset/sizes for screenshot and app-icon pictures."""
+    import json, posixpath
+    meta_path = ROOT / "assets" / "img" / "responsive.json"
+    if not meta_path.exists():
+        return html
+    meta = json.loads(meta_path.read_text())
+    def repl(m):
+        open_tag, source_tag, base, rest, close_tag = m.groups()
+        fname = posixpath.basename(base) + ".png"
+        info = meta.get(fname)
+        if not info:
+            return m.group(0)
+        variants = list(info.get("variants", []))
+        srcset = ", ".join("%s-%d.webp %dw" % (base, w, w) for w in variants)
+        srcset += ", %s.webp %dw" % (base, info["width"])
+        sizes = "72px" if fname == "app-icon-1024.png" else "(max-width: 767px) 60vw, 360px"
+        new_source = '<source srcset="%s" sizes="%s" type="image/webp">' % (srcset, sizes)
+        return open_tag + new_source + rest + close_tag
+    html = re.sub(r'(<picture>)(<source srcset="([^"]+)\.webp" type="image/webp">)(.*?)(</picture>)', repl, html, flags=re.S)
+    return html
+
+
+def optimize_lcp(html: str) -> str:
+    """Make the first in-content screenshot eager with high fetch priority."""
+    main_pos = html.find("<main")
+    if main_pos < 0:
+        return html
+    head, tail = html[:main_pos], html[main_pos:]
+    m = re.search(r'<img\b[^>]*src="[^"]*screen-[^"]*"[^>]*>', tail)
+    if not m:
+        return html
+    tag = m.group(0)
+    tag = tag.replace(' loading="lazy"', '').replace(" loading='lazy'", '')
+    if "fetchpriority=" not in tag:
+        tag = tag[:-1] + ' fetchpriority="high">'
+    return head + tail[:m.start()] + tag + tail[m.end():]
+
+
 def minify_assets() -> None:
     """Minify the CSS/JS the site serves.
 
@@ -1531,6 +1570,8 @@ def main() -> None:
             html = inject_updated_at(html, out_name, lang, updated)
             html = inject_blog_nav(html, out_name, lang)
             html = rebuild_footer(html, out_name, lang, updated)
+            html = inject_responsive_images(html, out_name)
+            html = optimize_lcp(html)
             out = DIST / out_name
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(html, encoding="utf-8")
@@ -1685,6 +1726,8 @@ def main() -> None:
         html = inject_updated_at(html, out_name, lang, updated)
         html = inject_blog_nav(html, out_name, lang)
         html = rebuild_footer(html, out_name, lang, updated)
+        html = inject_responsive_images(html, out_name)
+        html = optimize_lcp(html)
         out = DIST / out_name
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")

@@ -1,0 +1,111 @@
+{
+ "app-icon-1024.png": {
+  "width": 1024,
+  "height": 1024,
+  "variants": [
+   72,
+   144,
+   288
+  ]
+ },
+ "screen-album-modal.png": {
+  "width": 636,
+  "height": 1376,
+  "variants": [
+   160,
+   240,
+   320,
+   480
+  ]
+ },
+ "screen-albums.png": {
+  "width": 638,
+  "height": 1388,
+  "variants": [
+   160,
+   240,
+   320,
+   480
+  ]
+ },
+ "screen-blurry.png": {
+  "width": 642,
+  "height": 1397,
+  "variants": [
+   160,
+   240,
+   320,
+   480
+  ]
+ },
+ "screen-drawer.png": {
+  "width": 642,
+  "height": 1397,
+  "variants": [
+   160,
+   240,
+   320,
+   480
+  ]
+ },
+ "screen-masonry.png": {
+  "width": 642,
+  "height": 1397,
+  "variants": [
+   160,
+   240,
+   320,
+   480
+  ]
+ },
+ "screen-multiselect.png": {
+  "width": 642,
+  "height": 1397,
+  "variants": [
+   160,
+   240,
+   320,
+   480
+  ]
+ },
+ "screen-ocr-search.png": {
+  "width": 642,
+  "height": 1392,
+  "variants": [
+   160,
+   240,
+   320,
+   480
+  ]
+ },
+ "screen-queue.png": {
+  "width": 642,
+  "height": 1397,
+  "variants": [
+   160,
+   240,
+   320,
+   480
+  ]
+ },
+ "screen-similar.png": {
+  "width": 642,
+  "height": 1397,
+  "variants": [
+   160,
+   240,
+   320,
+   480
+  ]
+ },
+ "screen-sort.png": {
+  "width": 634,
+  "height": 1380,
+  "variants": [
+   160,
+   240,
+   320,
+   480
+  ]
+ }
+}
