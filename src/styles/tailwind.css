@@ -58,15 +58,12 @@
 /* --- Footer (five columns, localized) ---------------------------------- */
 .ms-footer-grid {
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr;
-  gap: 2rem 1.5rem;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 2.5rem 2rem;
   align-items: start;
 }
-@media (max-width: 1023px) {
-  .ms-footer-grid { grid-template-columns: 1fr 1fr 1fr; }
-}
-@media (max-width: 639px) {
-  .ms-footer-grid { grid-template-columns: 1fr 1fr; }
+@media (max-width: 767px) {
+  .ms-footer-grid { grid-template-columns: 1fr; }
 }
 .ms-footer-col { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
 .ms-footer-title {
@@ -116,3 +113,10 @@
 .article-nav { max-width: 72ch; }
 .article-nav a { color: #00509D; text-decoration: none; font-weight: 600; }
 .article-nav a:hover { text-decoration: underline; }
+
+.iphone-shell.iphone-thumb {
+  display: block; padding: 5px; border-radius: 20px; background: #0B0F17;
+  box-shadow: 0 10px 24px rgba(15,23,42,.18), inset 0 0 0 1.5px #343b48;
+}
+.iphone-shell.iphone-thumb::before { display: none; }
+.iphone-shell.iphone-thumb img { border-radius: 15px !important; height: 11rem; object-fit: cover; }

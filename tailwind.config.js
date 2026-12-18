@@ -301,6 +301,8 @@ module.exports.content = [
   'src/pages/*.html',
   'src/pages/*.zh.html',
   'build/content/**/*.html',
+  'build.py',
+  'tools/build_content.py',
 ];
 
 // 跳转到正文链接（skip to content）由 build.py 在构建时注入，源码里
@@ -325,4 +327,10 @@ module.exports.safelist = [
   'focus:py-2',
   'focus:text-light-on-primary',
   'focus:not-sr-only',
+  'h-36',
+  'h-44',
+  'sm:grid-cols-2',
+  'lg:grid-cols-3',
+  'sm:flex-row',
+  'w-[300px]',
 ];

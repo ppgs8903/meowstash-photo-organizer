@@ -56,6 +56,7 @@ ROUTES = {
     "download": ("download.html", "/download/", "/zh-cn/download/"),
     # long-tail landing pages
     "guides": ("guides.html", "/guides/", "/zh-cn/guides/"),
+    "blog": ("blog.html", "/blog/", "/zh-cn/blog/"),
     "compare": ("compare.html", "/compare/", "/zh-cn/compare/"),
     "privacy": ("privacy-on-device.html", "/privacy-on-device/", "/zh-cn/privacy-on-device/"),
     "best": ("best-photo-organizer.html", "/best-photo-organizer/", "/zh-cn/best-photo-organizer/"),
@@ -686,7 +687,7 @@ def inject_homepage_content_links(html: str, out_name: str, lang: str) -> str:
 
 def inject_guides_index(html: str, out_name: str, lang: str) -> str:
     """Put a visual index of every Markdown article at the top of /guides/."""
-    if not out_name.endswith("guides/index.html"):
+    if not (out_name.endswith("guides/index.html") or out_name.endswith("blog/index.html")):
         return html
     pages = [p for p in _content_pages() if p["lang"] == lang]
     if not pages:
@@ -718,7 +719,7 @@ def inject_guides_index(html: str, out_name: str, lang: str) -> str:
         asset = posixpath.relpath("assets/img/" + thumb, start)
         cards.append(
             '          <a href="%s" class="group flex flex-col gap-3 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-4 hover:border-light-primary">\n'
-            '            <img src="%s" alt="%s" class="w-full h-44 object-cover rounded-lg border border-light-outline-variant" loading="lazy">\n'
+            '            <div class="iphone-shell iphone-thumb"><img src="%s" alt="%s" class="w-full h-44 object-cover" loading="lazy"></div>\n'
             '            <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">%s</span>\n'
             '            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">%s</span>\n'
             '          </a>' % (href, asset, title.replace('"', '&quot;'), title, desc))
@@ -938,7 +939,7 @@ def _rel_href(out_name: str, route: str, lang: str) -> str:
 def inject_blog_nav(html: str, out_name: str, lang: str) -> str:
     """Add the Blog entry to the primary navigation (top of every page)."""
     label = "Blog" if lang == "en" else "博客"
-    href = _rel_href(out_name, "/guides/", lang)
+    href = _rel_href(out_name, "/blog/", lang)
     m = re.search(r'<nav aria-label="Primary"[^>]*>.*?</nav>', html, re.S)
     if not m:
         return html
@@ -946,7 +947,12 @@ def inject_blog_nav(html: str, out_name: str, lang: str) -> str:
         return html
     link = ('          <a href="%s" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">%s</a>\n' % (href, label))
     block = m.group(0)
-    new = block.replace("</nav>", link + "        </nav>", 1)
+    # Put Blog immediately after Features, not at the end of the nav.
+    fm = re.search(r'<a href="[^"]*features[^"]*"[^>]*>.*?</a>\n?', block, re.S)
+    if fm:
+        new = block[:fm.end()] + link + block[fm.end():]
+    else:
+        new = block.replace("</nav>", link + "        </nav>", 1)
     return html[:m.start()] + new + html[m.end():]
 
 
@@ -976,19 +982,15 @@ def rebuild_footer(html: str, out_name: str, lang: str, updated: str = "") -> st
                 ("价格与方案", href("/pricing/")),
                 ("常见问题", href("/faq/")),
                 ("下载", href("/download/")),
-            ]),
-            ("了解", [
                 ("对比 MeowStash", href("/compare/")),
                 ("本地隐私", href("/privacy-on-device/")),
                 ("最佳照片整理 App", href("/best-photo-organizer/")),
             ]),
-            ("法律", [
+            ("法律、信任与支持", [
                 ("隐私政策", href("/legal/", "#privacy")),
                 ("使用条款与 EULA", href("/legal/", "#terms")),
                 ("订阅与退款政策", href("/legal/", "#subscription-terms")),
                 ("完整隐私政策", href("/privacy/")),
-            ]),
-            ("支持", [
                 ("联系支持", "mailto:cypher8903@protonmail.com"),
                 ("报告问题", "https://github.com/ppgs8903/meowstash-photo-organizer/issues"),
                 ("App Store", "https://apps.apple.com/app/id6844024603"),
@@ -1007,19 +1009,15 @@ def rebuild_footer(html: str, out_name: str, lang: str, updated: str = "") -> st
                 ("Pricing & Plans", href("/pricing/")),
                 ("FAQ & Help Center", href("/faq/")),
                 ("Download", href("/download/")),
-            ]),
-            ("Learn", [
                 ("Compare MeowStash", href("/compare/")),
                 ("On-device privacy", href("/privacy-on-device/")),
                 ("Best photo organizer apps", href("/best-photo-organizer/")),
             ]),
-            ("Legal", [
+            ("Legal, Trust & Support", [
                 ("Privacy Policy", href("/legal/", "#privacy")),
                 ("Terms of Use & EULA", href("/legal/", "#terms")),
                 ("Subscription & Refund Policy", href("/legal/", "#subscription-terms")),
                 ("Privacy Policy (full)", href("/privacy/")),
-            ]),
-            ("Support", [
                 ("Support", "mailto:cypher8903@protonmail.com"),
                 ("Report an Issue", "https://github.com/ppgs8903/meowstash-photo-organizer/issues"),
                 ("App Store", "https://apps.apple.com/app/id6844024603"),
@@ -1771,6 +1769,13 @@ META_EN = {
             "cleanup with a review step."),
         "priority": "0.8",
     },
+    "blog": {
+        "title": "MeowStash Blog: iPhone Photo Tips & Guides",
+        "description": (
+            "Practical guides for organizing iPhone photos, cleaning up "
+            "screenshots and duplicates, and keeping your camera roll tidy."),
+        "priority": "0.8",
+    },
     "compare": {
         "title": "MeowStash vs Swipewipe vs Slidebox — Photo Organizer Review",
         "description": (
@@ -1860,6 +1865,13 @@ META_ZH = {
             "清理截图，以及动手之前先复核一遍的安全批量清理流程。"),
         "priority": "0.8",
     },
+    "blog": {
+        "title": "MeowStash 博客：iPhone 照片整理技巧与指南",
+        "description": (
+            "实用的 iPhone 照片整理指南：清理截图与重复照片、整理大图库、"
+            "把照片归档进相册。"),
+        "priority": "0.8",
+    },
     "compare": {
         "title": "MeowStash vs Swipewipe vs Slidebox — 照片整理 App 对比",
         "description": (
@@ -1933,6 +1945,10 @@ PAGE_DESCRIPTIONS = {
             "A step-by-step workflow for sorting a large iPhone photo library "
             "into albums without lag: batched on-device indexing, batch review "
             "queue, cancellable decisions, and zero duplicate storage."),
+        "blog": (
+            "Practical iPhone photo organization guides: cleaning up "
+            "screenshots and duplicates, sorting large libraries, and filing "
+            "photos into albums."),
         "compare": (
             "An objective comparison of MeowStash, Swipewipe and Slidebox on "
             "album sorting, review-queue safety, privacy, storage footprint "
@@ -1972,6 +1988,9 @@ PAGE_DESCRIPTIONS = {
         "guides": (
             "批量整理超大 iPhone 照片库的分步教程：分批本地索引、批量复核队列、"
             "执行前可撤销、零额外存储占用。"),
+        "blog": (
+            "实用的 iPhone 照片整理指南：清理截图和重复照片、整理大图库、"
+            "把照片归档进相册。"),
         "compare": (
             "客观对比 MeowStash、Swipewipe 与 Slidebox 在相册整理、复核队列安全、"
             "隐私、存储占用和价格透明度上的差异。"),
@@ -2523,6 +2542,13 @@ def build_jsonld() -> dict:
             _app_node("en", "guides"),
             _faq_page(_page_faq("guides.html", "en")),
         ),
+        "blog": _graph(
+            _breadcrumbs("/blog/", "Blog"),
+            _collection_page(
+                "/blog/", "Blog",
+                _content_index("en")),
+            _app_node("en", "blog"),
+        ),
         "compare": _graph(
             _breadcrumbs("/compare/", "MeowStash vs Swipewipe & Slidebox"),
             _app_node("en", "compare"),
@@ -2579,6 +2605,13 @@ def build_jsonld() -> dict:
                 _content_index("zh-cn")),
             _app_node("zh-cn", "guides"),
             _faq_page(_page_faq("guides.html", "zh-cn")),
+        ),
+        "blog": _graph(
+            _breadcrumbs_zh("/zh-cn/blog/", "博客"),
+            _collection_page(
+                "/zh-cn/blog/", "博客",
+                _content_index("zh-cn")),
+            _app_node("zh-cn", "blog"),
         ),
         "compare": _graph(
             _breadcrumbs_zh("/zh-cn/compare/", "MeowStash vs Swipewipe vs Slidebox"),
