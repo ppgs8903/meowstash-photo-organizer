@@ -6,7 +6,7 @@
   font-style: normal;
   font-weight: 100 700;
   font-display: swap;
-  src: url(material-symbols-outlined-subset.woff2) format('woff2');
+  src: url(material-symbols-outlined-subset.woff2?v=2) format('woff2');
 }
 @font-face {
   font-family: 'Instrument Sans';
