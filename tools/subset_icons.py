@@ -41,6 +41,13 @@ ICON_RE = re.compile(
     re.I,
 )
 
+# Some icons are injected at build time rather than written into the
+# source pages.  Those carry their ligature in a data attribute, so the
+# text form above never sees them and the subsetter would drop the
+# glyph.  build.py is scanned for them here.
+DATA_ICON_RE = re.compile(r'data-icon="([a-z0-9_]{1,40})"', re.I)
+BUILD_SOURCES = [ROOT / "build.py"]
+
 
 def collect_icon_names() -> list[str]:
     names: set[str] = set()
@@ -49,6 +56,15 @@ def collect_icon_names() -> list[str]:
         for m in ICON_RE.finditer(text):
             name = m.group(1)
             if name:
+                names.add(name)
+    # Icons that are injected at build time live in a manifest in
+    # build.py rather than in the source pages.  The subsetter has to
+    # know about them or the glyph is missing from the font.
+    manifest = ROOT / "tools" / "icon_manifest.txt"
+    if manifest.exists():
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            name = line.strip()
+            if name and not name.startswith("#"):
                 names.add(name)
     return sorted(names)
 

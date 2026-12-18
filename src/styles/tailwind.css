@@ -23,6 +23,18 @@
    挤窄，而页面内联样式给的是 width:1em + overflow:hidden，挤窄就等于
    把字形裁掉半边。 */
 @layer base {
+  /* The icon ligature names live in a data attribute, not in the text
+     content, so a crawler reading the page does not pick up words like
+     "phone_iphone" out of the anchor text.  The glyph itself is
+     rendered from the same attribute, so nothing changes visually.
+
+     content: attr() only works on a replaced or ::before/::after
+     pseudo-element, which is why the span carries the class but the
+     text comes from the pseudo-element below. */
+  .material-symbols-outlined::before {
+    content: attr(data-icon);
+  }
+
   .material-symbols-outlined {
     font-family: 'Material Symbols Outlined';
     font-weight: normal;

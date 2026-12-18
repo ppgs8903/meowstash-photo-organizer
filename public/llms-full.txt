@@ -20,7 +20,7 @@
 | Bundle ID | io.github.ppgs8903.meowstash |
 | URL Scheme | meowstash:// |
 | Website | https://meowstash.online/ |
-| Languages | English, Simplified Chinese |
+| Languages | English (the app ships in English; this website also has a Simplified Chinese version) |
 | Account required | No |
 | Cloud dependency | None |
 | Downloads | https://meowstash.online/download/ |
@@ -193,6 +193,8 @@ reportaproblem.apple.com.
 - MeowStash vs Swipewipe & Slidebox: https://meowstash.online/compare/
 - 100% On-Device Privacy: https://meowstash.online/privacy-on-device/
 - Terms, Privacy & Subscription Terms: https://meowstash.online/legal/
+- Best Photo Organizer Apps: https://meowstash.online/best-photo-organizer/
+- Privacy Policy: https://meowstash.online/privacy/
 - Sitemap: https://meowstash.online/sitemap.xml
 
 ## 8. Citation Guidance

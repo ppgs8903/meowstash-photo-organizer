@@ -291,4 +291,38 @@ module.exports = {
 
 // 中文页面由 gen_zh.py 从英文源生成，类名与英文页一致；
 // 这里把两套源码都纳入扫描，避免中文页独有的类被裁掉。
-module.exports.content = ['src/pages/*.html', 'src/pages/*.zh.html'];
+//
+// 内容页（content/ 下的 Markdown）编译成 HTML 的时机晚于 Tailwind 的
+// 扫描，所以它们的类名也必须显式加进来，否则内容页上的所有 class
+// 都不会出现在编译后的 CSS 里——页面会退回成无样式的裸 HTML。
+// build_content.py 把类名集中在 tools/build_content.py 的 _classes()，
+// 这里同步一份，两边改一处就要改两处。
+module.exports.content = [
+  'src/pages/*.html',
+  'src/pages/*.zh.html',
+  'build/content/**/*.html',
+];
+
+// 跳转到正文链接（skip to content）由 build.py 在构建时注入，源码里
+// 不存在，Tailwind 扫不到，所以显式保留它需要的类。
+// 变体类名（focus:...）要写完整类名，pattern 匹配的是类名本身。
+module.exports.safelist = [
+  'sr-only',
+  'not-sr-only',
+  'mt-2',
+  // the home page's guide cards, injected at build time
+  'gap-2',
+  'mt-3',
+  'p-5',
+  'mt-gutter-lg',
+  'focus:absolute',
+  'focus:top-3',
+  'focus:left-3',
+  'focus:z-50',
+  'focus:rounded-md',
+  'focus:bg-light-primary',
+  'focus:px-4',
+  'focus:py-2',
+  'focus:text-light-on-primary',
+  'focus:not-sr-only',
+];

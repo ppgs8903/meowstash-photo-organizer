@@ -9,8 +9,10 @@
     "build": "python3 gen_zh.py && python3 build.py"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.17",
     "@tailwindcss/container-queries": "^0.1.1",
-    "@tailwindcss/forms": "^0.5.9"
+    "@tailwindcss/forms": "^0.5.9",
+    "clean-css": "^5.3.3",
+    "tailwindcss": "^3.4.17",
+    "terser": "^5.51.4"
   }
 }

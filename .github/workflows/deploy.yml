@@ -37,6 +37,15 @@ jobs:
       - name: Generate Chinese pages
         run: python gen_zh.py
 
+      - name: Refresh the App Store rating
+        run: |
+          # Google's "Software App" rich result needs a rating. The build
+          # only declares that type when a real rating exists, so refresh
+          # the cached rating here and let build.py pick it up. A failure
+          # here must not block the deploy: with no rating the site simply
+          # uses the WebSite node instead.
+          python3 tools/appstore_rating.py || echo "rating lookup failed; continuing without aggregateRating"
+
       - name: Build static site
         run: python build.py
         env:
@@ -69,7 +78,10 @@ jobs:
           test -f dist/sitemap.xml
           test -f dist/llms.txt
           test -f dist/llms-full.txt
-          test -f dist/llms-full.zh-cn.txt
+          # The Chinese knowledge base lives inside the Chinese site so a
+          # Chinese page never links out to the English root.
+          test -f dist/zh-cn/llms.txt
+          test -f dist/zh-cn/llms-full.txt
           test -f dist/.nojekyll
           test -f dist/site.webmanifest
           test -f dist/assets/vendor/tailwind.css
@@ -132,10 +144,25 @@ jobs:
             grep -q 'application/ld+json' "$f" || { echo "no JSON-LD in $f"; exit 1; }
             test "$(grep -o '<h1' "$f" | wc -l | tr -d ' ')" = "1" || { echo "bad h1 count in $f"; exit 1; }
           done
+          # every page must be reachable from the home page by internal
+          # links and within three clicks -- an orphan page is invisible
+          # to a crawler and a deep one is effectively buried
+          python3 tools/check_crawl.py dist
+          # the shipped CSS/JS must be minified: every page loads the
+          # same assets, so an unminified file is flagged once per page
+          for f in dist/assets/js/analytics.js dist/assets/js/google-analytics.js dist/assets/fonts/fonts.css; do
+            test -f "$f" || { echo "missing $f"; exit 1; }
+            lines=$(grep -c '' "$f" || true)
+            test "$lines" -le 2 || { echo "$f is not minified ($lines lines)"; exit 1; }
+          done
           # the sitemap must list every page of both languages -- the count is
           # derived from the built routes so a new page can never be forgotten
-          pages=$(python3 -c "import build; print(len(build.ROUTES) * 2)")
+          pages=$(python3 -c "import build; print(build.site_page_count())")
           test "$(grep -c '<loc>' dist/sitemap.xml)" = "$pages" || { echo "wrong sitemap size"; exit 1; }
+          # every Markdown content page must be linked from the home page of
+          # its own language.  A content page that only exists in the
+          # sitemap is invisible to a crawler that starts at the home page.
+          python3 tools/check_content_links.py dist
           echo "dist/ is ready ($(find dist -type f | wc -l) files)"
 
       - name: Check internal links

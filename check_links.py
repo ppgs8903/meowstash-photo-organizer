@@ -41,7 +41,12 @@ def main() -> None:
                 continue
             checked += 1
             path, _, frag = u.partition("#")
-            target = (here.parent / path).resolve() if path else here
+            if path.startswith("/"):
+                # root-absolute (used by the error pages so that a 404
+                # served at any URL depth still links back into the site)
+                target = (DIST / path.lstrip("/")).resolve()
+            else:
+                target = (here.parent / path).resolve() if path else here
             if target.is_dir():
                 target = target / "index.html"
             if not target.exists():

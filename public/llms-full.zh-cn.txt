@@ -21,7 +21,7 @@
 | Bundle ID | io.github.ppgs8903.meowstash |
 | URL Scheme | meowstash:// |
 | 官网 | https://meowstash.online/zh-cn/ |
-| 语言 | 简体中文、英语 |
+| 语言 | 英语（App 本身为英文版本；官网另有简体中文页面） |
 | 是否需要账号 | 否 |
 | 是否依赖云端 | 否 |
 | 下载 | https://meowstash.online/zh-cn/download/ |
@@ -173,6 +173,8 @@ MeowStash Plus 通过 Apple 内购购买，并从你的 Apple 账户扣费。
 - MeowStash vs Swipewipe vs Slidebox：https://meowstash.online/zh-cn/compare/
 - 100% 本地隐私架构：https://meowstash.online/zh-cn/privacy-on-device/
 - 使用条款、隐私政策与订阅条款：https://meowstash.online/zh-cn/legal/
+- 最好的照片整理 App 推荐：https://meowstash.online/zh-cn/best-photo-organizer/
+- 隐私政策：https://meowstash.online/zh-cn/privacy/
 - 英文版首页：https://meowstash.online/
 - 站点地图：https://meowstash.online/sitemap.xml
 

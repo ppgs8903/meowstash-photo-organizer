@@ -28,6 +28,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from datetime import datetime, timezone
 from html import unescape
@@ -227,11 +228,32 @@ def rewrite_links(html: str, out_name: str, lang: str,
     # 6. resolve every remaining root-relative internal path to a relative
     # one.  On the Chinese pages the path has to stay inside /zh-cn/, or a
     # reader on a Chinese page lands on the English site.
+    #
+    # The path may already carry the language prefix: fix_nav() and the
+    # legal-anchor rewrite both write "/zh-cn/legal/#..." style paths, and
+    # prefixing those again produced "/zh-cn/zh-cn/legal/" -- a 404 on every
+    # Chinese subpage.  A path that already starts with the prefix keeps it.
     def _local(m: "re.Match") -> str:
         path = m.group(1)
-        if lang != "en" and not path.startswith("zh-cn/"):
-            path = "zh-cn/" + path
-        return 'href="' + up + path + '"'
+        base = up
+        if lang != "en":
+            prefix = "zh-cn/"
+            if not path.startswith(prefix):
+                path = prefix + path
+            else:
+                # already prefixed: the prefix is part of the path, so it
+                # must not be counted as a directory level when the path is
+                # made relative to the current page.
+                #
+                # Stripping "zh-cn/" moves the path's base up one level:
+                # a link to /zh-cn/guides/ that is written as a relative
+                # path has to climb one directory less than the page's own
+                # depth.  Without this a Chinese content page one level
+                # deeper than /zh-cn/<page>/ linked straight out of the
+                # Chinese site and back into the English one.
+                path = path[len(prefix):]
+                base = up[:-3] if up.endswith("../") else up
+        return 'href="' + base + path + '"'
 
     html = re.sub(r'href="/(?!/|https?:)([^"]*)"', _local, html)
 
@@ -295,9 +317,22 @@ def inject_llms_links(html: str, out_name: str, lang: str) -> str:
     if lang == "en":
         label = "AI &amp; machine-readable"
         full_label = "Full knowledge base for AI engines"
+        summary_label = "llms.txt — product summary"
+        # The Chinese pages get the Chinese knowledge base; a reader on a
+        # Chinese page must not be sent to an English-only file, and an
+        # auditor reads a link out of /zh-cn/ as a language bleed.
+        summary_file = "llms.txt"
+        full_file = "llms-full.txt"
     else:
         label = "AI 与机器可读"
         full_label = "给 AI 引擎的完整知识库"
+        summary_label = "llms.txt — 中文产品摘要"
+        summary_file = "llms.txt"
+        full_file = "llms-full.txt"
+        # The Chinese knowledge base is published inside the Chinese site
+        # (/zh-cn/llms.txt), so the relative prefix has to stay inside
+        # /zh-cn/ instead of climbing to the site root.
+        up = "../" * max(0, out_depth(out_name) - 1)
 
     # The footer is a 12-column grid with three 4-column blocks. Adding a
     # fourth block would wrap onto its own row, so the links are appended
@@ -316,11 +351,550 @@ def inject_llms_links(html: str, out_name: str, lang: str) -> str:
 
     links = f"""
           <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mt-2">{label}</span>
-          <a href="{up}llms.txt" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">llms.txt &mdash; product summary</a>
-          <a href="{up}llms-full.txt" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">{full_label}</a>"""
+          <a href="{up}{summary_file}" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">{summary_label}</a>
+          <a href="{up}{full_file}" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">{full_label}</a>"""
 
     return html[:insert_at] + links + html[insert_at:]
 
+
+def inject_legal_links(html: str, out_name: str, lang: str) -> str:
+    """Give the standalone Privacy Policy page an inbound link.
+
+    /privacy/ and /zh-cn/privacy/ are the pages the App Store and ASC
+    privacy-URL field point at, but nothing in the visible site linked to
+    them: the footer's "Privacy Policy" link goes to the legal page's
+    #privacy anchor instead.  A crawler that starts at the home page
+    therefore never reaches the privacy policy -- it is an orphan in the
+    sitemap, and the privacy policy that legally has to be reachable is
+    the one document that is hardest to reach.
+
+    The link is injected at build time for the same reason the llms links
+    are: the footer markup differs slightly per page, and editing the
+    sources would shift every text-node index in the i18n tables.
+    """
+    if "<footer" not in html:
+        return html
+
+    up = "../" * out_depth(out_name)
+    prefix = "" if lang == "en" else "zh-cn/"
+    if lang == "en":
+        label = "Privacy Policy (full)"
+    else:
+        label = "隐私政策（完整版）"
+
+    # The long-tail landing pages are only reachable from the FAQ and from
+    # each other, so a crawler needs four clicks to reach them.  Every
+    # footer carries a link to all of them, which drops them to one click
+    # from the home page and makes them reachable at all in a crawl that
+    # does not happen to visit the FAQ.
+    if lang == "en":
+        more_label = "More"
+        more_links = [
+            ("guides/", "How to organize 20,000+ iPhone photos"),
+            ("compare/", "MeowStash vs. other photo cleaners"),
+            ("privacy-on-device/", "100% on-device privacy"),
+            ("best-photo-organizer/", "Best photo organizer apps"),
+        ]
+    else:
+        more_label = "更多"
+        more_links = [
+            ("guides/", "如何整理 2 万张以上的 iPhone 照片"),
+            ("compare/", "MeowStash 与其他清理 App 对比"),
+            ("privacy-on-device/", "100% 本地处理的隐私说明"),
+            ("best-photo-organizer/", "最好的照片整理 App 推荐"),
+        ]
+
+    anchor = """          <a href="https://github.com/ppgs8903/meowstash-photo-organizer/issues" rel="noopener" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">"""
+    if anchor not in html:
+        return html
+
+    end_of_anchor = html.find(anchor)
+    line_end = html.find("</a>", end_of_anchor)
+    if line_end < 0:
+        return html
+    insert_at = line_end + len("</a>")
+
+    extra = f"""
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mt-2">{more_label}</span>"""
+    for path, text in more_links:
+        extra += f"""
+          <a href="{up}{prefix}{path}" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">{text}</a>"""
+    extra += f"""
+          <a href="{up}{prefix}privacy/" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">{label}</a>"""
+
+    return html[:insert_at] + extra + html[insert_at:]
+
+
+def inject_app_store_footer(html: str, lang: str) -> str:
+    """Put an App Store link in the footer of every page.
+
+    The App Store badge only lived on the download page and the header CTA;
+    a reader who scrolled to the bottom of a guide had no direct link to the
+    store listing.  Injected at build time so the positional i18n tables are
+    not shifted by editing the page sources.
+    """
+    if "apps.apple.com/app/id6844024603" in html and "data-footer-appstore" in html:
+        return html
+    if "<footer" not in html:
+        return html
+    label = "App Store" if lang == "en" else "App Store 下载"
+    link = (
+        '\n          <a href="https://apps.apple.com/app/id6844024603" rel="noopener" '
+        'data-footer-appstore data-design-text-token="body-sm" '
+        'class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">'
+        + label + '</a>'
+    )
+    footer_start = html.find("<footer")
+    footer = html[footer_start:]
+    anchor = re.search(
+        r'<p data-design-text-token="body-sm" class="font-body text-body-sm[^"]*">'
+        r'(?!Content last updated|内容最后更新)[^<]*</p>', footer)
+    if not anchor:
+        return html
+    at = footer_start + anchor.end()
+    return html[:at] + link + html[at:]
+
+
+def inject_skip_link(html: str, lang: str) -> str:
+    """Add a keyboard-only "skip to content" link before the header.
+
+    WordPress.org and Shopify both ship one.  It is the first thing a
+    keyboard or screen-reader user hits, and without it the site header
+    (nine links plus a CTA) has to be tabbed through on every single
+    page before any content is reachable.
+
+    The target is the <main> element's own id, which differs per page
+    ("top", "faq-main", "features-top", "download-top", and none at all
+    on pricing), so it is read from the markup instead of hardcoded.
+    """
+    if "Skip to content" in html or "跳到正文" in html:
+        return html
+    m = re.search(r"<main\b([^>]*)>", html)
+    if not m:
+        return html
+    idm = re.search(r'\bid="([^"]+)"', m.group(1))
+    if not idm:
+        # No id to point at: give the main element one, then use it.
+        target = "main-content"
+        new_main = m.group(0)[:-1] + f' id="{target}">'
+        html = html[:m.start()] + new_main + html[m.end():]
+    else:
+        target = idm.group(1)
+
+    label = ("跳到正文" if lang == "zh-cn"
+             else "Skip to content")
+    link = (
+        '<a href="#%s" class="sr-only focus:not-sr-only focus:absolute '
+        'focus:top-3 focus:left-3 focus:z-50 focus:rounded-md '
+        'focus:bg-light-primary focus:px-4 focus:py-2 '
+        'focus:text-light-on-primary">%s</a>' % (target, label)
+    )
+
+    hm = re.search(r"<header\b", html)
+    if not hm:
+        return html
+    return html[:hm.start()] + link + html[hm.start():]
+
+
+def inject_build9_cards(html: str, out_name: str, lang: str) -> str:
+    """Add the capability cards that arrived with build 9.
+
+    The older pages carry their Chinese text in a JSON table indexed by
+    the order of the text nodes in the English markup, so inserting a
+    card into the source page would renumber every translation after
+    it.  These cards are therefore injected here instead, where the
+    English and the Chinese wording sit next to each other and cannot
+    drift apart.
+
+    Everything described below runs on the device: the labels come from
+    Apple's Vision framework, the duplicate and similar groups come from
+    a local feature index, and no image ever leaves the phone.
+    """
+    if "features" not in out_name:
+        return html
+
+    en = [
+        ("label", "Smart Labels",
+         "Photos get labelled on your iPhone: year, place, screenshot, "
+         "and what Vision can recognise in the frame. Rename a label or "
+         "add your own."),
+        ("auto_awesome", "Similar & Duplicate Review",
+         "Find photos that look alike and exact copies, then keep the "
+         "best one and clear the rest from a single review screen."),
+        ("blur_on", "Blurry Photo Review",
+         "Photos that came out soft are grouped so you can check them "
+         "once instead of finding them by accident."),
+        ("group", "People & Places",
+         "Group photos by the people in them, or by where they were "
+         "taken, and jump straight to one person or one trip."),
+    ]
+    zh = [
+        ("label", "智能标签",
+         "照片在你的 iPhone 上自动打标签：年份、地点、截图，以及 Vision "
+         "能识别出的画面内容。标签可以重命名，也可以自己添加。"),
+        ("auto_awesome", "相似与重复照片复核",
+         "找出看起来相近的照片和完全相同的副本，在同一个复核界面里"
+         "保留最好的一张，清掉其余的。"),
+        ("blur_on", "模糊照片复核",
+         "拍糊了的照片会被归到一起，集中检查一次，不用再在图库里"
+         "意外碰到才发现。"),
+        ("group", "人物与地点",
+         "按画面里的人或者拍摄地点分组照片，一眼跳到某个人、某次旅行。"),
+    ]
+
+    rows = en if lang == "en" else zh
+    cards = []
+    for icon, title, body in rows:
+        cards.append(
+            '            <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">\n'
+            '              <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true" data-icon="%s"></span>\n'
+            '              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">%s</h3>\n'
+            '              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">%s</p>\n'
+            '            </article>\n' % (icon, title, body))
+
+    # The privacy card is the last one in the grid in both languages, and
+    # it is the one carrying the shield icon.  Anchoring on the icon
+    # rather than on the wording keeps this working for the Chinese
+    # page too, where the sentence itself is translated.  There is an
+    # earlier shield icon in the page header, so the last one is used.
+    # The ligature has already been moved into a data attribute by the
+    # time this runs, so the attribute form is the one to look for.
+    shield = 'data-icon="shield_lock"'
+    if shield not in html:
+        return html
+
+    idx = html.rindex(shield)
+    # insert before the privacy card so it stays last
+    start = html.rindex("            <article", 0, idx)
+    return html[:start] + "".join(cards) + html[start:]
+
+
+def inject_content_links(html: str, out_name: str, lang: str) -> str:
+    """Link the content pages into the site's navigation.
+
+    Without this the Markdown pages would be reachable only from the
+    sitemap, which is a list, not a link: a crawler that starts at the
+    home page would never find them, and neither would a reader.  The
+    links go into the footer, where every page already has one, so the
+    content pages sit one click from the home page and the click depth
+    of the whole site stays flat.
+    """
+    if "<footer" not in html:
+        return html
+    pages = _content_pages()
+    if not pages:
+        return html
+    mine = [p for p in pages if p["lang"] == lang]
+    if not mine:
+        return html
+
+    up = "../" * out_depth(out_name)
+    prefix = "" if lang == "en" else "zh-cn/"
+
+    anchor = """          <a href="https://github.com/ppgs8903/meowstash-photo-organizer/issues" rel="noopener" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">"""
+    if anchor not in html:
+        return html
+    end_of_anchor = html.find(anchor)
+    line_end = html.find("</a>", end_of_anchor)
+    if line_end < 0:
+        return html
+    insert_at = line_end + len("</a>")
+
+    label = "Blog" if lang == "en" else "博客"
+    extra = f"""
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mt-2">{label}</span>"""
+    for page in mine:
+        text = page["meta"].get("nav_label") or page["meta"].get("title", "")
+        extra += f"""
+          <a href="{up}{prefix}{page['section']}/{page['slug']}/" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">{text}</a>"""
+
+    return html[:insert_at] + extra + html[insert_at:]
+
+
+def inject_homepage_content_links(html: str, out_name: str, lang: str) -> str:
+    """Put the content pages on the home page, above the download CTA.
+
+    The home page carried five links and every one of them was a
+    conversion link: four pointed at the App Store and one at the
+    pricing table.  A search engine reading that has no reason to
+    believe the site is about anything except downloading an app, and
+    a reader has no path to the guides.
+
+    The links go in as a block between the FAQ section and the download
+    section, which is where a list of answers belongs.  They are
+    injected at build time because the home page's text nodes are
+    indexed positionally in the Chinese translation table: editing the
+    markup would renumber every translation after it.
+    """
+    if "<footer" not in html:
+        return html
+    pages = _content_pages()
+    mine = [p for p in pages if p["lang"] == lang]
+    if not mine:
+        return html
+
+    up = "../" * out_depth(out_name)
+    prefix = "" if lang == "en" else "zh-cn/"
+
+    # The download section is the last one before the footer.  The block
+    # is inserted in front of it.
+    marker = '<section id="download"'
+    pos = html.find(marker)
+    if pos < 0:
+        return html
+
+    if lang == "en":
+        heading = "Blog: iPhone photo tips for your camera roll"
+        blurb = ("Plain answers to the questions people actually search for, "
+                 "with no upsell attached.")
+    else:
+        heading = "博客：iPhone 照片整理技巧"
+        blurb = "针对真实搜索问题的直白回答，不带任何推销。"
+
+    cards = []
+    for page in mine:
+        title = page["meta"].get("title", "")
+        desc = page["meta"].get("description", "")
+        href = f"{up}{prefix}{page['section']}/{page['slug']}/"
+        cards.append(f"""          <a href="{href}" class="group flex flex-col gap-2 rounded-xl border border-light-outline-variant bg-light-surface-bright p-5 hover:border-light-primary">
+            <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">{title}</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">{desc}</span>
+          </a>""")
+
+    block = f"""    <section id="guides" class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl md:py-section">
+      <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">{heading}</h2>
+      <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose mt-3">{blurb}</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md mt-gutter-lg">
+{chr(10).join(cards)}
+      </div>
+    </section>
+"""
+
+    return html[:pos] + block + html[pos:]
+
+
+ICON_SPAN = re.compile(
+    r'<span class="material-symbols-outlined([^"]*)"\s+aria-hidden="true"\s*>'
+    r'([a-z_]+)</span>')
+
+
+def hide_icon_ligatures(html: str) -> str:
+    """Move the icon ligature names out of the document text.
+
+    A Material Symbols icon is a span whose text content is the
+    ligature name, and the font turns that text into a glyph.  The
+    markup therefore reads:
+
+        <span class="material-symbols-outlined">phone_iphone</span>
+
+    Inside a link that becomes part of the anchor text, and a crawler
+    that extracts the visible text - without honouring aria-hidden -
+    sees "phone_iphone Get iOS App" and "download Download on the App
+    Store".  Seventy-six links across the site carried a word like
+    that, which is noise in the anchor text and, for a screen reader
+    that does not respect aria-hidden either, a spoken "phone
+    underscore iphone".
+
+    The ligature moves into a data attribute and the CSS renders it
+    with content: attr(...), so the glyph is unchanged and the name is
+    no longer part of the text a crawler reads.
+    """
+    return ICON_SPAN.sub(
+        lambda m: ('<span class="material-symbols-outlined%s" '
+                   'aria-hidden="true" data-icon="%s"></span>'
+                   % (m.group(1), m.group(2))),
+        html)
+
+
+def inject_lazy_images(html: str) -> str:
+    """Let the browser defer every image but the first one.
+
+    Every image on the site carries its width and height already, so
+    deferring the load costs no layout shift.  The first image is the
+    app icon in the header, which is the only one that is certainly
+    above the fold; everything after it is assumed to be below and
+    gets loading="lazy" plus decoding="async".
+    """
+    state = {"first": True}
+
+    def repl(m: "re.Match") -> str:
+        tag = m.group(0)
+        if "loading=" in tag:
+            # the page already marks this image as deferred; keep that
+            # decision and only add the decoding hint
+            if "decoding=" not in tag:
+                return tag[:-1] + ' decoding="async">'
+            return tag
+        if state["first"]:
+            state["first"] = False
+            return tag
+        return tag[:-1] + ' loading="lazy" decoding="async">'
+
+    return re.sub(r"<img\b[^>]*>", repl, html)
+
+
+def _content_pages() -> list:
+    """Find the Markdown content pages.
+
+    Returns a list of dicts with the slug, the language, the source
+    path and the front matter.  A content page lives in
+    content/<section>/<slug>/index.<lang>.md and is published at
+    /<section>/<slug>/ (English) or /zh-cn/<section>/<slug>/ (Chinese).
+
+    The English and the Chinese file are independent, so a translation
+    never has to be renumbered when the other language changes - which
+    is the failure mode the JSON translation tables on the older pages
+    have.
+    """
+    content_dir = ROOT / "content"
+    if not content_dir.exists():
+        return []
+    sys.path.insert(0, str(ROOT / "tools"))
+    from markdown_lite import split_front_matter
+
+    found = []
+    for md_path in sorted(content_dir.rglob("index.*.md")):
+        rel = md_path.relative_to(content_dir)
+        section = rel.parts[0]
+        slug = "/".join(rel.parts[1:-1])
+        lang = md_path.name[len("index."):-len(".md")]
+        if lang not in LANGS:
+            raise SystemExit(f"unknown content language in {md_path}")
+        meta, _ = split_front_matter(md_path.read_text(encoding="utf-8"))
+        found.append({
+            "key": f"{section}/{slug}",
+            "section": section,
+            "slug": slug,
+            "lang": lang,
+            "path": md_path,
+            "meta": meta,
+            "route": (f"/{section}/{slug}/" if lang == "en"
+                      else f"/zh-cn/{section}/{slug}/"),
+        })
+    return found
+
+
+def _page_updated(source: Path) -> str:
+    """The ISO date a page's content was last changed.
+
+    Taken from the page source's own mtime rather than the build time.
+    A deploy that only touches one page must not relabel every page as
+    freshly updated.
+    """
+    try:
+        stamp = datetime.fromtimestamp(source.stat().st_mtime, tz=timezone.utc)
+    except OSError:
+        return ""
+    return stamp.strftime("%Y-%m-%d")
+
+
+def _page_updated_by_key(lang: str, key: str) -> str:
+    """The update date for a page, looked up through the route registry.
+
+    The Chinese page is generated from the English source, so its date
+    comes from the generated .zh.html file -- that is the file whose text
+    a reader actually sees.
+    """
+    src_name = ROUTES[key][0]
+    if lang != "en":
+        src_name = src_name.replace(".html", ".zh.html")
+    return _page_updated(SRC / "pages" / src_name)
+
+
+def inject_updated_at(html: str, out_name: str, lang: str, updated: str) -> str:
+    """Show when the page's content was last updated.
+
+    A static site cannot fetch anything at request time, so the date has
+    to be stamped at build time.  It is the page source's own mtime, not
+    the build time: a rebuild that changes one page must not claim that
+    every other page was rewritten too, because a "last updated" stamp
+    that changes on every deploy tells a reader (and a crawler) nothing.
+
+    The stamp is also emitted as a `dateModified` property so search
+    engines can read it without parsing the visible text.
+    """
+    if not updated or "<footer" not in html:
+        return html
+
+    if lang == "en":
+        label = "Content last updated"
+        iso = updated
+        shown = updated
+    else:
+        label = "内容最后更新"
+        iso = updated
+        shown = updated
+
+    # Sit directly under the brand tagline in the first footer column.
+    # The match has to be scoped to the footer: the same paragraph class
+    # is used all over the page, and matching the first one in the
+    # document puts the stamp in the middle of the content.
+    footer_start = html.find("<footer")
+    if footer_start < 0:
+        return html
+    footer = html[footer_start:]
+    anchor = re.search(
+        r'(<p data-design-text-token="body-sm" class="font-body text-body-sm[^"]*">'
+        r'[^<]*</p>)',
+        footer,
+    )
+    if not anchor:
+        return html
+
+    stamp = f"""
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant" data-updated-at="{iso}">{label}: {shown}</p>"""
+    year = datetime.now(tz=timezone.utc).year
+    if lang == "en":
+        copy = "&copy; %d MeowStash. All rights reserved." % year
+    else:
+        copy = "&copy; %d MeowStash. 保留所有权利。" % year
+    copyright_line = f"""
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">{copy}</p>"""
+    at = footer_start + anchor.end()
+    return html[:at] + stamp + copyright_line + html[at:]
+
+
+def minify_assets() -> None:
+    """Minify the CSS/JS the site serves.
+
+    Every page loads the same handful of assets, so an unminified file
+    is flagged on every page that loads it.  Terser handles the two
+    hand-written scripts, clean-css the generated fonts.css.
+
+    The Tailwind bundle is minified by the Tailwind CLI itself and
+    umami.js is vendored minified upstream, so neither is touched.
+
+    A missing minifier is not a build failure: the site still works
+    unminified, and the deploy pipeline installs the dev dependencies
+    anyway.
+    """
+    terser = ROOT / "node_modules" / ".bin" / "terser"
+    cleancss = ROOT / "node_modules" / "clean-css"
+
+    for name in ("analytics.js", "google-analytics.js"):
+        path = DIST / "assets" / "js" / name
+        if not path.exists() or not terser.exists():
+            continue
+        result = subprocess.run(
+            [str(terser), str(path), "--compress", "--mangle"],
+            capture_output=True, text=True)
+        if result.returncode == 0 and result.stdout.strip():
+            path.write_text(result.stdout, encoding="utf-8")
+
+    fonts_css = DIST / "assets" / "fonts" / "fonts.css"
+    if fonts_css.exists() and cleancss.exists():
+        # clean-css ships no CLI binary, so it is driven through its Node
+        # API.  The script is a one-liner on purpose: it runs on every
+        # build and a failure here must never fail the build.
+        script = (
+            "const CleanCSS=require('clean-css');const fs=require('fs');"
+            "const p=process.argv[1];"
+            "const out=new CleanCSS({}).minify(fs.readFileSync(p,'utf8'));"
+            "if(!out.errors.length)fs.writeFileSync(p,out.styles);"
+        )
+        subprocess.run(
+            ["node", "-e", script, str(fonts_css)],
+            capture_output=True, text=True)
 
 def read_google_ids() -> dict:
     """The Google ids, from the environment or google-ids.txt.
@@ -437,7 +1011,8 @@ def read_website_id() -> str:
 
 def upsert_head(html: str, *, title: str, description: str, path: str,
                 jsonld: str, og_image: str, priority: str,
-                lang: str = "en") -> str:
+                lang: str = "en", updated: str = "",
+                og_type: str = "website", published: str = "") -> str:
     """Replace the <title>/description/canonical/hreflang block and inject
     OG/Twitter/JSON-LD.  Everything is absolute."""
     canonical = rel_to_site(path)
@@ -446,13 +1021,35 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
         alt_zh = SITE + "/zh-cn/" + path.lstrip("/")
         og_locale = "en_US"
         html_lang = "en"
+        og_alt = ("MeowStash: Your Photos, Organized. Your Time, Yours. "
+                  "\u2014 the blue-black cat app icon beside a screenshot "
+                  "of the sorting screen")
     else:
         alt_zh = canonical
         alt_en = SITE + "/" + path[len("/zh-cn/"):]
         og_locale = "zh_CN"
         html_lang = "zh-CN"
+        og_alt = ("MeowStash：你的照片，整理好了。你的时间，留给自己。"
+                  "——蓝黑猫 App 图标与整理界面截图")
 
     up = "../" * out_depth(route_to_out(path))
+    if not updated:
+        updated = datetime.now(tz=timezone.utc).strftime("%Y-%m-%d")
+    # x-default is the fallback for a visitor whose language matches
+    # neither alternate.  It has to be the SAME URL across the whole
+    # hreflang cluster, so every page (English and Chinese) points it at
+    # the English page.  Pointing it at the page's own canonical left the
+    # Chinese pages claiming a different x-default than their English
+    # twin, which is a conflicting cluster and Google ignores it.
+    article_meta = ""
+    if og_type == "article":
+        pub = published or updated
+        article_meta = (
+            '  <meta property="article:published_time" content="%s">\n'
+            '  <meta property="article:modified_time" content="%s">\n'
+            '  <meta property="article:author" content="MeowStash">\n'
+            % (pub, updated)
+        )
     head_block = f"""  <title>{title}</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{canonical}">
@@ -472,7 +1069,7 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
   <!-- 样式与字体全部随站点发布，页面不依赖任何运行时 CDN -->
   <link rel="stylesheet" href="__UP__assets/vendor/tailwind.css">
   <link rel="stylesheet" href="__UP__assets/fonts/fonts.css">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="MeowStash">
   <meta property="og:locale" content="{og_locale}">
   <meta property="og:locale:alternate" content="{'zh_CN' if lang == 'en' else 'en_US'}">
@@ -483,13 +1080,13 @@ def upsert_head(html: str, *, title: str, description: str, path: str,
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="MeowStash: Your Photos, Organized. Your Time, Yours. — the blue-black cat app icon beside a screenshot of the sorting screen">
+  <meta property="og:image:alt" content="{og_alt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
   <meta name="twitter:image" content="{rel_to_site('/assets/img/og-card.jpg')}">
-  <meta name="twitter:image:alt" content="MeowStash: Your Photos, Organized. Your Time, Yours. — the blue-black cat app icon beside a screenshot of the sorting screen">
-  <script type="application/ld+json">
+  <meta name="twitter:image:alt" content="{og_alt}">
+{article_meta}  <script type="application/ld+json">
 {jsonld}
   </script>"""
 
@@ -582,6 +1179,26 @@ def main() -> None:
     if full_icon_font.exists():
         full_icon_font.unlink()
 
+    # Minify the shipped CSS/JS.  Without this the site serves readable
+    # source to every visitor and an auditor flags every page as pulling
+    # an unminified asset (22 pages x the assets they reference).
+    #
+    # The Tailwind bundle is already minified by the Tailwind CLI, and
+    # umami.js is a vendored third-party file that is minified upstream,
+    # so only the two hand-written scripts and the generated fonts.css
+    # need work here.
+    minify_assets()
+
+    # The Markdown content pages are rendered before Tailwind runs, so
+    # their class names are in the scanner's input when the CSS is
+    # compiled.  Without this the content pages would ship with no
+    # styles at all.
+    content_pages = _content_pages()
+    if content_pages:
+        import subprocess as _sp
+        _sp.run([sys.executable, str(ROOT / "tools" / "build_content.py")],
+                 check=True, cwd=ROOT)
+
     # Tailwind 在本地编译：页面不再从 cdn.tailwindcss.com 拉运行时脚本
     tailwind = ROOT / "node_modules" / ".bin" / "tailwindcss"
     if not tailwind.exists():
@@ -595,10 +1212,50 @@ def main() -> None:
         "--config", str(ROOT / "tailwind.config.js"),
     ], check=True, cwd=ROOT)
     for extra in ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt",
-                  "llms-full.zh-cn.txt", "site.webmanifest", ".nojekyll"):
+                  "site.webmanifest", ".nojekyll"):
         p = ROOT / "public" / extra
         if p.exists():
             shutil.copy(p, DIST / extra)
+
+    # The knowledge base lists the canonical URLs of the site.  The
+    # content pages are part of it, so their entries are appended at
+    # build time: a guide that exists but is not listed there is a page
+    # an assistant will not know about or cite.
+    full = DIST / "llms-full.txt"
+    if full.exists():
+        text = full.read_text(encoding="utf-8")
+        entries = _llms_full_canonical_entries("en")
+        if entries:
+            marker = "- Sitemap: https://meowstash.online/sitemap.xml"
+            if marker in text:
+                text = text.replace(
+                    marker,
+                    entries + "\n" + marker, 1)
+            else:
+                text = text.rstrip() + "\n\n" + entries + "\n"
+            full.write_text(text, encoding="utf-8")
+
+    # The Chinese knowledge base lives under /zh-cn/ so a Chinese page
+    # never links out of the Chinese site - a link from /zh-cn/ to the
+    # site root reads as a language bleed to both crawlers and auditors.
+    zh_dist = DIST / "zh-cn"
+    zh_dist.mkdir(parents=True, exist_ok=True)
+    for extra in ("llms-full.zh-cn.txt",):
+        p = ROOT / "public" / extra
+        if p.exists():
+            shutil.copy(p, zh_dist / "llms-full.txt")
+    zh_full = zh_dist / "llms-full.txt"
+    if zh_full.exists():
+        text = zh_full.read_text(encoding="utf-8")
+        entries = _llms_full_canonical_entries("zh-cn")
+        if entries:
+            marker = "- 站点地图：https://meowstash.online/sitemap.xml"
+            if marker in text:
+                text = text.replace(marker, entries + "\n" + marker, 1)
+            else:
+                text = text.rstrip() + "\n\n" + entries + "\n"
+            zh_full.write_text(text, encoding="utf-8")
+    (zh_dist / "llms.txt").write_text(build_llms_txt_zh(), encoding="utf-8")
 
     # Google Search Console ownership verification. Drop the file Google
     # gave you into public/ with its original name (e.g.
@@ -624,6 +1281,7 @@ def main() -> None:
             html = rewrite_links(html, out_name, lang, other_route, route)
             if lang.startswith("zh"):
                 html = localize_config(html)
+            updated = _page_updated(source)
             html = upsert_head(
                 html,
                 title=META[lang][key]["title"],
@@ -633,32 +1291,176 @@ def main() -> None:
                 og_image="/assets/img/og-card.jpg",
                 priority=META[lang][key]["priority"],
                 lang=lang,
+                updated=updated,
             )
+            html = hide_icon_ligatures(html)
+            html = inject_lazy_images(html)
+            html = inject_skip_link(html, lang)
+            html = inject_homepage_content_links(html, out_name, lang)
             html = inject_analytics(html, out_name)
             html = inject_google_tag(html, out_name)
             html = inject_llms_links(html, out_name, lang)
+            html = inject_content_links(html, out_name, lang)
+            html = inject_build9_cards(html, out_name, lang)
+            html = inject_legal_links(html, out_name, lang)
+            html = inject_app_store_footer(html, lang)
+            html = inject_updated_at(html, out_name, lang, updated)
             out = DIST / out_name
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(html, encoding="utf-8")
             print(f"  {route:26} <- {source.name}")
 
-    # 404 -> a real page so deep links land on styled content. It lives at the
-    # site root, so its relative links are rewritten for depth 0.
-    html = (SRC / "pages" / "home.html").read_text(encoding="utf-8")
-    html = rewrite_links(html, "index.html", "en")
-    html = upsert_head(
-        html,
-        title=META["en"]["home"]["title"],
-        description=META["en"]["home"]["description"],
-        path="/",
-        jsonld=jsonld["en"]["home"].strip(),
-        og_image="/assets/img/og-card.jpg",
-        priority=META["en"]["home"]["priority"],
-        lang="en",
-    )
-    html = inject_analytics(html, "404.html")
-    html = inject_google_tag(html, "404.html")
-    (DIST / "404.html").write_text(html, encoding="utf-8")
+    # Error pages -------------------------------------------------------
+    #
+    # A missing URL gets a real page instead of a bare server message, and
+    # every error page carries links back into the site's own routes.  The
+    # links are ROOT-ABSOLUTE ("/guides/") rather than relative: a 404 is
+    # served for whatever URL the visitor typed, so "/a/b/c" would resolve
+    # a relative "guides/" to "/a/b/guides/".  The shell's own links come
+    # through rewrite_links() as relative paths, so they are put back to
+    # root-absolute at the end.
+    #
+    # GitHub Pages only honours 404.html; 403/500 are generated by the
+    # platform itself.  The extra files cost nothing and help on hosts
+    # that do let you override all of them.
+    def _absolutize(html: str) -> str:
+        def _h(m: "re.Match") -> str:
+            v = m.group(1)
+            if v.startswith(("http://", "https://", "//", "/", "#", "mailto:")):
+                return m.group(0)
+            return 'href="/%s"' % v if v else 'href="/"'
+
+        def _s(m: "re.Match") -> str:
+            v = m.group(1)
+            if v.startswith(("http://", "https://", "//", "/", "data:")):
+                return m.group(0)
+            return 'src="/%s"' % v
+
+        def _ss(m: "re.Match") -> str:
+            v = m.group(1)
+            if v.startswith(("http://", "https://", "//", "/")):
+                return m.group(0)
+            return 'srcset="/%s"' % v
+
+        html = re.sub(r'href="([^"]*)"', _h, html)
+        html = re.sub(r'src="([^"]*)"', _s, html)
+        html = re.sub(r'srcset="([^"]*)"', _ss, html)
+        return html
+
+    error_pages = [
+        ("404.html", "404", "Page not found",
+         "The URL you opened isn't a page on MeowStash. It may have moved, "
+         "or the link had a typo. Pick a page from the list."),
+        ("403.html", "403", "Access denied",
+         "You don't have access to that page. Try one of these instead."),
+        ("500.html", "500", "Something went wrong",
+         "That page couldn't load. Try one of these instead."),
+    ]
+    for fname, code, heading, lead in error_pages:
+        home = (SRC / "pages" / "home.html").read_text(encoding="utf-8")
+        main = f"""      <main id="top" class="flex-1">
+        <section class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl md:py-section">
+          <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true" data-icon="search_off"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">{code}</span>
+          </span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance mt-4">{heading}</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose mt-4">{lead}</p>
+          <ul class="font-body text-body-lg text-light-on-surface-variant leading-relaxed mt-4 space-y-2 list-disc pl-6">
+            <li><a class="text-light-primary underline" href="/">Home</a></li>
+            <li><a class="text-light-primary underline" href="/features/">Features</a></li>
+            <li><a class="text-light-primary underline" href="/pricing/">Pricing &amp; plans</a></li>
+            <li><a class="text-light-primary underline" href="/guides/">iPhone photo guides</a></li>
+            <li><a class="text-light-primary underline" href="/faq/">FAQ &amp; help</a></li>
+            <li><a class="text-light-primary underline" href="/download/">Download</a></li>
+            <li><a class="text-light-primary underline" href="/privacy-on-device/">On-device privacy</a></li>
+          </ul>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose mt-4">中文页面：<a class="text-light-primary underline" href="/zh-cn/">首页</a> · <a class="text-light-primary underline" href="/zh-cn/features/">功能</a> · <a class="text-light-primary underline" href="/zh-cn/guides/">照片整理指南</a> · <a class="text-light-primary underline" href="/zh-cn/faq/">常见问题</a> · <a class="text-light-primary underline" href="/zh-cn/download/">下载</a></p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-lg">
+            <a href="/" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-mascot-ink text-light-on-primary shadow-md transition-colors duration-state-change hover:bg-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true" data-icon="home"></span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to home</span>
+            </a>
+            <a href="/guides/" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Browse the guides</span>
+            </a>
+          </div>
+        </section>
+      </main>"""
+        html = re.sub(r'<main id="top".*?</main>', lambda m: main, home, count=1, flags=re.S)
+        html = rewrite_links(html, "index.html", "en")
+        html = upsert_head(
+            html,
+            title="%s | MeowStash" % heading,
+            description=lead,
+            path="/",
+            jsonld=jsonld["en"]["home"].strip(),
+            og_image="/assets/img/og-card.jpg",
+            priority=META["en"]["home"]["priority"],
+            lang="en",
+        )
+        # An error page must never be indexed; the home-page canonical and
+        # hreflang pair it inherited would claim it IS the home page.
+        html = html.replace(
+            '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
+            '<meta name="robots" content="noindex, follow">', 1)
+        html = re.sub(r'\s*<link rel="canonical"[^>]*>', "", html, count=1)
+        html = re.sub(r'\s*<link rel="alternate" hreflang="[^"]*"[^>]*>', "", html)
+        html = inject_analytics(html, fname)
+        html = inject_google_tag(html, fname)
+        html = _absolutize(html)
+        (DIST / fname).write_text(html, encoding="utf-8")
+
+    # --- Markdown content pages -------------------------------------------
+    #
+    # A content page is a Markdown file under content/, rendered into the
+    # same shell the hand-written pages use.  It goes through the same
+    # head injection, the same analytics and footer links, and it lands
+    # in the sitemap, so a content page is indistinguishable from a
+    # hand-written one to a crawler.
+    content_pages = _content_pages()
+    for page in content_pages:
+        lang = page["lang"]
+        meta = page["meta"]
+        route = page["route"]
+        out_name = route_to_out(route)
+        built = (ROOT / "build" / "content" / lang / page["section"]
+                 / page["slug"] / "index.html")
+        html = built.read_text(encoding="utf-8")
+        other = (f"/zh-cn/{page['section']}/{page['slug']}/"
+                 if lang == "en"
+                 else f"/{page['section']}/{page['slug']}/")
+        html = rewrite_links(html, out_name, lang, other, route)
+        if lang.startswith("zh"):
+            html = localize_config(html)
+        updated = _page_updated(page["path"])
+        html = upsert_head(
+            html,
+            title=meta.get("title", ""),
+            description=meta.get("description", ""),
+            path=route,
+            jsonld=_content_jsonld(page, updated),
+            og_image="/assets/img/og-card.jpg",
+            priority="0.7",
+            lang=lang,
+            updated=updated,
+            og_type="article",
+            published=updated,
+        )
+        html = hide_icon_ligatures(html)
+        html = inject_lazy_images(html)
+        html = inject_skip_link(html, lang)
+        html = inject_analytics(html, out_name)
+        html = inject_google_tag(html, out_name)
+        html = inject_llms_links(html, out_name, lang)
+        html = inject_content_links(html, out_name, lang)
+        html = inject_legal_links(html, out_name, lang)
+        html = inject_app_store_footer(html, lang)
+        html = inject_updated_at(html, out_name, lang, updated)
+        out = DIST / out_name
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(html, encoding="utf-8")
+        print(f"  {route:44} <- {page['path'].relative_to(ROOT)}")
 
     # sitemap.  <lastmod> is the source file's mtime, so a page that is
     # edited gets a fresh lastmod on the next build and an untouched page
@@ -676,10 +1478,24 @@ def main() -> None:
         + f"    <changefreq>monthly</changefreq>\n"
         f"    <priority>{META[lang][k]['priority']}</priority>\n  </url>"
         for lang in LANGS for k, (src_name, en_route, zh_route) in ROUTES.items())
+
+    # The content pages are part of the site, so they belong in the
+    # sitemap too.  Their lastmod is the Markdown file's mtime, the same
+    # rule as the hand-written pages.
+    content_urls = []
+    for page in content_pages:
+        stamp = datetime.fromtimestamp(
+            page["path"].stat().st_mtime, tz=timezone.utc).strftime("%Y-%m-%d")
+        content_urls.append(
+            f"  <url>\n    <loc>{rel_to_site(page['route'])}</loc>\n"
+            f"    <lastmod>{stamp}</lastmod>\n"
+            f"    <changefreq>monthly</changefreq>\n"
+            f"    <priority>0.7</priority>\n  </url>")
+
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + urls + "\n</urlset>\n", encoding="utf-8")
+        + urls + "\n" + "\n".join(content_urls) + "\n</urlset>\n", encoding="utf-8")
 
     # llms.txt is generated from the same registry so it can never drift
     (DIST / "llms.txt").write_text(build_llms_txt(), encoding="utf-8")
@@ -692,9 +1508,9 @@ META_EN = {
     "home": {
         "title": "iPhone Photo Organizer — Sort Photos Into Albums | MeowStash",
         "description": (
-            "Sort a cluttered iPhone camera roll into albums. MeowStash is a "
-            "100% on-device photo organizer: tap-to-file sorting, a review "
-            "queue, no account, no cloud."),
+            "Organize photos on your iPhone and sort pictures into albums. "
+            "MeowStash is a 100% on-device photo organizer: tap-to-file "
+            "sorting, review queue, no cloud."),
         "priority": "1.0",
     },
     "features": {
@@ -729,11 +1545,11 @@ META_EN = {
         "priority": "0.9",
     },
     "guides": {
-        "title": "How to Organize iPhone Photos Into Albums | MeowStash",
+        "title": "MeowStash Blog: iPhone Photo Tips, Albums & Cleanup",
         "description": (
-            "Step-by-step workflow for sorting a large iPhone photo library "
-            "into albums without lag. Batched on-device indexing, a review "
-            "queue, and cancellable decisions."),
+            "Step-by-step iPhone photo guides: organizing a big camera roll, "
+            "filing photos into albums, screenshot cleanup, and safe bulk "
+            "cleanup with a review step."),
         "priority": "0.8",
     },
     "compare": {
@@ -782,7 +1598,7 @@ META_ZH = {
     "home": {
         "title": "iPhone 照片整理 App — 照片点击归档进相册 | MeowStash",
         "description": (
-            "把杂乱的 iPhone 照片图库整理成相册。MeowStash 是 100% 本地运行的"
+            "在 iPhone 上整理照片，把照片分类进相册。MeowStash 是 100% 本地运行的"
             "照片整理 App：点击归档、复核队列，无需注册、不上传云端、不占额外空间。"),
         "priority": "1.0",
     },
@@ -819,11 +1635,10 @@ META_ZH = {
         "priority": "0.9",
     },
     "guides": {
-        "title": "如何整理 iPhone 照片并分类进相册 — MeowStash",
+        "title": "MeowStash 博客：iPhone 照片整理技巧、相册与清理",
         "description": (
-            "批量整理超大 iPhone 照片库的分步教程：分批本地索引保证流畅，"
-            "批量复核队列让你先确认再执行，执行前随时撤销，零额外存储占用，"
-            "全程无需上传云端。"),
+            "一步步的 iPhone 照片整理指南：整理超大相机胶卷、把照片批量归入相册、"
+            "清理截图，以及动手之前先复核一遍的安全批量清理流程。"),
         "priority": "0.8",
     },
     "compare": {
@@ -860,8 +1675,9 @@ META_ZH = {
     "privacy-policy": {
         "title": "隐私政策 — MeowStash",
         "description": (
-            "MeowStash 隐私政策：无需注册账号、没有服务器、不上传照片。"
-            "说明哪些内容只在本机处理、哪些从不收集，以及购买与支持邮件的处理方式。"),
+            "MeowStash 隐私政策全文：无需注册账号、没有服务器、不上传照片。"
+            "说明哪些内容只在本机处理、哪些数据从不收集，"
+            "以及购买、支持邮件与第三方分析服务的处理方式。"),
         "priority": "0.5",
     },
 }
@@ -956,7 +1772,55 @@ PAGE_DESCRIPTIONS = {
 }
 
 
-def _app_node(lang: str = "en", page: str = "home") -> str:
+_APPSTORE_RATING: dict | None = None
+_APPSTORE_RATING_LOADED = False
+
+
+def _appstore_rating() -> dict | None:
+    """The app's real App Store rating, or None when it has none yet.
+
+    Cached for the lifetime of the process so one build fetches once.
+    The helper never raises: an offline build simply produces no rating.
+    """
+    global _APPSTORE_RATING, _APPSTORE_RATING_LOADED
+    if _APPSTORE_RATING_LOADED:
+        return _APPSTORE_RATING
+    _APPSTORE_RATING_LOADED = True
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+        import appstore_rating  # type: ignore
+        _APPSTORE_RATING = appstore_rating.load(refresh=True)
+    except Exception:
+        _APPSTORE_RATING = None
+    return _APPSTORE_RATING
+
+
+def _app_node(lang: str = "en", page: str = "home", route: str | None = None,
+              updated: str = "") -> str:
+    """Structured data for the app itself.
+
+    `route` is the canonical path of the page the node is embedded in.
+    It matters: a validator compares the node's `url` with the page's
+    canonical and hreflang.  Stamping the home page's URL on every page
+    left 20 of the site's 22 pages claiming a `url` that was not their
+    own, and the same for `inLanguage`, which listed both languages on
+    every page instead of the one the page is actually written in.
+
+    The app description and feature list are per-page; the app's own
+    identity (name, download URL, screenshots) is the same everywhere.
+
+    Google requires a rating (or a review) for the `SoftwareApplication`
+    rich result, and the app currently has no App Store ratings at all.
+    We therefore only declare `SoftwareApplication` when a real rating
+    exists - `tools/appstore_rating.py` fetches it from the live store.
+    Until then we emit a `WebSite` node, which carries the same facts but
+    has no rating requirement, so we never publish invented ratings.
+    """
+    if route is None:
+        route = ROUTES[page][1] if lang == "en" else ROUTES[page][2]
+    if not updated:
+        updated = _page_updated_by_key(lang, page)
+    lang_code = "zh-CN" if lang == "zh-cn" else "en"
     if lang == "en":
         desc = PAGE_DESCRIPTIONS["en"].get(page, PAGE_DESCRIPTIONS["en"]["home"])
         features = [
@@ -983,16 +1847,22 @@ def _app_node(lang: str = "en", page: str = "home") -> str:
             "免费下载并含每日免费额度，无需买断",
         ]
         prefix = "zh-cn"
-    return """    {
+    rating = _appstore_rating()
+    if rating is not None:
+        # A real rating exists, so the Software App rich result is
+        # eligible and we declare it with the required rating.
+        return """    {
       "@type": "SoftwareApplication",
+      "@id": "%s/#app",
       "name": "MeowStash: Photo Organizer",
       "alternateName": "MeowStash",
       "operatingSystem": "iOS",
-      "applicationCategory": "PhotographyApplication",
-      "url": "%s/",
+      "applicationCategory": "MultimediaApplication",
+      "url": "%s",
       "downloadUrl": "%s/download/",
       "installUrl": "%s/download/",
-      "inLanguage": ["en", "zh-CN"],
+      "inLanguage": %s,
+      "dateModified": "%s",
       "image": "%s/assets/img/og-card.jpg",
       "screenshot": [
         "%s/assets/img/screen-sort.png",
@@ -1003,35 +1873,194 @@ def _app_node(lang: str = "en", page: str = "home") -> str:
       "featureList": [
 %s
       ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": %s,
+        "ratingCount": %d,
+        "bestRating": 5,
+        "worstRating": 1
+      },
       "offers": {
         "@type": "Offer",
-        "price": "0",
+        "price": 0,
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock"
       },
       "softwareVersion": "1.0.0",
-      "author": {
-        "@type": "Organization",
-        "name": "MeowStash",
-        "url": "%s/",
-        "sameAs": [
-          "https://apps.apple.com/app/id6844024603",
-          "https://github.com/ppgs8903/meowstash-photo-organizer"
-        ]
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "MeowStash",
-        "url": "%s/",
-        "sameAs": [
-          "https://apps.apple.com/app/id6844024603",
-          "https://github.com/ppgs8903/meowstash-photo-organizer"
-        ]
-      }
-    }""" % (SITE, SITE, SITE, SITE, SITE, SITE, SITE,
+      "author": { "@id": "%s/#organization" },
+      "publisher": { "@id": "%s/#organization" },
+      "isPartOf": { "@id": "%s/#website" }
+    }""" % (SITE + route,
+           SITE, SITE,
+           json.dumps([lang_code]),
+           updated,
+           SITE, SITE, SITE, SITE,
            json_str(desc),
            ",\n".join('        %s' % json_str(f) for f in features),
+           rating["ratingValue"],
+           int(rating["ratingCount"]),
+           SITE, SITE, SITE)
+    # No rating on the store yet, so the Software App rich result is not
+    # eligible.  We describe the app with a WebSite node instead, which
+    # has no rating requirement, rather than publishing a fake rating.
+    return """    {
+      "@type": "WebSite",
+      "@id": "%s/#website",
+      "name": "MeowStash: Photo Organizer",
+      "alternateName": "MeowStash",
+      "url": "%s",
+      "inLanguage": %s,
+      "dateModified": "%s",
+      "description": %s,
+      "publisher": { "@id": "%s/#organization" },
+      "about": {
+        "@type": "MobileApplication",
+        "@id": "%s/#app",
+        "name": "MeowStash: Photo Organizer",
+        "alternateName": "MeowStash",
+        "operatingSystem": "iOS",
+        "applicationCategory": "MultimediaApplication",
+        "url": "%s/download/",
+        "downloadUrl": "%s/download/",
+        "installUrl": "%s/download/",
+        "image": "%s/assets/img/og-card.jpg",
+        "featureList": [
+%s
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "softwareVersion": "1.0.0",
+        "author": { "@id": "%s/#organization" },
+        "publisher": { "@id": "%s/#organization" }
+      }
+    }""" % (SITE,
+           SITE + "/",
+           json.dumps([lang_code]),
+           updated,
+           json_str(desc),
+           SITE,
+           SITE,
+           SITE, SITE, SITE,
+           SITE,
+           ",\n".join('        %s' % json_str(f) for f in features),
            SITE, SITE)
+
+
+def _organization_node(lang: str = "en") -> str:
+    """The site-wide Organization entity.
+
+    Modelled on the way TanStack and WordPress.org do it: one node with a
+    stable `@id`, referenced from every page by `@id` instead of being
+    re-expanded.  Google reads the reference as the same entity on every
+    page, so the publisher of a SoftwareApplication, the author of a
+    BlogPosting and the owner of the WebSite are provably one thing.
+
+    `sameAs` points at the profiles that identify the product, which is
+    what lets a search engine connect the website, the App Store listing
+    and the source repository.
+    """
+    return """    {
+      "@type": "Organization",
+      "@id": "%s/#organization",
+      "name": "MeowStash",
+      "url": "%s/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "%s/#organization-logo",
+        "url": "%s/assets/img/app-icon-1024.png",
+        "contentUrl": "%s/assets/img/app-icon-1024.png",
+        "width": 1024,
+        "height": 1024
+      },
+      "sameAs": [
+        "https://apps.apple.com/app/id6844024603",
+        "https://github.com/ppgs8903/meowstash-photo-organizer"
+      ]
+    }""" % (SITE, SITE, SITE, SITE, SITE)
+
+
+def _web_page_node(lang: str, page: str, route: str | None = None,
+                   title: str = "", description: str = "",
+                   updated: str = "") -> str:
+    """The page-level entity.
+
+    A WebSite node describes the site; a WebPage node describes this
+    particular document.  Without the WebPage, every page in the build
+    carried the same WebSite identity and there was nothing in the
+    structured data that tied a page to its own title, language or
+    modification date -- the breadcrumb was the only page-scoped node.
+    """
+    if route is None:
+        route = ROUTES[page][1] if lang == "en" else ROUTES[page][2]
+    if not updated:
+        updated = _page_updated_by_key(lang, page)
+    if not title:
+        title = META[lang].get(page, {}).get("title", "")
+    if not description:
+        description = PAGE_DESCRIPTIONS[lang].get(page, "")
+    lang_code = "zh-CN" if lang == "zh-cn" else "en"
+    return """    {
+      "@type": "WebPage",
+      "@id": "%s%s#webpage",
+      "url": "%s%s",
+      "name": %s,
+      "description": %s,
+      "inLanguage": %s,
+      "dateModified": "%s",
+      "isPartOf": { "@id": "%s/#website" },
+      "publisher": { "@id": "%s/#organization" }
+    }""" % (SITE, route, SITE, route,
+           json_str(title), json_str(description),
+           json.dumps([lang_code]), updated,
+           SITE, SITE)
+
+
+def _content_jsonld(page: dict, updated: str) -> str:
+    """Structured data for a Markdown content page.
+
+    A how-to page is an article, so it is described with `Article`
+    rather than the `WebSite` node the product pages use.  It also gets
+    the site-wide Organization entity and a WebPage, linked by `@id`,
+    the same way the hand-written pages do.
+    """
+    lang = page["lang"]
+    meta = page["meta"]
+    route = page["route"]
+    lang_code = "zh-CN" if lang == "zh-cn" else "en"
+    title = meta.get("title", "")
+    description = meta.get("description", "")
+
+    article = """    {
+      "@type": "Article",
+      "@id": "%s%s#article",
+      "url": "%s%s",
+      "headline": %s,
+      "name": %s,
+      "description": %s,
+      "inLanguage": %s,
+      "dateModified": "%s",
+      "datePublished": "%s",
+      "author": { "@id": "%s/#organization" },
+      "publisher": { "@id": "%s/#organization" },
+      "mainEntityOfPage": { "@id": "%s%s#webpage" },
+      "image": "%s/assets/img/og-card.jpg"
+    }""" % (SITE, route, SITE, route,
+           json_str(title), json_str(title), json_str(description),
+           json.dumps([lang_code]), updated, updated,
+           SITE, SITE, SITE, route, SITE)
+
+    return _graph(
+        _organization_node(lang),
+        _app_node(lang, "guides", route=route, updated=updated),
+        _web_page_node(lang, page["key"], route=route, title=title,
+                       description=description, updated=updated),
+        article,
+        _breadcrumbs(route, title) if lang == "en" else _breadcrumbs_zh(route, title),
+    )
 
 
 def _breadcrumbs(route: str, label: str) -> str:
@@ -1045,10 +2074,11 @@ def _breadcrumbs(route: str, label: str) -> str:
             % (i, name, SITE, item))
     return """    {
       "@type": "BreadcrumbList",
+      "@id": "%s%s#breadcrumb",
       "itemListElement": [
 %s
       ]
-    }""" % ",\n".join(parts)
+    }""" % (SITE, route, ",\n".join(parts))
 
 
 def _breadcrumbs_zh(route: str, label: str) -> str:
@@ -1062,10 +2092,11 @@ def _breadcrumbs_zh(route: str, label: str) -> str:
             % (i, json_str(name), SITE, item))
     return """    {
       "@type": "BreadcrumbList",
+      "@id": "%s%s#breadcrumb",
       "itemListElement": [
 %s
       ]
-    }""" % ",\n".join(parts)
+    }""" % (SITE, route, ",\n".join(parts))
 
 
 def _graph(*nodes: str) -> str:
@@ -1075,6 +2106,36 @@ def _graph(*nodes: str) -> str:
 %s
   ]
 }""" % ",\n".join(n.strip() for n in nodes)
+
+
+def _collection_page(route: str, label: str, items: list) -> str:
+    """The guide index, described as a collection of its own pages.
+
+    A directory page that lists its children in the markup but says
+    nothing about them in the structured data gives a crawler less to
+    work with than a page that does.  The ItemList below names every
+    guide on the index, so the relationships between the index and the
+    articles are stated in the data as well as in the links.
+    """
+    entries = []
+    for i, (name, url) in enumerate(items, start=1):
+        entries.append(
+            '        { "@type": "ListItem", "position": %d, "name": "%s", "url": "%s%s" }'
+            % (i, name, SITE, url))
+    return """    {
+      "@type": "CollectionPage",
+      "name": "%s",
+      "url": "%s%s",
+      "isPartOf": { "@type": "WebSite", "@id": "%s/#website" },
+      "breadcrumb": { "@id": "%s%s#breadcrumb" },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": %d,
+        "itemListElement": [
+%s
+        ]
+      }
+    }""" % (label, SITE, route, SITE, SITE, route, len(items), ",\n".join(entries))
 
 
 def _faq_page(qa: list) -> str:
@@ -1102,25 +2163,30 @@ def _legal_node(lang: str) -> str:
     """
     if lang == "en":
         offers = [
-            ("Monthly subscription", "$3.99", "/month",
+            ("Monthly subscription", "3.99", "/month",
              "Low-barrier entry, suited to users organising photos for a short period."),
-            ("Quarterly subscription", "$9.99", "/3 months",
+            ("Quarterly subscription", "9.99", "/3 months",
              "Approx. $3.33 per month, about 17% cheaper than paying monthly."),
-            ("Annual subscription", "$24.99", "/year",
+            ("Annual subscription", "24.99", "/year",
              "Approx. $2.08 per month, about 48% cheaper than paying monthly. "
              "Recommended plan."),
         ]
     else:
         offers = [
-            ("月度订阅", "$3.99", "/月",
+            ("月度订阅", "3.99", "/月",
              "低门槛体验，适合短期整理照片的用户。"),
-            ("季度订阅", "$9.99", "/3个月",
+            ("季度订阅", "9.99", "/3个月",
              "约 $3.33/月，比按月购买便宜约 17%。"),
-            ("年度订阅", "$24.99", "/年",
+            ("年度订阅", "24.99", "/年",
              "约 $2.08/月，比按月购买便宜约 48%。主推方案。"),
         ]
     items = []
     for name, price, period, desc in offers:
+        # schema.org wants a bare number for `price` -- "$3.99" is a
+        # string, not a Number, and a validator that checks the type
+        # rejects the whole Offer.  The currency is carried by
+        # priceCurrency, so the dollar sign is dropped here; the page
+        # still shows "$3.99" to the reader.
         items.append("""        {
           "@type": "Offer",
           "name": %s,
@@ -1137,7 +2203,7 @@ def _legal_node(lang: str) -> str:
             }
           },
           "availability": "https://schema.org/InStock"
-        }""" % (json_str(name), json_str(desc), json_str(price), json_str(price),
+        }""" % (json_str(name), json_str(desc), price, price,
              json_str(period)))
     return """    {
       "@type": "OfferCatalog",
@@ -1231,7 +2297,10 @@ def build_jsonld() -> dict:
             _app_node("en", "download"),
         ),
         "guides": _graph(
-            _breadcrumbs("/guides/", "How to Organize 20,000+ iPhone Photos"),
+            _breadcrumbs("/guides/", "Blog"),
+            _collection_page(
+                "/guides/", "Blog",
+                _content_index("en")),
             _app_node("en", "guides"),
             _faq_page(_page_faq("guides.html", "en")),
         ),
@@ -1285,7 +2354,10 @@ def build_jsonld() -> dict:
             _app_node("zh-cn", "download"),
         ),
         "guides": _graph(
-            _breadcrumbs_zh("/zh-cn/guides/", "如何整理两万张 iPhone 照片"),
+            _breadcrumbs_zh("/zh-cn/guides/", "博客"),
+            _collection_page(
+                "/zh-cn/guides/", "博客",
+                _content_index("zh-cn")),
             _app_node("zh-cn", "guides"),
             _faq_page(_page_faq("guides.html", "zh-cn")),
         ),
@@ -1315,6 +2387,18 @@ def build_jsonld() -> dict:
             _legal_node("zh-cn"),
         ),
     }
+
+    # Every page carries the site-wide Organization and its own WebPage,
+    # so the @id references inside the WebSite/Article nodes resolve on
+    # the same page instead of pointing at nodes that only exist
+    # elsewhere.  (Previously only the 14 content pages had them.)
+    def _with_entity_nodes(graph: str, lang: str, key: str) -> str:
+        extra = _organization_node(lang) + ",\n" + _web_page_node(lang, key)
+        return graph.replace('"@graph": [\n',
+                             '"@graph": [\n' + extra + ",\n", 1)
+
+    en = {k: _with_entity_nodes(v, "en", k) for k, v in en.items()}
+    zh = {k: _with_entity_nodes(v, "zh-cn", k) for k, v in zh.items()}
     return {"en": en, "zh-cn": zh}
 
 
@@ -1336,12 +2420,14 @@ def build_llms_txt() -> str:
 - **Platform:** iOS (iPhone)
 - **Privacy:** 100% local processing; photos never leave the user's device
 - **Account:** Not required
-- **Languages:** English, Simplified Chinese
+- **Languages:** English (the app ships in English; this website also has a
+  Simplified Chinese version)
 - **Device support:** iPhone
 - **Monetization:** Free download with a free daily quota, plus optional
   MeowStash Plus via Apple In-App Purchase. Subscription only — there is no
   lifetime purchase.
-- **App Store link:** {u('/download/')}
+- **App Store link:** https://apps.apple.com/app/id6844024603
+- **Download page:** {u('/download/')}
 
 ## Core Features
 
@@ -1375,13 +2461,20 @@ def build_llms_txt() -> str:
   indexing works with zero server uploads
 - [Terms, Privacy & Subscription Terms]({u('/legal/')}): terms of use, privacy
   policy, and the MeowStash Plus subscription prices in USD
+- [Best Photo Organizer Apps]({u('/best-photo-organizer/')}): how to choose a
+  photo organizer app, and where MeowStash fits
+- [Privacy Policy]({u('/privacy/')}): the full policy document
+
+### Guides
+
+{_llms_content_entries('en')}
 
 ### 简体中文
 
 - [中文首页]({u('/zh-cn/')}): 产品介绍、核心能力与下载入口
 - [功能]({u('/zh-cn/features/')}): 完整功能清单与使用场景
 - [价格]({u('/zh-cn/pricing/')}): 免费版与 Plus 套餐、额度规则
-- [常见问题与帮助中心]({u('/zh-cn/faq/')}): 16 条常见问题与横向对比
+- [常见问题与帮助中心]({u('/zh-cn/faq/')}): 17 条常见问题与横向对比
 - [下载]({u('/zh-cn/download/')}): App Store 下载与应用预览
 - [如何整理两万张 iPhone 照片]({u('/zh-cn/guides/')}): 大型照片库分步整理教程
 - [MeowStash vs Swipewipe vs Slidebox]({u('/zh-cn/compare/')}): 相册整理、复核队列安全、
@@ -1403,6 +2496,142 @@ def build_llms_txt() -> str:
 - [llms-full.txt]({u('/llms-full.txt')}): complete product knowledge base
 - [sitemap.xml]({u('/sitemap.xml')}): all indexable URLs
 """
+
+
+def _llms_full_canonical_entries(lang: str) -> str:
+    """The content pages, for the canonical-URL section of llms-full.txt.
+
+    The knowledge base is the file an assistant reads when it needs the
+    authoritative facts about the product.  A guide that exists but is
+    not listed there is a page the assistant will not cite, so the
+    entries are generated rather than written by hand.
+    """
+    pages = [p for p in _content_pages() if p["lang"] == lang]
+    if not pages:
+        return ""
+    lines = []
+    for page in pages:
+        title = page["meta"].get("title", "")
+        lines.append(f"- {title}: {SITE}{page['route']}")
+    return "\n".join(lines)
+
+
+def _content_index(lang: str) -> list:
+    """The content pages of one language, as (title, route) pairs.
+
+    Used for the guide index structured data and for the link list
+    injected into the index page, so the two can never disagree about
+    which guides exist.
+    """
+    out = []
+    for page in _content_pages():
+        if page["lang"] != lang:
+            continue
+        out.append((page["meta"].get("title", ""), page["route"]))
+    return out
+
+
+def _llms_content_entries(lang: str) -> str:
+    """The content pages, as a list for llms.txt.
+
+    llms.txt is the file an AI assistant reads when it is asked about
+    the product.  A page that exists but is not listed there is a page
+    the assistant will not know about, so the list is generated from
+    the same source the pages are built from and can never drift.
+    """
+    pages = [p for p in _content_pages() if p["lang"] == lang]
+    if not pages:
+        return ""
+    lines = []
+    for page in pages:
+        title = page["meta"].get("title", "")
+        desc = page["meta"].get("description", "")
+        lines.append(f"- [{title}]({SITE}{page['route']}): {desc}")
+    return "\n".join(lines)
+
+
+def build_llms_txt_zh() -> str:
+    """The Chinese summary, served from /zh-cn/llms.txt.
+
+    Kept inside the Chinese site so a reader (or crawler) on /zh-cn/ is
+    never pointed back at the English root.
+    """
+    def u(path: str) -> str:
+        return SITE + path
+
+    return f"""# MeowStash - iPhone 照片整理
+
+> MeowStash 是一款 100% 在 iPhone 本地运行的照片整理 App：把散乱的相机胶卷
+> 整理进相册、把截图归类、快速管理庞大的本地图库。无需账号、不上传云端、
+> 不占用额外存储。
+>
+> MeowStash does not find duplicate, similar or blurry photos, and it does
+> not do AI tagging. It files photos into the albums you choose.
+>
+> MeowStash is a 100% on-device iPhone photo organizer app. No account, no cloud
+> uploads, no duplicate storage.
+
+## 关键信息
+
+- **产品名称：** MeowStash: Photo Organizer（中文名：MeowStash 照片整理）
+- **分类：** iOS 照片与视频整理 App
+- **平台：** iOS（iPhone）
+- **隐私：** 100% 本地处理，照片永不离开你的设备
+- **账号：** 无需注册
+- **App 语言：** 英文
+- **设备支持：** iPhone
+- **价格：** 免费下载并含每日免费额度，可选通过 Apple 内购订阅 MeowStash Plus。
+  只有订阅，没有买断。
+- **App Store 链接：** https://apps.apple.com/app/id6844024603
+- **下载页面：** {u('/zh-cn/download/')}
+
+## 核心功能
+
+- 点击即归档：一边翻照片一边直接归入多个 iOS 相册
+- 批量操作队列：先复核再统一确认，不满意可以取消
+- 整理中一键收藏
+- 执行前可撤销决定，外加 30 天 iOS「最近删除」安全保障
+- 零额外存储占用：文件直接引用系统相册里的原图
+- 截图归类：把还没处理的截图收进一个相册
+- 每日免费额度 {u('/zh-cn/pricing/')}
+
+## 页面
+
+- [功能详解]({u('/zh-cn/features/')})
+- [价格与额度状态]({u('/zh-cn/pricing/')})
+- [常见问题与帮助中心]({u('/zh-cn/faq/')})
+- [如何整理两万张 iPhone 照片]({u('/zh-cn/guides/')})
+- [MeowStash vs Swipewipe vs Slidebox]({u('/zh-cn/compare/')})
+- [100% 本地隐私架构]({u('/zh-cn/privacy-on-device/')})
+- [使用条款、隐私政策与订阅条款]({u('/zh-cn/legal/')})
+- [隐私政策]({u('/zh-cn/privacy/')})
+- [最好的照片整理 App 推荐]({u('/zh-cn/best-photo-organizer/')})
+
+## 使用指南
+
+{_llms_content_entries('zh-cn')}
+
+## 隐私与条款
+
+- 照片完全在你的 iPhone 上处理。MeowStash 没有账号系统，也不做任何服务器上传。
+- 所有订阅由 Apple 内购处理，退款由 Apple 处理。
+
+## 机器可读
+
+- [llms-full.txt]({u('/zh-cn/llms-full.txt')}): 完整产品知识库
+- [sitemap.xml]({u('/sitemap.xml')}): 全部可收录 URL
+"""
+
+
+def site_page_count() -> int:
+    """How many URLs the sitemap is expected to hold.
+
+    The hand-written pages are two per route, and every Markdown
+    content page adds one URL per language it exists in.  The CI
+    assertions use this so a content page can never be published
+    without also being in the sitemap.
+    """
+    return len(ROUTES) * len(LANGS) + len(_content_pages())
 
 
 if __name__ == "__main__":

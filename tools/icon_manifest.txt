@@ -1,0 +1,11 @@
+# Icons that build.py injects into the pages.
+#
+# These are not in src/pages/*.html, so the subsetter would drop their
+# glyphs from the font and they would render as blank boxes.  Every icon
+# added to a build-time injection must be listed here.
+label
+auto_awesome
+blur_on
+group
+search_off
+home
