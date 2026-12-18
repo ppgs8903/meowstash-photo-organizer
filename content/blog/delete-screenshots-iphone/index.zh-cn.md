@@ -17,9 +17,9 @@ eyebrow: iPhone 指南
 | 滑动式清理 App | 很快 | 高——滑动即删除 | 最近删除，30 天 |
 | MeowStash | 中 | 低——每个决定先进入复核队列 | 最近删除，30 天 |
 
-- [整理 iPhone 照片](/guides/how-to-organize-iphone-photos/)
-- [快速过完几千张照片](/guides/go-through-thousands-of-photos/)
-- [大图库怎么管](/guides/manage-large-iphone-photo-library/)
+- [整理 iPhone 照片](/blog/how-to-organize-iphone-photos/)
+- [快速过完几千张照片](/blog/go-through-thousands-of-photos/)
+- [大图库怎么管](/blog/manage-large-iphone-photo-library/)
 
 果自带的「照片」App 没有截图筛选功能。你没法排序，没法批量选中，也没法把这一堆东西整体导走。所以大多数人上网搜一圈，看了十几个答案，然后放弃。
 
@@ -77,5 +77,5 @@ MeowStash 走的是这条路。值得和上面三种分开讲，因为它回答�
 
 ## 相关页面
 
-- [如何整理 iPhone 照片并分类进相册](/zh-cn/guides/) - 大图库的完整流程
+- [如何整理 iPhone 照片并分类进相册](/zh-cn/blog/) - 大图库的完整流程
 - [100% 本地处理的隐私说明](/zh-cn/privacy-on-device/) - 这个 App 到底往哪儿发数据、哪儿都不发

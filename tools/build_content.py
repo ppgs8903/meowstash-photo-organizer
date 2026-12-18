@@ -164,7 +164,7 @@ def build_page(md_text: str, lang: str, meta: dict, shell: tuple, prev=None, nex
     blog_label = "Blog" if lang == "en" else "博客"
     article_nav = (
         '<nav aria-label="Article" class="article-nav flex flex-wrap items-center gap-2 text-sm mb-8">'
-        '<a href="/guides/">%s</a><span class="text-light-on-surface-variant">/</span>'
+        '<a href="/blog/">%s</a><span class="text-light-on-surface-variant">/</span>'
         '<span class="text-light-on-surface-variant">%s</span></nav>'
         % (back_label, html.escape(title)))
     prev_next = ""
@@ -176,7 +176,7 @@ def build_page(md_text: str, lang: str, meta: dict, shell: tuple, prev=None, nex
             items.append('<a href="/%s/%s/" class="article-nav">%s</a>' % (next["section"], next["slug"], html.escape(next["meta"].get("title", ""))))
         prev_next = (
             '<nav aria-label="More articles" class="article-nav mt-12 pt-6 border-t border-light-outline-variant flex flex-col sm:flex-row justify-between gap-4">'
-            '<a href="/guides/" class="article-nav">%s</a>%s</nav>'
+            '<a href="/blog/" class="article-nav">%s</a>%s</nav>'
             % (blog_label, "".join(items)))
     prose = (
         '%s<article class="article-body max-w-prose">\n%s\n</article>%s'

@@ -13,9 +13,9 @@ eyebrow: iPhone 指南
 | 20,000 张 | 每次最多 100 张 | 10–15 次短时间整理 |
 | 20,000+ 张 | 每次最多 100 张 | 10–15 次短时间整理 |
 
-- [快速过完几千张照片](/guides/go-through-thousands-of-photos/)
-- [整理 iPhone 照片](/guides/how-to-organize-iphone-photos/)
-- [释放 iPhone 空间](/guides/free-up-iphone-storage/)
+- [快速过完几千张照片](/blog/go-through-thousands-of-photos/)
+- [整理 iPhone 照片](/blog/how-to-organize-iphone-photos/)
+- [释放 iPhone 空间](/blog/free-up-iphone-storage/)
 
 两篇帖子比我说得清楚。r/ios：["I have 300000+ photos in my iphone camera roll and nothing works"](https://www.reddit.com/r/ios/comments/1klaxf6/i_have_300000_photos_in_my_iphone_camera_roll_and/)。r/ApplePhotos：["I have over 300 thousand photos in my phone, I no longer want that many"](https://www.reddit.com/r/ApplePhotos/comments/1wqg5zz/i_have_over_300_thousand_photos_in_my_phone_i_no/)。
 
@@ -89,6 +89,6 @@ MeowStash 不读你照片的画面。它只索引文件信息（日期、类型�
 
 ## 相关页面
 
-- [如何整理 iPhone 照片](/zh-cn/guides/how-to-organize-iphone-photos/)
-- [怎么清理 iPhone 照片存储](/zh-cn/guides/free-up-iphone-storage/)
+- [如何整理 iPhone 照片](/zh-cn/blog/how-to-organize-iphone-photos/)
+- [怎么清理 iPhone 照片存储](/zh-cn/blog/free-up-iphone-storage/)
 - [100% 本地处理的隐私说明](/zh-cn/privacy-on-device/)

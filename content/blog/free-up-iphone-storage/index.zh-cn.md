@@ -18,9 +18,9 @@ eyebrow: iPhone 指南
 | 大视频 | 是 | 删除前确认 iCloud 备份 |
 | 模糊照片 | 通常可以 | 放大确认后再删 |
 
-- [清理 iPhone 截图](/guides/delete-screenshots-iphone/)
-- [大图库怎么管](/guides/manage-large-iphone-photo-library/)
-- [把照片归入相簿](/guides/organize-photos-into-albums-iphone/)
+- [清理 iPhone 截图](/blog/delete-screenshots-iphone/)
+- [大图库怎么管](/blog/manage-large-iphone-photo-library/)
+- [把照片归入相簿](/blog/organize-photos-into-albums-iphone/)
 
 ## 第一步：先看清楚到底是谁占了空间
 
@@ -47,7 +47,7 @@ eyebrow: iPhone 指南
 
 这个答案很无聊，但它是唯一真正管用的。
 
-在用了两年的 iPhone 上，截图通常是最大的垃圾类别。手动删很枯燥。[如何清理 iPhone 截图](/zh-cn/guides/delete-screenshots-iphone/) 里讲了各种方法，包括先归到一个相册，让复核变成一遍过。
+在用了两年的 iPhone 上，截图通常是最大的垃圾类别。手动删很枯燥。[如何清理 iPhone 截图](/zh-cn/blog/delete-screenshots-iphone/) 里讲了各种方法，包括先归到一个相册，让复核变成一遍过。
 
 至于重复照片：**MeowStash 不查重，也不做近似重复检测。** App 里没有相似度识别，与其含糊其辞不如直说。如果你需要去重，就得用专门做这件事的工具，而且要知道多数这类工具会把图像哈希上传到服务器。
 
@@ -75,5 +75,5 @@ MeowStash 不靠删除任何东西来腾空间。它本身不产生重复存储�
 
 ## 相关页面
 
-- [如何清理 iPhone 截图](/zh-cn/guides/delete-screenshots-iphone/) - 通常是最大的垃圾类别
+- [如何清理 iPhone 截图](/zh-cn/blog/delete-screenshots-iphone/) - 通常是最大的垃圾类别
 - [100% 本地处理的隐私说明](/zh-cn/privacy-on-device/) - 这个 App 到底往哪儿发数据、哪儿都不发

@@ -13,9 +13,9 @@ T| Library size | Batch size | Suggested sessions |
 | 20,000 photos | Up to 100 per run | 10-15 short sessions |
 | 20,000+ photos | Up to 100 per run | 10-15 short sessions |
 
-- [Go Through Thousands Of Photos](/guides/go-through-thousands-of-photos/)
-- [How To Organize Iphone Photos](/guides/how-to-organize-iphone-photos/)
-- [Free Up Iphone Storage](/guides/free-up-iphone-storage/)
+- [Go Through Thousands Of Photos](/blog/go-through-thousands-of-photos/)
+- [How To Organize Iphone Photos](/blog/how-to-organize-iphone-photos/)
+- [Free Up Iphone Storage](/blog/free-up-iphone-storage/)
 
 wo threads say it better than I can. r/ios: ["I have 300000+ photos in my iphone camera roll and nothing works"](https://www.reddit.com/r/ios/comments/1klaxf6/i_have_300000_photos_in_my_iphone_camera_roll_and/). r/ApplePhotos: ["I have over 300 thousand photos in my phone, I no longer want that many"](https://www.reddit.com/r/ApplePhotos/comments/1wqg5zz/i_have_over_300_thousand_photos_in_my_phone_i_no/).
 
@@ -89,6 +89,6 @@ By the end of the week: 700 photos decided, screenshots out of the way, and a ro
 
 ## Related
 
-- [How to organize iPhone photos](/guides/how-to-organize-iphone-photos/)
-- [How to free up iPhone photo storage](/guides/free-up-iphone-storage/)
+- [How to organize iPhone photos](/blog/how-to-organize-iphone-photos/)
+- [How to free up iPhone photo storage](/blog/free-up-iphone-storage/)
 - [100% on-device privacy](/privacy-on-device/)

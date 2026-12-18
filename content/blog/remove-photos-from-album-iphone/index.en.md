@@ -17,9 +17,9 @@ Removing a photo from an album and deleting the photo are two different operatio
 | Delete photo | Yes | Yes (Recently Deleted, 30 days) | Recently Deleted |
 | MeowStash album move | Yes | No | Album / review queue |
 
-- [Organize Photos Into Albums Iphone](/guides/organize-photos-into-albums-iphone/)
-- [How To Organize Iphone Photos](/guides/how-to-organize-iphone-photos/)
-- [Delete Screenshots Iphone](/guides/delete-screenshots-iphone/)
+- [Organize Photos Into Albums Iphone](/blog/organize-photos-into-albums-iphone/)
+- [How To Organize Iphone Photos](/blog/how-to-organize-iphone-photos/)
+- [Delete Screenshots Iphone](/blog/delete-screenshots-iphone/)
 
  **Delete Photo** removes the file from your library. It is gone from every album, and it goes to Recently Deleted for 30 days.
 - **Remove from Album** takes the photo out of that one album. The file stays in your library, and it stays in every other album.
@@ -68,5 +68,5 @@ Two things worth knowing: iOS gives you a 30-day grace period in Recently Delete
 
 ## Related
 
-- [How to delete screenshots on iPhone](/guides/delete-screenshots-iphone/) - filing screenshots into one album
-- [How to organize iPhone photos into albums](/guides/) - the full workflow
+- [How to delete screenshots on iPhone](/blog/delete-screenshots-iphone/) - filing screenshots into one album
+- [How to organize iPhone photos into albums](/blog/) - the full workflow

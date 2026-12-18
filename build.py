@@ -55,7 +55,6 @@ ROUTES = {
     "faq": ("faq.html", "/faq/", "/zh-cn/faq/"),
     "download": ("download.html", "/download/", "/zh-cn/download/"),
     # long-tail landing pages
-    "guides": ("guides.html", "/guides/", "/zh-cn/guides/"),
     "blog": ("blog.html", "/blog/", "/zh-cn/blog/"),
     "compare": ("compare.html", "/compare/", "/zh-cn/compare/"),
     "privacy": ("privacy-on-device.html", "/privacy-on-device/", "/zh-cn/privacy-on-device/"),
@@ -203,7 +202,7 @@ def rewrite_links(html: str, out_name: str, lang: str,
 
     # 2. the absolute meowstash.com URLs baked into the originals
     for path in ("/", "/features/", "/pricing/", "/faq/", "/download/",
-                 "/guides/", "/compare/", "/privacy-on-device/", "/legal/"):
+                 "/blog/", "/compare/", "/privacy-on-device/", "/legal/"):
         # English is the default language -> the site root
         html = html.replace(f"https://meowstash.com/en{path}", path)
         html = html.replace(f"https://meowstash.com{path}", path)
@@ -211,7 +210,7 @@ def rewrite_links(html: str, out_name: str, lang: str,
 
     # 3. the guide paths printed as literal text on the FAQ page
     html = html.replace("/en/compare/", "/compare/")
-    html = html.replace("/en/guides/", "/guides/")
+    html = html.replace("/en/blog/", "/blog/")
     html = html.replace("/en/privacy-on-device/", "/privacy-on-device/")
 
     # 4. assets: sources use "/assets/..." , resolve to the page's depth
@@ -247,7 +246,7 @@ def rewrite_links(html: str, out_name: str, lang: str,
                 # made relative to the current page.
                 #
                 # Stripping "zh-cn/" moves the path's base up one level:
-                # a link to /zh-cn/guides/ that is written as a relative
+                # a link to /zh-cn/blog/ that is written as a relative
                 # path has to climb one directory less than the page's own
                 # depth.  Without this a Chinese content page one level
                 # deeper than /zh-cn/<page>/ linked straight out of the
@@ -686,7 +685,7 @@ def inject_homepage_content_links(html: str, out_name: str, lang: str) -> str:
 
 
 def inject_guides_index(html: str, out_name: str, lang: str) -> str:
-    """Put a visual index of every Markdown article at the top of /guides/."""
+    """Put a visual index of every Markdown article at the top of /blog/."""
     if not (out_name.endswith("guides/index.html") or out_name.endswith("blog/index.html")):
         return html
     pages = [p for p in _content_pages() if p["lang"] == lang]
@@ -718,10 +717,12 @@ def inject_guides_index(html: str, out_name: str, lang: str) -> str:
         thumb = thumbs.get(p["slug"], "screen-sort.png")
         asset = posixpath.relpath("assets/img/" + thumb, start)
         cards.append(
-            '          <a href="%s" class="group flex flex-col gap-3 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-4 hover:border-light-primary">\n'
-            '            <div class="iphone-shell iphone-thumb"><img src="%s" alt="%s" class="w-full h-44 object-cover" loading="lazy"></div>\n'
-            '            <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">%s</span>\n'
-            '            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">%s</span>\n'
+            '          <a href="%s" class="group flex flex-row items-center gap-6 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-5 hover:border-light-primary">\n'
+            '            <div class="iphone-shell iphone-thumb shrink-0"><img src="%s" alt="%s" class="w-full object-cover" loading="lazy"></div>\n'
+            '            <div class="flex flex-col gap-2 min-w-0">\n'
+            '              <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">%s</span>\n'
+            '              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">%s</span>\n'
+            '            </div>\n'
             '          </a>' % (href, asset, title.replace('"', '&quot;'), title, desc))
     if lang == "en":
         heading = "Latest articles"
@@ -733,7 +734,7 @@ def inject_guides_index(html: str, out_name: str, lang: str) -> str:
         '\n      <section id="blog-index" class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-section">\n'
         '        <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">%s</h2>\n'
         '        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose mt-3">%s</p>\n'
-        '        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md mt-gutter-lg">\n%s\n        </div>\n'
+        '        <div class="blog-list flex flex-col gap-gutter-md mt-gutter-lg">\n%s\n        </div>\n'
         '      </section>\n' % (heading, blurb, "\n".join(cards)))
     m = re.search(r"<main[^>]*>.*?</section>", html, re.S)
     if not m:
@@ -1063,7 +1064,17 @@ def rebuild_footer(html: str, out_name: str, lang: str, updated: str = "") -> st
         '  </div>\n'
         '</footer>' % (icon_webp, icon_png, tagline, blurb,
                        "\n".join(col_html), year, rights, stamp))
-    return re.sub(r"<footer\b.*?</footer>", lambda _m: footer, html, count=1, flags=re.S)
+    # Replace the site footer only. Pricing plan cards contain their own
+    # small <footer> wrappers for their action buttons, so matching the
+    # first <footer> in the document would drop the site footer inside a
+    # pricing card.
+    idx = html.rfind("<footer")
+    if idx < 0:
+        return html
+    end = html.find("</footer>", idx)
+    if end < 0:
+        return html
+    return html[:idx] + footer + html[end + len("</footer>"):]
 
 
 def minify_assets() -> None:
@@ -1529,9 +1540,9 @@ def main() -> None:
     #
     # A missing URL gets a real page instead of a bare server message, and
     # every error page carries links back into the site's own routes.  The
-    # links are ROOT-ABSOLUTE ("/guides/") rather than relative: a 404 is
+    # links are ROOT-ABSOLUTE ("/blog/") rather than relative: a 404 is
     # served for whatever URL the visitor typed, so "/a/b/c" would resolve
-    # a relative "guides/" to "/a/b/guides/".  The shell's own links come
+    # a relative "guides/" to "/a/b/blog/".  The shell's own links come
     # through rewrite_links() as relative paths, so they are put back to
     # root-absolute at the end.
     #
@@ -1585,18 +1596,18 @@ def main() -> None:
             <li><a class="text-light-primary underline" href="/">Home</a></li>
             <li><a class="text-light-primary underline" href="/features/">Features</a></li>
             <li><a class="text-light-primary underline" href="/pricing/">Pricing &amp; plans</a></li>
-            <li><a class="text-light-primary underline" href="/guides/">iPhone photo guides</a></li>
+            <li><a class="text-light-primary underline" href="/blog/">iPhone photo guides</a></li>
             <li><a class="text-light-primary underline" href="/faq/">FAQ &amp; help</a></li>
             <li><a class="text-light-primary underline" href="/download/">Download</a></li>
             <li><a class="text-light-primary underline" href="/privacy-on-device/">On-device privacy</a></li>
           </ul>
-          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose mt-4">中文页面：<a class="text-light-primary underline" href="/zh-cn/">首页</a> · <a class="text-light-primary underline" href="/zh-cn/features/">功能</a> · <a class="text-light-primary underline" href="/zh-cn/guides/">照片整理指南</a> · <a class="text-light-primary underline" href="/zh-cn/faq/">常见问题</a> · <a class="text-light-primary underline" href="/zh-cn/download/">下载</a></p>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose mt-4">中文页面：<a class="text-light-primary underline" href="/zh-cn/">首页</a> · <a class="text-light-primary underline" href="/zh-cn/features/">功能</a> · <a class="text-light-primary underline" href="/zh-cn/blog/">照片整理指南</a> · <a class="text-light-primary underline" href="/zh-cn/faq/">常见问题</a> · <a class="text-light-primary underline" href="/zh-cn/download/">下载</a></p>
           <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-lg">
             <a href="/" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-mascot-ink text-light-on-primary shadow-md transition-colors duration-state-change hover:bg-light-primary">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true" data-icon="home"></span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to home</span>
             </a>
-            <a href="/guides/" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <a href="/blog/" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-low">
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Browse the guides</span>
             </a>
           </div>
@@ -2293,7 +2304,7 @@ def _content_jsonld(page: dict, updated: str) -> str:
 
     return _graph(
         _organization_node(lang),
-        _app_node(lang, "guides", route=route, updated=updated),
+        _app_node(lang, "blog", route=route, updated=updated),
         _web_page_node(lang, page["key"], route=route, title=title,
                        description=description, updated=updated),
         article,
@@ -2534,14 +2545,6 @@ def build_jsonld() -> dict:
             _breadcrumbs("/download/", "Download"),
             _app_node("en", "download"),
         ),
-        "guides": _graph(
-            _breadcrumbs("/guides/", "Blog"),
-            _collection_page(
-                "/guides/", "Blog",
-                _content_index("en")),
-            _app_node("en", "guides"),
-            _faq_page(_page_faq("guides.html", "en")),
-        ),
         "blog": _graph(
             _breadcrumbs("/blog/", "Blog"),
             _collection_page(
@@ -2597,14 +2600,6 @@ def build_jsonld() -> dict:
         "download": _graph(
             _breadcrumbs_zh("/zh-cn/download/", "下载"),
             _app_node("zh-cn", "download"),
-        ),
-        "guides": _graph(
-            _breadcrumbs_zh("/zh-cn/guides/", "博客"),
-            _collection_page(
-                "/zh-cn/guides/", "博客",
-                _content_index("zh-cn")),
-            _app_node("zh-cn", "guides"),
-            _faq_page(_page_faq("guides.html", "zh-cn")),
         ),
         "blog": _graph(
             _breadcrumbs_zh("/zh-cn/blog/", "博客"),
@@ -2705,7 +2700,7 @@ def build_llms_txt() -> str:
 - [Pricing]({u('/pricing/')}): Free vs Plus plans and quota states
 - [FAQ & Help Center]({u('/faq/')}): 17 FAQs and a side-by-side comparison
 - [Download]({u('/download/')}): App Store download and app preview
-- [How to Organize 20,000+ iPhone Photos]({u('/guides/')}): step-by-step
+- [How to Organize 20,000+ iPhone Photos]({u('/blog/')}): step-by-step
   workflow for sorting a very large photo library without lag
 - [MeowStash vs Swipewipe & Slidebox]({u('/compare/')}): objective comparison
   on album sorting, review-queue safety, privacy, storage and pricing
@@ -2728,7 +2723,7 @@ def build_llms_txt() -> str:
 - [价格]({u('/zh-cn/pricing/')}): 免费版与 Plus 套餐、额度规则
 - [常见问题与帮助中心]({u('/zh-cn/faq/')}): 17 条常见问题与横向对比
 - [下载]({u('/zh-cn/download/')}): App Store 下载与应用预览
-- [如何整理两万张 iPhone 照片]({u('/zh-cn/guides/')}): 大型照片库分步整理教程
+- [如何整理两万张 iPhone 照片]({u('/zh-cn/blog/')}): 大型照片库分步整理教程
 - [MeowStash vs Swipewipe vs Slidebox]({u('/zh-cn/compare/')}): 相册整理、复核队列安全、
   隐私、存储与价格的客观对比
 - [100% 本地隐私架构]({u('/zh-cn/privacy-on-device/')}): 本地照片索引如何做到
@@ -2852,7 +2847,7 @@ def build_llms_txt_zh() -> str:
 - [功能详解]({u('/zh-cn/features/')})
 - [价格与额度状态]({u('/zh-cn/pricing/')})
 - [常见问题与帮助中心]({u('/zh-cn/faq/')})
-- [如何整理两万张 iPhone 照片]({u('/zh-cn/guides/')})
+- [如何整理两万张 iPhone 照片]({u('/zh-cn/blog/')})
 - [MeowStash vs Swipewipe vs Slidebox]({u('/zh-cn/compare/')})
 - [100% 本地隐私架构]({u('/zh-cn/privacy-on-device/')})
 - [使用条款、隐私政策与订阅条款]({u('/zh-cn/legal/')})

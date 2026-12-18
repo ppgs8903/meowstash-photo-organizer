@@ -13,9 +13,9 @@ W| Approach | One-tap filing | Review before write | Works offline |
 | Cloud AI sorters | Yes | Varies | No |
 | MeowStash | Yes | Yes - batch review queue | Yes |
 
-- [Go Through Thousands Of Photos](/guides/go-through-thousands-of-photos/)
-- [Organize Photos Into Albums Iphone](/guides/organize-photos-into-albums-iphone/)
-- [Remove Photos From Album Iphone](/guides/remove-photos-from-album-iphone/)
+- [Go Through Thousands Of Photos](/blog/go-through-thousands-of-photos/)
+- [Organize Photos Into Albums Iphone](/blog/organize-photos-into-albums-iphone/)
+- [Remove Photos From Album Iphone](/blog/remove-photos-from-album-iphone/)
 
 hat does work is smaller. A hundred photos a day, and a way to see what you picked before it actually runs.
 
@@ -63,7 +63,7 @@ While you go, it also labels photos on the device: year, place, screenshot, and 
 
 What it doesn't do: nothing gets uploaded. No account, no server, no second copy of your library anywhere. It doesn't decide for you, so no model deletes your photos because it decided the shot was bad. And it won't claim to free up gigabytes, because filing a photo into an album doesn't take it out of your library.
 
-If space is the real problem, that's another page: [how to free up iPhone photo storage](/guides/free-up-iphone-storage/).
+If space is the real problem, that's another page: [how to free up iPhone photo storage](/blog/free-up-iphone-storage/).
 
 ## A hundred a day
 
@@ -81,6 +81,6 @@ The free tier of MeowStash handles 100 photos per day and 100 per batch. Check i
 
 ## Related
 
-- [How to organize photos into albums on iPhone](/guides/organize-photos-into-albums-iphone/)
-- [How to manage a large iPhone photo library](/guides/manage-large-iphone-photo-library/)
+- [How to organize photos into albums on iPhone](/blog/organize-photos-into-albums-iphone/)
+- [How to manage a large iPhone photo library](/blog/manage-large-iphone-photo-library/)
 - [100% on-device privacy](/privacy-on-device/)

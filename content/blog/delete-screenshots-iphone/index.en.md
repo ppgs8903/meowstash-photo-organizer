@@ -17,9 +17,9 @@ Your camera roll is not really a camera roll any more. It is a receipts folder, 
 | Swipe-style cleaner apps | Very fast | High - deletions apply instantly | Recently Deleted, 30 days |
 | MeowStash | Medium | Low - every decision waits in a review queue | Recently Deleted, 30 days |
 
-- [How To Organize Iphone Photos](/guides/how-to-organize-iphone-photos/)
-- [Go Through Thousands Of Photos](/guides/go-through-thousands-of-photos/)
-- [Manage Large Iphone Photo Library](/guides/manage-large-iphone-photo-library/)
+- [How To Organize Iphone Photos](/blog/how-to-organize-iphone-photos/)
+- [Go Through Thousands Of Photos](/blog/go-through-thousands-of-photos/)
+- [Manage Large Iphone Photo Library](/blog/manage-large-iphone-photo-library/)
 
 pple's own Photos app has no filter for screenshots. You cannot sort them, you cannot select them in bulk, and you cannot send the whole pile anywhere. So people search the web, find a dozen different answers, and give up.
 
@@ -77,5 +77,5 @@ Filing screenshots does not free space, because the files stay in your library. 
 
 ## Related
 
-- [How to organize iPhone photos into albums](/guides/) - the full workflow for a large library
+- [How to organize iPhone photos into albums](/blog/) - the full workflow for a large library
 - [100% on-device privacy](/privacy-on-device/) - what the app does and does not send anywhere

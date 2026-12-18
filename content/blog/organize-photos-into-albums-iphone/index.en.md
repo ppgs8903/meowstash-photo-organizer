@@ -13,9 +13,9 @@ T| Step | What happens | Can undo |
 | Review the queue | Check every queued assignment | Yes |
 | Run the queue | Up to 100 photos are added to albums | Remove from album later |
 
-- [Remove Photos From Album Iphone](/guides/remove-photos-from-album-iphone/)
-- [How To Organize Iphone Photos](/guides/how-to-organize-iphone-photos/)
-- [Manage Large Iphone Photo Library](/guides/manage-large-iphone-photo-library/)
+- [Remove Photos From Album Iphone](/blog/remove-photos-from-album-iphone/)
+- [How To Organize Iphone Photos](/blog/how-to-organize-iphone-photos/)
+- [Manage Large Iphone Photo Library](/blog/manage-large-iphone-photo-library/)
 
 he Apple way, for reference:
 
@@ -74,6 +74,6 @@ If the album doesn't exist yet, create it in the app instead of going to Photos 
 
 ## Related
 
-- [How to organize iPhone photos](/guides/how-to-organize-iphone-photos/)
-- [How to remove photos from an album on iPhone](/guides/remove-photos-from-album-iphone/)
+- [How to organize iPhone photos](/blog/how-to-organize-iphone-photos/)
+- [How to remove photos from an album on iPhone](/blog/remove-photos-from-album-iphone/)
 - [100% on-device privacy](/privacy-on-device/)

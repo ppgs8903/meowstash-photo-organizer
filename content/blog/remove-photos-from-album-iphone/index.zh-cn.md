@@ -17,9 +17,9 @@ eyebrow: iPhone 指南
 | 删除照片 | 是 | 是（最近删除保留 30 天） | 最近删除 |
 | MeowStash 相册移动 | 是 | 否 | 相册 / 复核队列 |
 
-- [把照片归入相簿](/guides/organize-photos-into-albums-iphone/)
-- [整理 iPhone 照片](/guides/how-to-organize-iphone-photos/)
-- [清理 iPhone 截图](/guides/delete-screenshots-iphone/)
+- [把照片归入相簿](/blog/organize-photos-into-albums-iphone/)
+- [整理 iPhone 照片](/blog/how-to-organize-iphone-photos/)
+- [清理 iPhone 截图](/blog/delete-screenshots-iphone/)
 
  **删除照片**：文件从图库里消失，所有相册里都没有了，并且会进「最近删除」待 30 天。
 - **从相册移除**：只把这张照片从这个相册里拿掉。文件还在图库里，也还在其他所有相册里。
@@ -68,5 +68,5 @@ MeowStash 自己从不移动也不删除照片。你看一张照片，决定它�
 
 ## 相关页面
 
-- [如何清理 iPhone 截图](/zh-cn/guides/delete-screenshots-iphone/) - 把截图归到一个相册
-- [如何整理 iPhone 照片并分类进相册](/zh-cn/guides/) - 完整流程
+- [如何清理 iPhone 截图](/zh-cn/blog/delete-screenshots-iphone/) - 把截图归到一个相册
+- [如何整理 iPhone 照片并分类进相册](/zh-cn/blog/) - 完整流程

@@ -13,9 +13,9 @@ eyebrow: iPhone 指南
 | 云端 AI 整理工具 | 可以 | 视产品而定 | 不可以 |
 | MeowStash | 可以 | 可以——批量复核队列 | 可以 |
 
-- [快速过完几千张照片](/guides/go-through-thousands-of-photos/)
-- [把照片归入相簿](/guides/organize-photos-into-albums-iphone/)
-- [从相册移除照片](/guides/remove-photos-from-album-iphone/)
+- [快速过完几千张照片](/blog/go-through-thousands-of-photos/)
+- [把照片归入相簿](/blog/organize-photos-into-albums-iphone/)
+- [从相册移除照片](/blog/remove-photos-from-album-iphone/)
 
 用的做法小很多：一天清一百张，而且动手之前能先看一眼自己选了什么。
 
@@ -63,7 +63,7 @@ MeowStash 就是围着这个队列做的。本地跑，不用账号。
 
 它不做的事：什么都不上传。没账号，没服务器，你的图库别处没有第二份。它不替你做决定，不会因为模型觉得这张拍得不好就删掉。也不会说自己能腾出好几个 G，因为把照片放进相簿，它并没有离开你的图库。
 
-要是真问题是空间，那是另一篇：[怎么清理 iPhone 照片存储](/zh-cn/guides/free-up-iphone-storage/)。
+要是真问题是空间，那是另一篇：[怎么清理 iPhone 照片存储](/zh-cn/blog/free-up-iphone-storage/)。
 
 ## 一天一百张
 
@@ -81,6 +81,6 @@ MeowStash 免费版一天 100 张，每批 100 张。签到一次，当天整理
 
 ## 相关页面
 
-- [如何把照片归入 iPhone 相册](/zh-cn/guides/organize-photos-into-albums-iphone/)
-- [大图库怎么管理](/zh-cn/guides/manage-large-iphone-photo-library/)
+- [如何把照片归入 iPhone 相册](/zh-cn/blog/organize-photos-into-albums-iphone/)
+- [大图库怎么管理](/zh-cn/blog/manage-large-iphone-photo-library/)
 - [100% 本地处理的隐私说明](/zh-cn/privacy-on-device/)

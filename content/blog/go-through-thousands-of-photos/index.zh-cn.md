@@ -17,9 +17,9 @@ eyebrow: iPhone 指南
 | 20 分钟 | 80–120 张 | 复核队列后休息 |
 | 40 分钟 | 150–250 张 | 按每批最多 100 张执行 |
 
-- [整理 iPhone 照片](/guides/how-to-organize-iphone-photos/)
-- [大图库怎么管](/guides/manage-large-iphone-photo-library/)
-- [把照片归入相簿](/guides/organize-photos-into-albums-iphone/)
+- [整理 iPhone 照片](/blog/how-to-organize-iphone-photos/)
+- [大图库怎么管](/blog/manage-large-iphone-photo-library/)
+- [把照片归入相簿](/blog/organize-photos-into-albums-iphone/)
 
 法不是处理得更快，是改变「一份工作量」的定义。
 
@@ -79,6 +79,6 @@ MeowStash 是把动作排进队列的。你一路点下去，App 记录你的决
 
 ## 相关页面
 
-- [如何清理 iPhone 截图](/zh-cn/guides/delete-screenshots-iphone/) - 截图场景的详细说明
-- [如何把 iPhone 相册里的照片移出来](/zh-cn/guides/remove-photos-from-album-iphone/) - 把照片再拿回来
+- [如何清理 iPhone 截图](/zh-cn/blog/delete-screenshots-iphone/) - 截图场景的详细说明
+- [如何把 iPhone 相册里的照片移出来](/zh-cn/blog/remove-photos-from-album-iphone/) - 把照片再拿回来
 - [100% 本地处理的隐私说明](/zh-cn/privacy-on-device/) - 哪些数据离开你的手机，哪些没有

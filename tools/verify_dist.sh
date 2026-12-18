@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-for p in "" features pricing faq download guides compare privacy-on-device legal; do
+for p in "" features pricing faq download blog compare privacy-on-device legal; do
   if [ -z "$p" ]; then
     test -f dist/index.html || { echo "missing dist/index.html"; exit 1; }
     test -f dist/zh-cn/index.html || { echo "missing dist/zh-cn/index.html"; exit 1; }

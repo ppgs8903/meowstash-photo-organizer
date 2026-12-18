@@ -13,9 +13,9 @@ eyebrow: iPhone 指南
 | 复核队列 | 检查每一条归档决定 | 可以 |
 | 执行队列 | 最多 100 张照片归入相册 | 之后可从相册移除 |
 
-- [从相册移除照片](/guides/remove-photos-from-album-iphone/)
-- [整理 iPhone 照片](/guides/how-to-organize-iphone-photos/)
-- [大图库怎么管](/guides/manage-large-iphone-photo-library/)
+- [从相册移除照片](/blog/remove-photos-from-album-iphone/)
+- [整理 iPhone 照片](/blog/how-to-organize-iphone-photos/)
+- [大图库怎么管](/blog/manage-large-iphone-photo-library/)
 
 看苹果官方的做法：
 
@@ -74,6 +74,6 @@ MeowStash 在"决定"和"执行"中间加了一个队列。
 
 ## 相关页面
 
-- [如何整理 iPhone 照片](/zh-cn/guides/how-to-organize-iphone-photos/)
-- [如何从 iPhone 相簿移除照片](/zh-cn/guides/remove-photos-from-album-iphone/)
+- [如何整理 iPhone 照片](/zh-cn/blog/how-to-organize-iphone-photos/)
+- [如何从 iPhone 相簿移除照片](/zh-cn/blog/remove-photos-from-album-iphone/)
 - [100% 本地处理的隐私说明](/zh-cn/privacy-on-device/)

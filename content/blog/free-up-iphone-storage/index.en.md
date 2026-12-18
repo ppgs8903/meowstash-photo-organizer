@@ -18,9 +18,9 @@ If your iPhone storage bar is red, the photos are usually not the reason people 
 | Large videos | Yes | Check iCloud backups before deleting |
 | Blurry photos | Usually | Review at full size before deleting |
 
-- [Delete Screenshots Iphone](/guides/delete-screenshots-iphone/)
-- [Manage Large Iphone Photo Library](/guides/manage-large-iphone-photo-library/)
-- [Organize Photos Into Albums Iphone](/guides/organize-photos-into-albums-iphone/)
+- [Delete Screenshots Iphone](/blog/delete-screenshots-iphone/)
+- [Manage Large Iphone Photo Library](/blog/manage-large-iphone-photo-library/)
+- [Organize Photos Into Albums Iphone](/blog/organize-photos-into-albums-iphone/)
 
 ## First: check what is actually taking the room
 
@@ -47,7 +47,7 @@ Settings > Photos > Optimize iPhone Storage. Your photos stay at full resolution
 
 This is the boring answer and it is the one that works.
 
-Screenshots are usually the single largest junk category on an iPhone that has been used for two years. Deleting them is tedious by hand. [How to delete screenshots on iPhone](/guides/delete-screenshots-iphone/) walks through the methods, including filing them into one album so the review is a single pass.
+Screenshots are usually the single largest junk category on an iPhone that has been used for two years. Deleting them is tedious by hand. [How to delete screenshots on iPhone](/blog/delete-screenshots-iphone/) walks through the methods, including filing them into one album so the review is a single pass.
 
 For duplicates: **MeowStash does not find duplicate or near-duplicate photos.** There is no similarity detection in the app, and we would rather say so than imply otherwise. If you need duplicate removal, you need a tool that does that specifically, and be aware that most of them work by uploading image hashes to a server.
 
@@ -75,5 +75,5 @@ What it does is make the sorting that precedes a storage clean-up practical, and
 
 ## Related
 
-- [How to delete screenshots on iPhone](/guides/delete-screenshots-iphone/) - usually the biggest junk category
+- [How to delete screenshots on iPhone](/blog/delete-screenshots-iphone/) - usually the biggest junk category
 - [100% on-device privacy](/privacy-on-device/) - what the app does and does not send anywhere

@@ -17,9 +17,9 @@ Nobody has a 20,000 photo library and a free weekend. The real problem is that t
 | 20 minutes | 80-120 | Review the queue, then take a break |
 | 40 minutes | 150-250 | Run in batches of up to 100 |
 
-- [How To Organize Iphone Photos](/guides/how-to-organize-iphone-photos/)
-- [Manage Large Iphone Photo Library](/guides/manage-large-iphone-photo-library/)
-- [Organize Photos Into Albums Iphone](/guides/organize-photos-into-albums-iphone/)
+- [How To Organize Iphone Photos](/blog/how-to-organize-iphone-photos/)
+- [Manage Large Iphone Photo Library](/blog/manage-large-iphone-photo-library/)
+- [Organize Photos Into Albums Iphone](/blog/organize-photos-into-albums-iphone/)
 
 he fix is not working faster. It is changing what a unit of work is.
 
@@ -79,6 +79,6 @@ It is a filing tool: you make the call, the app files it fast and stays out of t
 
 ## Related
 
-- [How to delete screenshots on iPhone](/guides/delete-screenshots-iphone/) - the screenshot case, in detail
-- [How to remove photos from an album on iPhone](/guides/remove-photos-from-album-iphone/) - taking photos back out
+- [How to delete screenshots on iPhone](/blog/delete-screenshots-iphone/) - the screenshot case, in detail
+- [How to remove photos from an album on iPhone](/blog/remove-photos-from-album-iphone/) - taking photos back out
 - [100% on-device privacy](/privacy-on-device/) - what leaves your phone, and what does not
